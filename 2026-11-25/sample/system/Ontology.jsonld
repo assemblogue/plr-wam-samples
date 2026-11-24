@@ -115,11 +115,6 @@
      "onProperty": "#coAuthored"
     },
     {
-     "@type": "Restriction",
-     "maxCardinality": 1,
-     "onProperty": "#aiPrompt"
-    },
-    {
      "@id": "#_AutomaticGeneration_ontoR00_0000000006_SelectorClass",
      "@type": "Class"
     }
@@ -1584,16 +1579,6 @@
     "ja": "共著"
    },
    "range": "boolean"
-  },
-  {
-   "@id": "#aiPrompt",
-   "@type": "DatatypeProperty",
-   "domain": "#ONTO1",
-   "label": {
-    "": "AI prompt",
-    "ja": "AIへの指示"
-   },
-   "range": "string"
   },
   {
    "@id": "#ONTOr",
