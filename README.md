@@ -15,6 +15,7 @@
 | `sample/`（main の直下） | 2026-10-02 版（plrDart のタグ `harness-legacy-2026-10-02`） |
 | `2026-10-21/sample/` | 2026-10-21 版（plrDart の master `4e925d76`） |
 | `2026-11-08/sample/` | 2026-11-08 版（新しい核。plrDart の `wam/records-with-segments` `f4d7c9862` の例題。EXE は plrDart の `wam/exe-2026-11-08` `15765af1f` で作った） |
+| `2026-11-25/sample/` | 2026-11-25 版（新しい核が既定。避難所の例題を含む。EXE は plrDart の `wam/exe-2026-11-25` `0f5c9fa68` で作った） |
 
 ```
 sample/quote_graph_*      見積書（空から作る）
