@@ -1,0 +1,592 @@
+{
+ "_comment": "いろいろな単一化を1つの流れに入れた例題（追記R385〜R387）。下位クラスのノードがパターンに当たる、属性階層での対応づけと置き換え、整数性や値域がクラスの属性での代替節の選択、数の多値は和。",
+ "@id": "urn:uv:ontology",
+ "@type": "Ontology",
+ "_ontoG": "ゴールはオントロジーの ontoG が指す（spec_kg.md 追記R367。Goal クラスは廃止した。追記K374）",
+ "defines": [
+  {
+   "@id": "urn:uv:Template",
+   "@type": "Class",
+   "subClassOf": [
+    "#Atom"
+   ],
+   "label": {
+    "ja": "テンプレート"
+   }
+  },
+  {
+   "@id": "urn:uv:Atom",
+   "@type": "Class",
+   "subClassOf": [
+    "#Atom",
+    "urn:uv:Template"
+   ],
+   "label": {
+    "ja": "アトムノード"
+   }
+  },
+  {
+   "@id": "urn:uv:Task",
+   "@type": "Class",
+   "subClassOf": [
+    "#Task",
+    "urn:uv:Atom"
+   ],
+   "label": {
+    "ja": "タスクノード"
+   }
+  },
+  {
+   "@id": "urn:uv:Constraint",
+   "@type": "Class",
+   "subClassOf": [
+    "#Constraint",
+    "urn:uv:Atom"
+   ],
+   "label": {
+    "ja": "制約ノード"
+   }
+  },
+  {
+   "@id": "urn:uv:OtherAtom",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    "urn:uv:Atom"
+   ],
+   "label": {
+    "ja": "その他のアトムノード"
+   }
+  },
+  {
+   "@id": "urn:uv:Equals",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Constraint"
+   ],
+   "#builtInFunction": "equal",
+   "isConstraint": true,
+   "label": {
+    "ja": "＝"
+   }
+  },
+  {
+   "@id": "urn:uv:Times",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Constraint"
+   ],
+   "#builtInFunction": "times",
+   "isConstraint": true,
+   "label": {
+    "ja": "×"
+   }
+  },
+  {
+   "@id": "urn:uv:Divide",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Constraint"
+   ],
+   "#builtInFunction": "divide",
+   "isConstraint": true,
+   "label": {
+    "ja": "÷"
+   }
+  },
+  {
+   "@id": "urn:uv:Round",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Constraint"
+   ],
+   "#builtInFunction": "round",
+   "isConstraint": true,
+   "label": {
+    "ja": "端数処理"
+   }
+  },
+  {
+   "@id": "urn:uv:Gt",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Constraint"
+   ],
+   "#builtInFunction": "greaterThan",
+   "isConstraint": true,
+   "label": {
+    "ja": ">"
+   }
+  },
+  {
+   "_comment": "品目。下位クラスのノード（文具・食品）が、品目のパターンに当たる。",
+   "@id": "urn:uv:Item",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:name",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:unitsPerBox",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "品目"
+   }
+  },
+  {
+   "@id": "urn:uv:Stationery",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    "urn:uv:Item"
+   ],
+   "label": {
+    "ja": "文具"
+   }
+  },
+  {
+   "@id": "urn:uv:Food",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    "urn:uv:Item"
+   ],
+   "label": {
+    "ja": "食品"
+   }
+  },
+  {
+   "@id": "urn:uv:PersonInCharge",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:name",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "担当者"
+   }
+  },
+  {
+   "_comment": "社内の担当者。",
+   "@id": "urn:uv:Employee",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    "urn:uv:PersonInCharge"
+   ],
+   "label": {
+    "ja": "社員"
+   }
+  },
+  {
+   "_comment": "外注先。",
+   "@id": "urn:uv:Partner",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    "urn:uv:PersonInCharge"
+   ],
+   "label": {
+    "ja": "取引先"
+   }
+  },
+  {
+   "_comment": "発注の業務フロー（ゴール節の頭部）——起案者が最初のタスク（発注書作成）をし、本体で発注書の総額を求める（R789）",
+   "@id": "urn:uv:Order",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:lineList",
+     "minCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:total",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "発注"
+   }
+  },
+  {
+   "_comment": "発注書作成——起案者のタスク。OK ボタンは無い（okButton: _noOk。担当者が決まれば完成）（R789）",
+   "@id": "urn:uv:PurchaseOrderCreation",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "発注書作成"
+   }
+  },
+  {
+   "_comment": "発注書。明細の金額を集めて総額を出す。総額は1つの数で、`＝` で明細の金額のリストと単一化する（値はその和）。本体にタスクの無い計算の節の頭部（ふつうの節。onto7）——起動するゴールにせず、上位の業務フロー（発注）の本体から呼ぶ（R789）",
+   "@id": "urn:uv:PurchaseOrder",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:lineList",
+     "minCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:total",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "発注書"
+   }
+  },
+  {
+   "_comment": "明細。データは単価を `価格` で持ち、明細の節は `値` と書く——共通の下位属性 `税込単価` に対応づけられ、書き出しで `税込単価` に置き換わる。",
+   "@id": "urn:uv:Line",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Constraint",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:item",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:inCharge",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:quantity",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:value",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:amount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:kind",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:boxCount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:arrangement",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "明細"
+   }
+  },
+  {
+   "_comment": "梱包。箱数は非負整数なので、数量 ÷ 入数 が割り切れなければ「箱単位」の節は失敗し、「ばら」の節へ進む。",
+   "@id": "urn:uv:Packing",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:quantity",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:unitsPerBox",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:kind",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:boxCount",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "梱包"
+   }
+  },
+  {
+   "_comment": "手配先。呼び出しは `担当` と書き、節の頭部は `社内担当`（値域 社員）か `外注先`（値域 取引先）と書く——どちらも `担当` の下位属性なので対応づけられ、値域に合う方の節が通る。",
+   "@id": "urn:uv:Source",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:internalContact",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:subcontractor",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:uv:arrangement",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "手配先"
+   }
+  },
+  {
+   "@id": "urn:uv:name",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "名前"
+   }
+  },
+  {
+   "@id": "urn:uv:unitsPerBox",
+   "@type": "DatatypeProperty",
+   "range": "positiveInteger",
+   "label": {
+    "ja": "入数"
+   }
+  },
+  {
+   "@id": "urn:uv:lineList",
+   "@type": "ObjectProperty",
+   "range": "urn:uv:Line",
+   "label": {
+    "ja": "明細一覧"
+   }
+  },
+  {
+   "@id": "urn:uv:total",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "総額"
+   }
+  },
+  {
+   "@id": "urn:uv:item",
+   "@type": "ObjectProperty",
+   "range": "urn:uv:Item",
+   "label": {
+    "ja": "品目"
+   }
+  },
+  {
+   "@id": "urn:uv:inCharge",
+   "@type": "ObjectProperty",
+   "range": "urn:uv:PersonInCharge",
+   "label": {
+    "ja": "担当"
+   }
+  },
+  {
+   "_comment": "担当の下位属性。値域は社員。",
+   "@id": "urn:uv:internalContact",
+   "@type": "ObjectProperty",
+   "subPropertyOf": "urn:uv:inCharge",
+   "range": "urn:uv:Employee",
+   "label": {
+    "ja": "社内担当"
+   }
+  },
+  {
+   "_comment": "担当の下位属性。値域は取引先。",
+   "@id": "urn:uv:subcontractor",
+   "@type": "ObjectProperty",
+   "subPropertyOf": "urn:uv:inCharge",
+   "range": "urn:uv:Partner",
+   "label": {
+    "ja": "外注先"
+   }
+  },
+  {
+   "@id": "urn:uv:quantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "数量"
+   }
+  },
+  {
+   "_comment": "単価を表す上位属性。",
+   "@id": "urn:uv:value",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "値"
+   }
+  },
+  {
+   "_comment": "単価を表すもう1つの属性（値とは兄弟）。",
+   "@id": "urn:uv:price",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "価格"
+   }
+  },
+  {
+   "_comment": "値と価格の共通の下位属性。",
+   "@id": "urn:uv:taxInclusiveUnitPrice",
+   "@type": "DatatypeProperty",
+   "subPropertyOf": [
+    "urn:uv:value",
+    "urn:uv:price"
+   ],
+   "range": "decimal",
+   "label": {
+    "ja": "税込単価"
+   }
+  },
+  {
+   "@id": "urn:uv:amount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "金額"
+   }
+  },
+  {
+   "@id": "urn:uv:kind",
+   "@type": "ObjectProperty",
+   "range": "urn:uv:Kind",
+   "label": {
+    "ja": "区分"
+   }
+  },
+  {
+   "@id": "urn:uv:boxCount",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "箱数"
+   }
+  },
+  {
+   "@id": "urn:uv:arrangement",
+   "@type": "ObjectProperty",
+   "range": "urn:uv:Arrangement",
+   "label": {
+    "ja": "手配"
+   }
+  },
+  {
+   "@id": "urn:uv:Kind",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "区分",
+    "en": "Kind"
+   },
+   "_comment": "決まった選択肢（追記d61：選択肢は string でなくクラスにする）。値は下位クラスの id"
+  },
+  {
+   "@id": "urn:uv:ByBox",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Kind"
+   ],
+   "label": {
+    "ja": "箱単位",
+    "en": "By the box"
+   }
+  },
+  {
+   "@id": "urn:uv:Loose",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Kind"
+   ],
+   "label": {
+    "ja": "ばら",
+    "en": "Loose"
+   }
+  },
+  {
+   "@id": "urn:uv:Arrangement",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "手配",
+    "en": "Arrangement"
+   },
+   "_comment": "決まった選択肢（追記d61：選択肢は string でなくクラスにする）。値は下位クラスの id"
+  },
+  {
+   "@id": "urn:uv:InHouse",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Arrangement"
+   ],
+   "label": {
+    "ja": "社内",
+    "en": "In house"
+   }
+  },
+  {
+   "@id": "urn:uv:Outsourced",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:uv:Arrangement"
+   ],
+   "label": {
+    "ja": "外注",
+    "en": "Outsourced"
+   }
+  }
+ ]
+}

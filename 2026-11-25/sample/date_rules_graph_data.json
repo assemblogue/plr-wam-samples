@@ -1,0 +1,542 @@
+{
+ "_comment": "日付と別人の組込述語の例題のデータ（田中が発注し、鈴木が回答して検収する。組織マスターに営業日カレンダー）",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.date_rules_graph_data",
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.date_rules_graph_data.1"
+   },
+   "onto7": [
+    {
+     "_comment": "発注検収(発注者: P, 検収者: Q) :- 発注(担当者: P, 発注日: D0, 納品予定日: D1, 年度: Y, 回答期限: R), 今日(baseDate: D0), 年度(baseDate: D0, startMonth: --04, fiscalYear: Y), 日付≧(operand1: D1, operand2: D0), 営業日カレンダー(node: C, existing: _true), 営業日後(baseDate: D0, days: 3, calendar: C, result: R) --Then--> 回答(担当者: Q, 回答日: A), 日付≧(operand1: R, operand2: A) --Then--> 検収(担当者: Q, 検収日: D2), 日付≧(operand1: D2, operand2: D1), 別人(operand1: Q, operand2: P).  発注日は起案した日の今日。年度は4月始まり（開始月を組織の設定から読む形は、設定の属性と置き場所が決まってから）。納品予定日の範囲は発注日を端とする日付の区間、検収日は納品予定日より前にできない。検収者は発注者と別の人（職務分掌。kobuy2_extensions の A-3）",
+     "@id": "urn:node:発注検収.head",
+     "@type": "urn:ddt:OrderInspection",
+     "urn:ddt:orderer": {
+      "@id": "#P"
+     },
+     "urn:ddt:inspector": {
+      "@id": "#Q"
+     },
+     "variables": [
+      {
+       "@id": "#P",
+       "variableName": "P"
+      },
+      {
+       "@id": "#Q",
+       "variableName": "Q"
+      },
+      {
+       "@id": "#D0",
+       "variableName": "D0"
+      },
+      {
+       "@id": "#D1",
+       "variableName": "D1"
+      },
+      {
+       "@id": "#D2",
+       "variableName": "D2"
+      },
+      {
+       "@id": "#Y",
+       "variableName": "Y"
+      },
+      {
+       "@id": "#C",
+       "variableName": "C"
+      },
+      {
+       "@id": "#R",
+       "variableName": "R"
+      },
+      {
+       "@id": "#A",
+       "variableName": "A"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:発注",
+       "@type": "urn:ddt:Order",
+       "urn:ddt:agent": {
+        "@id": "#P"
+       },
+       "urn:ddt:orderDate": {
+        "@id": "#D0"
+       },
+       "urn:ddt:deliveryDate": {
+        "@id": "#D1"
+       },
+       "urn:ddt:fiscalYear": {
+        "@id": "#Y"
+       },
+       "urn:ddt:replyDeadline": {
+        "@id": "#R"
+       }
+      },
+      {
+       "@id": "urn:node:暦",
+       "@type": "BusinessCalendar",
+       "existing": {"@id": "_true"},
+       "node": {
+        "@id": "#C"
+       }
+      },
+      {
+       "@id": "urn:node:営業日後",
+       "@type": "BusinessDayAfter",
+       "baseDate": {
+        "@id": "#D0"
+       },
+       "days": 3,
+       "calendar": {
+        "@id": "#C"
+       },
+       "result": {
+        "@id": "#R"
+       }
+      },
+      {
+       "@id": "urn:node:今日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "#D0"
+       }
+      },
+      {
+       "@id": "urn:node:年度",
+       "@type": "FiscalYear",
+       "baseDate": {
+        "@id": "#D0"
+       },
+       "startMonth": "--04",
+       "fiscalYear": {
+        "@id": "#Y"
+       }
+      },
+      {
+       "@id": "urn:node:納品は発注日以降",
+       "@type": "DateOnOrAfter",
+       "operand1": {
+        "@id": "#D1"
+       },
+       "operand2": {
+        "@id": "#D0"
+       }
+      },
+      {
+       "@id": "urn:node:回答",
+       "@type": "urn:ddt:Reply",
+       "urn:ddt:agent": {
+        "@id": "#Q"
+       },
+       "urn:ddt:replyDate": {
+        "@id": "#A"
+       }
+      },
+      {
+       "@id": "urn:node:回答は期限まで",
+       "@type": "DateOnOrAfter",
+       "operand1": {
+        "@id": "#R"
+       },
+       "operand2": {
+        "@id": "#A"
+       }
+      },
+      {
+       "@id": "urn:node:検収",
+       "@type": "urn:ddt:Inspection",
+       "urn:ddt:agent": {
+        "@id": "#Q"
+       },
+       "urn:ddt:inspectionDate": {
+        "@id": "#D2"
+       }
+      },
+      {
+       "@id": "urn:node:検収は納品予定日以降",
+       "@type": "DateOnOrAfter",
+       "operand1": {
+        "@id": "#D2"
+       },
+       "operand2": {
+        "@id": "#D1"
+       }
+      },
+      {
+       "@id": "urn:node:別人",
+       "@type": "Distinct",
+       "operand1": {
+        "@id": "#Q"
+       },
+       "operand2": {
+        "@id": "#P"
+       }
+      },
+      {
+       "@id": "urn:node:発注検収.head#link1",
+       "@type": "urn:ddt:Then",
+       "arg1": {
+        "@id": "urn:node:発注"
+       },
+       "arg2": {
+        "@id": "urn:node:回答"
+       }
+      },
+      {
+       "@id": "urn:node:発注検収.head#link2",
+       "@type": "urn:ddt:Then",
+       "arg1": {
+        "@id": "urn:node:回答"
+       },
+       "arg2": {
+        "@id": "urn:node:検収"
+       }
+      }
+     ]
+    },
+    {
+     "@id": "urn:node:発注.head",
+     "@type": "urn:ddt:Order"
+    },
+    {
+     "@id": "urn:node:回答.head",
+     "@type": "urn:ddt:Reply"
+    },
+    {
+     "@id": "urn:node:検収.head",
+     "@type": "urn:ddt:Inspection"
+    },
+    {
+     "@id": "urn:node:発注と検収ゴール.head",
+     "@type": "urn:ddt:DateRulesGoal",
+     "urn:ddt:agent": {
+      "@id": "#発注者"
+     },
+     "variables": [
+      {
+       "@id": "#発注者",
+       "variableName": "発注者"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:発注と検収ゴール.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#発注者"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "@id": "urn:node:発注検収呼出",
+       "@type": "urn:ddt:OrderInspection",
+       "urn:ddt:orderer": {
+        "@id": "#発注者"
+       },
+       "urn:ddt:inspector": {
+        "@id": "urn:person:鈴木"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:wamtest:設定.date_rules_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "発注と検収",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.date_rules_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:発注と検収ゴール.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:ddt:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:ddt:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.構成員"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "@id": "urn:channel:稟議",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.date_rules_graph_data"
+   },
+   "onto0": "稟議",
+   "agent": {
+    "@id": "urn:person:田中"
+   },
+   "initiator": {
+    "@id": "urn:person:田中"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:田中"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:田中",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:田中",
+     "channel": {
+      "@id": "urn:channel:稟議",
+      "onto0": "稟議"
+     },
+     "task": {
+      "@id": "urn:ddt:DateRulesGoal"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:person:田中"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:person:田中"
+      },
+      {
+       "@id": "urn:person:鈴木"
+      },
+      {
+       "@id": "urn:person:管理者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:田中"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:田中"
+     }
+    }
+   ],
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1"
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:ddt:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:管理者",
+     "channel": {
+      "@id": "urn:channel:組織マスター",
+      "onto0": "組織マスター"
+     },
+     "task": {
+      "@id": "OrgMember"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:person:管理者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:person:田中"
+      },
+      {
+       "@id": "urn:person:鈴木"
+      },
+      {
+       "@id": "urn:person:管理者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:管理者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:管理者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1"
+  }
+ ],
+ "urn:ddt:Person": [
+  {
+   "@id": "urn:person:管理者",
+   "@type": "urn:ddt:Person"
+  },
+  {
+   "@id": "urn:person:田中",
+   "@type": "urn:ddt:Person"
+  },
+  {
+   "@id": "urn:person:鈴木",
+   "@type": "urn:ddt:Person"
+  }
+ ],
+ "OrgMember": [
+  {
+   "@id": "urn:org:構成員.田中",
+   "@type": "OrgMember",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "person": {
+    "@id": "urn:person:田中"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1"
+  },
+  {
+   "@id": "urn:org:構成員.鈴木",
+   "@type": "OrgMember",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "person": {
+    "@id": "urn:person:鈴木"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1"
+  },
+  {
+   "@id": "urn:org:構成員.管理者",
+   "@type": "OrgMember",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "person": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1"
+  }
+ ],
+ "BusinessCalendar": [
+  {
+   "_comment": "組織の営業日カレンダー（spec_ops「名簿・役職・グループは、組織マスターチャネルのレコードである」。BusinessDayAfter が読む）",
+   "@id": "urn:org:営業日カレンダー",
+   "@type": "BusinessCalendar",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "holiday": [
+    "2026-04-02"
+   ],
+   "weeklyHoliday": [
+    {
+     "@id": "#_Saturday"
+    },
+    {
+     "@id": "#_Sunday"
+    }
+   ],
+   "validThrough": "2026-12-31",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:グループ.全構成員",
+   "@type": "Group",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "全構成員",
+   "hasMember": [
+    {
+     "@id": "urn:person:田中"
+    },
+    {
+     "@id": "urn:person:鈴木"
+    },
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.date_rules_graph_data.1",
+   "_comment": "組織の構成員みなのグループ（追記d105：定型業務の設定のゴール節の本体の member の集合。担当者を限らない業務も、この例題の構成員の誰かに限る）"
+  }
+ ]
+}

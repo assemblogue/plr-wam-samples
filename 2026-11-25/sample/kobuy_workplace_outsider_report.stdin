@@ -1,0 +1,9 @@
+as urn:person:社外協力者
+list
+start urn:kobuy:外注作業報告 as @報告
+set @報告 urn:kobuy:本文 部品の加工が終わりました
+ok @報告
+as urn:person:太木
+list
+start urn:kobuy:外注作業報告 as @報告2
+end

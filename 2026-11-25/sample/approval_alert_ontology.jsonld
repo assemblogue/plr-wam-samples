@@ -1,0 +1,310 @@
+{
+ "_comment": "未承認アラートの例題（kobuy2_examples 10-1 を小さくしたもの。d10）。承認が始まってから3日たっても承認されなければ、承認者に督促通知のタスクを起こす。日付は組込述語 今日（Today）と日数差（DaysBetween）で読み、比較（GreaterEqual）が真になったら Then で督促通知が起動する。組込述語は系のオントロジーの宣言を使い、ここでは宣言しない。日付を進めるのはハーネスの --today= と today の命令（時間の入口 advanceTime）",
+ "@id": "urn:aal:ontology",
+ "@type": "Ontology",
+ "agentProperty": "urn:aal:agent",
+ "defines": [
+  {
+   "@id": "urn:aal:Template",
+   "@type": "Class",
+   "subClassOf": [
+    "#Atom",
+    {
+     "@type": "Restriction",
+     "onProperty": "#isComplete",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "テンプレート",
+    "en": "Template"
+   }
+  },
+  {
+   "@id": "urn:aal:Atom",
+   "@type": "Class",
+   "subClassOf": [
+    "#Atom",
+    "urn:aal:Template"
+   ],
+   "label": {
+    "ja": "アトムノード",
+    "en": "Atom"
+   }
+  },
+  {
+   "@id": "urn:aal:Task",
+   "@type": "Class",
+   "subClassOf": [
+    "#Task",
+    "urn:aal:Atom"
+   ],
+   "label": {
+    "ja": "タスクノード",
+    "en": "Task"
+   }
+  },
+  {
+   "@id": "urn:aal:OtherAtom",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    "urn:aal:Atom"
+   ],
+   "label": {
+    "ja": "その他のアトムノード",
+    "en": "Other atom"
+   }
+  },
+  {
+   "@id": "urn:aal:Person",
+   "@type": "Class",
+   "subClassOf": [
+    "#Person"
+   ],
+   "label": {
+    "ja": "人",
+    "en": "Person"
+   }
+  },
+  {
+   "@id": "urn:aal:agent",
+   "@type": "ObjectProperty",
+   "range": "urn:aal:Person",
+   "subPropertyOf": [
+    "#agent"
+   ],
+   "label": {
+    "ja": "担当者",
+    "en": "Agent"
+   }
+  },
+  {
+   "@id": "urn:aal:Then",
+   "@type": "Class",
+   "subClassOf": [
+    "#Then"
+   ],
+   "label": {
+    "ja": "Then",
+    "en": "Then"
+   }
+  },
+  {
+   "@id": "urn:aal:Else",
+   "@type": "Class",
+   "subClassOf": [
+    "#Else"
+   ],
+   "label": {
+    "ja": "Else",
+    "en": "Else"
+   }
+  },
+  {
+   "@id": "#真",
+   "@type": "Class",
+   "#builtInFunction": "alwaysTrue",
+   "isConstraint": true,
+   "label": "真",
+   "_comment": "引数を持たず、真偽値は常に T の組込の制約述語。まだ系のオントロジーに無いので、kobuy_workplace と同じく例題で宣言する（spec_builtin「組込制約述語 真」）。比較が偽のあいだ何もせずに進む枝を、Else の後続に置いて表す"
+  },
+  {
+   "@id": "arg1",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "第1引数",
+    "en": "Arg 1"
+   }
+  },
+  {
+   "@id": "arg2",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "第2引数",
+    "en": "Arg 2"
+   }
+  },
+  {
+   "@id": "urn:aal:subject",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "件名",
+    "en": "Subject"
+   }
+  },
+  {
+   "@id": "urn:aal:decision",
+   "@type": "ObjectProperty",
+   "range": "urn:aal:Decision",
+   "label": {
+    "ja": "判断",
+    "en": "Decision"
+   }
+  },
+  {
+   "@id": "urn:aal:Draft",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:subject",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "起案",
+    "en": "Draft"
+   },
+   "_comment": "起案者が件名を入れる"
+  },
+  {
+   "@id": "urn:aal:Approval",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:decision",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#begin",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認",
+    "en": "Approval"
+   },
+   "_comment": "承認者が判断を入れる。begin（始まった時刻）はエンジンが書き、節が日数差の開始に読む"
+  },
+  {
+   "@id": "urn:aal:Reminder",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "督促通知",
+    "en": "Reminder"
+   },
+   "_comment": "承認者に、承認を急ぐよう知らせる（担当者が確かめて OK する）"
+  },
+  {
+   "@id": "urn:aal:AwaitingApproval",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:drafter",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:approver",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認待ち",
+    "en": "Awaiting approval"
+   }
+  },
+  {
+   "@id": "urn:aal:drafter",
+   "@type": "ObjectProperty",
+   "range": "urn:aal:Person",
+   "label": {
+    "ja": "起案者",
+    "en": "Drafter"
+   }
+  },
+  {
+   "@id": "urn:aal:approver",
+   "@type": "ObjectProperty",
+   "range": "urn:aal:Person",
+   "label": {
+    "ja": "承認者",
+    "en": "Approver"
+   }
+  },
+  {
+   "@id": "urn:aal:ApprovalAlertGoal",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:aal:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "未承認アラート",
+    "en": "Approval alert goal"
+   }
+  },
+  {
+   "@id": "urn:aal:Decision",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "判断",
+    "en": "Decision"
+   },
+   "_comment": "決まった選択肢（追記d61：選択肢は string でなくクラスにする）。値は下位クラスの id"
+  },
+  {
+   "@id": "urn:aal:Approve",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:Decision"
+   ],
+   "label": {
+    "ja": "承認",
+    "en": "Approve"
+   }
+  },
+  {
+   "@id": "urn:aal:Reject",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:aal:Decision"
+   ],
+   "label": {
+    "ja": "却下",
+    "en": "Reject"
+   }
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "_comment": "issue #53 を見つけたときの形（sample/clauses_graph_data.json の Then 連鎖をそのまま『中間』という述語の本体へ移し、ゴールは中間を呼ぶだけにしたもの）。**真偽値は書いていない**——追記309 で、ワークフローノードの真偽値の欄はエンジンが用意することになったので、節に書かなくても Then 連鎖は通る。その確認そのものである。（11/19：いまの sample/clauses_graph_data.json から作り直した——同じ Then 連鎖を中間の本体へ移し、真偽値の変数を外したもの。ワークプレース・組織マスター・チャネルの形は clauses と同じ）",
+ "ONTO2": [
+  {
+   "_comment": "ワークプレース。ホーン節はその onto7 の値である（実際の系と同じ形。追記R474・K439）",
+   "@id": "urn:wamtest:workplace.then_nested_repro_graph_data",
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.then_nested_repro_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.then_nested_repro_graph_data.1"
+   },
+   "onto7": [
+    {
+     "@id": "urn:node:申請.head",
+     "@type": "urn:wamtest:申請"
+    },
+    {
+     "@id": "urn:node:承認.head",
+     "@type": "urn:wamtest:承認",
+     "okButton": {"@id": "_suspendingOk"}
+    },
+    {
+     "@id": "urn:node:発注.head",
+     "@type": "urn:wamtest:発注"
+    },
+    {
+     "@id": "urn:node:中間.head",
+     "@type": "urn:wamtest:中間",
+     "urn:wamtest:agent": {
+      "@id": "#A"
+     },
+     "variables": [
+      {
+       "@id": "#A",
+       "variableName": "A"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:sinsei-001",
+       "@type": "urn:wamtest:申請",
+       "urn:wamtest:agent": {
+        "@id": "#A"
+       },
+       "okButton": {"@id": "_noOk"}
+      },
+      {
+       "@id": "urn:node:shonin-001",
+       "@type": "urn:wamtest:承認",
+       "urn:wamtest:agent": {
+        "@id": "#A"
+       },
+       "okButton": {"@id": "_noOk"}
+      },
+      {
+       "@id": "urn:node:hacchu-001",
+       "@type": "urn:wamtest:発注",
+       "urn:wamtest:agent": {
+        "@id": "#A"
+       },
+       "okButton": {"@id": "_noOk"}
+      },
+      {
+       "@id": "urn:node:chotatsu.head#link1",
+       "@type": "urn:wamtest:Then",
+       "arg1": {
+        "@id": "urn:node:sinsei-001"
+       },
+       "arg2": {
+        "@id": "urn:node:shonin-001"
+       }
+      },
+      {
+       "@id": "urn:node:chotatsu.head#link2",
+       "@type": "urn:wamtest:Then",
+       "arg1": {
+        "@id": "urn:node:shonin-001"
+       },
+       "arg2": {
+        "@id": "urn:node:hacchu-001"
+       }
+      }
+     ]
+    },
+    {
+     "@id": "urn:node:chotatsu.head",
+     "@type": "urn:wamtest:調達申請ワークフロー",
+     "okButton": {"@id": "_noOk"},
+     "urn:wamtest:agent": {
+      "@id": "#起案者"
+     },
+     "variables": [
+      {
+       "@id": "#起案者",
+       "variableName": "起案者"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:chotatsu.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#起案者"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "@id": "urn:node:中間呼出",
+       "@type": "urn:wamtest:中間",
+       "urn:wamtest:agent": {
+        "@id": "#起案者"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "_comment": "チャネル設定。ゴール節（調達申請ワークフロー）はその ontoG の値である（追記R488・R851：ゴールはチャネル設定から決まる）",
+     "@id": "urn:wamtest:設定.then_nested_repro_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "調達申請",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.then_nested_repro_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:chotatsu.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:wamtest:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.構成員"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "調達申請のチャネル（利用者が作った、名前付きの完成したチャネル。R860・R851・R1017：業務フローは設定の名前付きのチャネルに置く）",
+   "@id": "urn:channel:調達申請",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.then_nested_repro_graph_data"
+   },
+   "onto0": "調達申請",
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "initiator": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "complete": true,
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:調達申請",
+      "onto0": "調達申請"
+     },
+     "task": {
+      "@id": "urn:wamtest:調達申請ワークフロー"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    }
+   ],
+   "workplaceMark": "urn:wamtest:mark.then_nested_repro_graph_data.1"
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "initiator": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:組織マスター",
+      "onto0": "組織マスター"
+     },
+     "task": {
+      "@id": "OrgMember"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.then_nested_repro_graph_data.1"
+  }
+ ],
+ "_comment_person": "起案者（agent）と人のノード（追記R684・R748・R772）——計算だけの例題で、担当のあるタスクが無い。業務フローは起案者が start で起動し、頭部に担当者の無いゴールは起動しない（R684）ので、起案者として人を1人置く",
+ "urn:wamtest:Person": [
+  {
+   "@id": "urn:entity:利用者",
+   "@type": "urn:wamtest:Person"
+  }
+ ],
+ "OrgMember": [
+  {
+   "@id": "urn:org:構成員.利用者",
+   "@type": "OrgMember",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "person": {
+    "@id": "urn:entity:利用者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.then_nested_repro_graph_data.1"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:グループ.全構成員",
+   "@type": "Group",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "name": "全構成員",
+   "hasMember": [
+    {
+     "@id": "urn:entity:利用者"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.then_nested_repro_graph_data.1",
+   "_comment": "組織の構成員みなのグループ（追記d105：定型業務の設定のゴール節の本体の member の集合。担当者を限らない業務も、この例題の構成員の誰かに限る）"
+  }
+ ]
+}

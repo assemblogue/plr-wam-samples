@@ -1,0 +1,28 @@
+as urn:person:管理者
+start urn:kobuy2:ManualSalesSlip as @伝
+set @伝 urn:kobuy2:salesQuantity 3
+set @伝 urn:kobuy2:salesUnitPrice 500
+set @伝 urn:kobuy2:slipSupplier urn:kobuy2:co.商社
+set @伝 urn:kobuy2:slipBillTo urn:kobuy2:billto.大学
+set @伝 urn:kobuy2:recordedDate 2026-12-10
+ok @伝
+start urn:kobuy2:BillingRun as @締め
+set urn:kobuy2:rule.BillingRun#締め urn:kobuy2:closingDate 2026-12-20 in @締め
+set urn:kobuy2:rule.BillingRun#締め urn:kobuy2:billTo urn:kobuy2:billto.大学 in @締め
+ok urn:kobuy2:rule.BillingRun#締め in @締め
+ok urn:kobuy2:rule.BillingCloseDecision.new#月次 in @締め
+ok @締め
+set @伝 deleted urn:person:管理者
+today 2026-12-25
+start urn:kobuy2:RedSlipIssue as @赤
+set @赤 urn:kobuy2:originSlip urn:kernel:wamtest-urn:wamtest:mark.kobuy2_graph_data.1-2:1
+set @赤 urn:kobuy2:redReason 締めた後の取消
+ok @赤
+start urn:kobuy2:BillingRun as @締め2
+set urn:kobuy2:rule.BillingRun#締め urn:kobuy2:closingDate 2027-01-20 in @締め2
+set urn:kobuy2:rule.BillingRun#締め urn:kobuy2:billTo urn:kobuy2:billto.大学 in @締め2
+ok urn:kobuy2:rule.BillingRun#締め in @締め2
+ok urn:kobuy2:rule.BillingCloseDecision.new#月次 in @締め2
+ok @締め2
+list
+end

@@ -1,0 +1,10 @@
+as urn:person:山田
+start Post
+start OrgMember person urn:person:部外者
+as urn:person:管理者
+start Post as @p
+ok @p
+start OrgMember person urn:person:部外者 as @m
+ok @m
+list
+end

@@ -1,0 +1,91 @@
+{
+ "_source": {
+  "path": "/mnt/c/home/doc/PLR/dist/schemata/Ontology.xlsx",
+  "sha256": "ba0618e3a913327faeef62a41a4cdd06568f910bb4297f3a039d744b9d4a071d"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "ONTO",
+  "defines": [
+   {
+    "#ontoID": "h"
+   },
+   {
+    "#Next": "i"
+   },
+   {
+    "#Task": "I"
+   },
+   {
+    "#Constraint": "I"
+   },
+   {
+    "#existing": "n"
+   },
+   {
+    "#once": "n"
+   },
+   {
+    "#completeByOkButton": "h"
+   },
+   {
+    "#isComplete": "n"
+   },
+   {
+    "#complete": "n"
+   },
+   {
+    "#completeOrSuspendByOkButton": "n"
+   },
+   {
+    "#truthValue": "n"
+   },
+   {
+    "#okButton": "n"
+   },
+   {
+    "#pullback": "n"
+   },
+   {
+    "#sendback": "n"
+   },
+   {
+    "#workplaceMark": "h"
+   },
+   {
+    "#ontoMark": "h"
+   },
+   {
+    "#currentPublicMark": "h"
+   },
+   {
+    "#markedWorkplace": "h"
+   },
+   {
+    "#trial": "h"
+   },
+   {
+    "#verifier": "h"
+   },
+   {
+    "#searchScope": "h"
+   },
+   {
+    "#contentId": "h"
+   },
+   {
+    "#previousMark": "h"
+   },
+   {
+    "#changedPart": "h"
+   },
+   {
+    "#initiator": "h"
+   }
+  ],
+  "label": {
+   "": "Ontology",
+   "ja": "オントロジー"
+  }
+ }
+}
