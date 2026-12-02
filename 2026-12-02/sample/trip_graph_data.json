@@ -1,0 +1,140 @@
+{
+ "_comment": "出張の申請・報告の例題のホーン節プログラム（ワークプレース。tool/make_trip.py が書き出す）。業務フロー「出張の手続き」の節1つと、申請・報告のタスクの述語の頭部だけの節",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.trip_graph_data",
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {
+    "@id": "urn:channel:ワークプレース"
+   },
+   "workplaceMark": "urn:wamtest:mark.trip_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.trip_graph_data.1"
+   },
+   "onto0": "出張",
+   "onto7": [
+    {
+     "@id": "urn:trip:rule.TripApplication",
+     "@type": "urn:trip:TripApplication",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:trip:rule.TripReport",
+     "@type": "urn:trip:TripReport",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "_comment": "出張(出張者: P, trip: T, agent: P) :- 出張申請(出張者: P, tripRef: T, agent: P) ├Then→ 出張報告(出張者: P, tripRef: T, agent: P). 出張 T（日と行程の項、目的地への参照）は業務フローの側のデータで、申請と報告は参照で指す（橋田さんの決め 12/1 夜：申請の OK で凍結されず、報告のときに直せる。どう直したかは記録に残る）",
+     "@id": "urn:trip:rule.出張",
+     "@type": "urn:trip:TripFlow",
+     "variables": [
+      {
+       "@id": "urn:trip:rule.出張#v.P",
+       "@type": "",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:trip:rule.出張#v.T",
+       "@type": "",
+       "variableName": "T"
+      }
+     ],
+     "urn:trip:traveller": {
+      "@id": "urn:trip:rule.出張#v.P"
+     },
+     "urn:trip:trip": {
+      "@id": "urn:trip:rule.出張#v.T"
+     },
+     "agent": {
+      "@id": "urn:trip:rule.出張#v.P"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:trip:rule.出張#申請",
+       "@type": "urn:trip:TripApplication",
+       "urn:trip:traveller": {
+        "@id": "urn:trip:rule.出張#v.P"
+       },
+       "urn:trip:tripRef": {
+        "@id": "urn:trip:rule.出張#v.T"
+       },
+       "agent": {
+        "@id": "urn:trip:rule.出張#v.P"
+       }
+      },
+      {
+       "@id": "urn:trip:rule.出張#報告",
+       "@type": "urn:trip:TripReport",
+       "urn:trip:traveller": {
+        "@id": "urn:trip:rule.出張#v.P"
+       },
+       "urn:trip:tripRef": {
+        "@id": "urn:trip:rule.出張#v.T"
+       },
+       "agent": {
+        "@id": "urn:trip:rule.出張#v.P"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:trip:rule.出張#申請"
+       },
+       "arg2": {
+        "@id": "urn:trip:rule.出張#報告"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:trip:設定.出張",
+     "@type": "ONTOcF",
+     "onto0": "出張",
+     "ontoCs": [
+      {
+       "@id": "urn:trip:設定.出張.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:trip:rule.出張"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系のものを参照で持つ）",
+     "@id": "urn:trip:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:trip:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.構成員"
+        },
+        {
+         "@id": "urn:system:rule.役職"
+        },
+        {
+         "@id": "urn:system:rule.グループ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

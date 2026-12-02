@@ -1,0 +1,19 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/release_1127c/Ontology.xlsx",
+  "sha256": "f38a6bf8a3373cb39adbd9da15c9ca5b69f874d74a006627d1d720f8180a21cd"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "ONTO",
+  "defines": [
+   {
+    "#ontoID": "h"
+   }
+  ],
+  "label": {
+   "": "Ontology",
+   "ja": "オントロジー"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/release_1127c/Base.xlsx",
+  "sha256": "b49b5fa4d3775e4813f357b19262e6614a8a49b601d80fb4f3702b0797f7c660"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "Base!",
+  "defines": [
+   {
+    "#Hidden": "H"
+   },
+   {
+    "#RootGraph": "H"
+   },
+   {
+    "#url": "h"
+   },
+   {
+    "#begin": "h"
+   },
+   {
+    "#end": "h"
+   },
+   {
+    "#creator": "h"
+   },
+   {
+    "#editor": "h"
+   },
+   {
+    "#im": "h"
+   },
+   {
+    "#durationValue": "NH"
+   }
+  ],
+  "label": {
+   "": "Base!",
+   "ja": "基本!"
+  }
+ }
+}

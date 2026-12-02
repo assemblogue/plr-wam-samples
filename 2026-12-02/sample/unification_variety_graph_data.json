@@ -1,0 +1,979 @@
+{
+ "_comment": "発注書の節と、マスター（品目・社員・取引先）。明細3本は起案の後に利用者が業務フローの中で作る（unification_variety_start.stdin。R947）：鉛筆（文具）24本は箱単位2箱・社内、付箋（文具）25枚は割り切れずばら・外注、煎餅（食品）40枚は箱単位2箱・社内。総額 1200 + 2000 + 1200 = 4400。",
+ "ONTO2": [
+  {
+   "_comment": "ワークプレース。ホーン節はその onto7 の値である（実際の系と同じ形。追記R474・K439）",
+   "@id": "urn:wamtest:workplace.unification_variety_graph_data",
+   "@type": "ONTO2",
+   "onto0": "単一化のいろいろ",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.unification_variety_graph_data.1"
+   },
+   "onto7": [
+    {
+     "_comment": "発注書作成（ふつうの節。タスクは頭部だけの節を持つ）",
+     "@id": "urn:node:発注書作成.head",
+     "@type": "urn:uv:PurchaseOrderCreation",
+     "agent": {
+      "@id": "#U"
+     },
+     "variables": [
+      {
+       "@id": "#U",
+       "variableName": "U"
+      }
+     ]
+    },
+    {
+     "_comment": "発注書(明細一覧: 明細(金額: A), 総額: T) :- ＝(T, A).（ふつうの節。onto7。本体にタスクの無い計算の節なので、上位の業務フロー（発注）から呼ぶ。R789）",
+     "@id": "urn:node:発注書.head",
+     "@type": "urn:uv:PurchaseOrder",
+     "variables": [
+      {
+       "@id": "#T",
+       "variableName": "T"
+      },
+      {
+       "@id": "#A",
+       "variableName": "A"
+      }
+     ],
+     "urn:uv:lineList": {
+      "@type": "urn:uv:Line",
+      "urn:uv:amount": {
+       "@id": "#A"
+      }
+     },
+     "urn:uv:total": {
+      "@id": "#T"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:node:発注書.総額",
+       "@type": "urn:uv:Equals",
+       "operand1": {
+        "@id": "#T"
+       },
+       "operand2": {
+        "@id": "#A"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "明細(品目: 品目(入数: N), 担当: W, 数量: Q, 値: P, 金額: A, 区分: K, 箱数: B, 手配: H) :- 梱包(数量: Q, 入数: N, 区分: K, 箱数: B), ×([P, Q], A), 手配先(担当: W, 手配: H).",
+     "@id": "urn:node:明細.head",
+     "@type": "urn:uv:Line",
+     "variables": [
+      {
+       "@id": "#N",
+       "variableName": "N"
+      },
+      {
+       "@id": "#W",
+       "variableName": "W"
+      },
+      {
+       "@id": "#Q",
+       "variableName": "Q"
+      },
+      {
+       "@id": "#P",
+       "variableName": "P"
+      },
+      {
+       "@id": "#A",
+       "variableName": "A"
+      },
+      {
+       "@id": "#K",
+       "variableName": "K"
+      },
+      {
+       "@id": "#B",
+       "variableName": "B"
+      },
+      {
+       "@id": "#H",
+       "variableName": "H"
+      }
+     ],
+     "urn:uv:item": {
+      "@type": "urn:uv:Item",
+      "urn:uv:unitsPerBox": {
+       "@id": "#N"
+      }
+     },
+     "urn:uv:inCharge": {
+      "@id": "#W"
+     },
+     "urn:uv:quantity": {
+      "@id": "#Q"
+     },
+     "urn:uv:value": {
+      "@id": "#P"
+     },
+     "urn:uv:amount": {
+      "@id": "#A"
+     },
+     "urn:uv:kind": {
+      "@id": "#K"
+     },
+     "urn:uv:boxCount": {
+      "@id": "#B"
+     },
+     "urn:uv:arrangement": {
+      "@id": "#H"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:node:明細.梱包",
+       "@type": "urn:uv:Packing",
+       "urn:uv:quantity": {
+        "@id": "#Q"
+       },
+       "urn:uv:unitsPerBox": {
+        "@id": "#N"
+       },
+       "urn:uv:kind": {
+        "@id": "#K"
+       },
+       "urn:uv:boxCount": {
+        "@id": "#B"
+       }
+      },
+      {
+       "@id": "urn:node:明細.金額",
+       "@type": "urn:uv:Times",
+       "operand1": [
+        {
+         "@id": "#P"
+        },
+        {
+         "@id": "#Q"
+        }
+       ],
+       "operand2": {
+        "@id": "#A"
+       }
+      },
+      {
+       "@id": "urn:node:明細.手配先",
+       "@type": "urn:uv:Source",
+       "urn:uv:inCharge": {
+        "@id": "#W"
+       },
+       "urn:uv:arrangement": {
+        "@id": "#H"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "梱包(数量: Q, 入数: N, 区分: 箱単位, 箱数: B) :- ÷(被除数: Q, 除数: N, 商: B).  箱数は非負整数——割り切れなければ入らない。",
+     "@id": "urn:node:梱包1.head",
+     "@type": "urn:uv:Packing",
+     "variables": [
+      {
+       "@id": "#Q",
+       "variableName": "Q"
+      },
+      {
+       "@id": "#N",
+       "variableName": "N"
+      },
+      {
+       "@id": "#B",
+       "variableName": "B"
+      }
+     ],
+     "urn:uv:quantity": {
+      "@id": "#Q"
+     },
+     "urn:uv:unitsPerBox": {
+      "@id": "#N"
+     },
+     "urn:uv:kind": {"@id": "urn:uv:ByBox"},
+     "urn:uv:boxCount": {
+      "@id": "#B"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:node:梱包1.箱数",
+       "@type": "urn:uv:Divide",
+       "dividend": {
+        "@id": "#Q"
+       },
+       "divisor": {
+        "@id": "#N"
+       },
+       "quotient": {
+        "@id": "#B"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "梱包(数量: Q, 入数: N, 区分: ばら, 箱数: 0) :- ÷(被除数: Q, 除数: N, 商: R), 端数処理(方式: 切捨て, 値: R, 結果: F), >(R, F).  割り切れないときだけ、ばら——割り切れるなら梱包1（箱単位）だけが当たり、選ぶ余地を残さない（選ぶ余地があるあいだは束縛しない：spec_branch）。",
+     "@id": "urn:node:梱包2.head",
+     "@type": "urn:uv:Packing",
+     "variables": [
+      {
+       "@id": "#Q",
+       "variableName": "Q"
+      },
+      {
+       "@id": "#N",
+       "variableName": "N"
+      },
+      {
+       "@id": "#R",
+       "variableName": "R"
+      },
+      {
+       "@id": "#F",
+       "variableName": "F"
+      }
+     ],
+     "urn:uv:quantity": {
+      "@id": "#Q"
+     },
+     "urn:uv:unitsPerBox": {
+      "@id": "#N"
+     },
+     "urn:uv:kind": {"@id": "urn:uv:Loose"},
+     "urn:uv:boxCount": 0,
+     "internalGraph": [
+      {
+       "@id": "urn:node:梱包2.商",
+       "@type": "urn:uv:Divide",
+       "dividend": {
+        "@id": "#Q"
+       },
+       "divisor": {
+        "@id": "#N"
+       },
+       "quotient": {
+        "@id": "#R"
+       }
+      },
+      {
+       "@id": "urn:node:梱包2.切捨て",
+       "@type": "urn:uv:Round",
+       "method": {"@id": "_roundDown"},
+       "value": {
+        "@id": "#R"
+       },
+       "rounded": {
+        "@id": "#F"
+       }
+      },
+      {
+       "@id": "urn:node:梱包2.割り切れない",
+       "@type": "urn:uv:Gt",
+       "operand1": {
+        "@id": "#R"
+       },
+       "operand2": {
+        "@id": "#F"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "手配先(社内担当: W, 手配: 社内).  社内担当の値域は社員。",
+     "@id": "urn:node:手配先1.head",
+     "@type": "urn:uv:Source",
+     "variables": [
+      {
+       "@id": "#W",
+       "variableName": "W"
+      }
+     ],
+     "urn:uv:internalContact": {
+      "@id": "#W"
+     },
+     "urn:uv:arrangement": {"@id": "urn:uv:InHouse"}
+    },
+    {
+     "_comment": "手配先(外注先: W, 手配: 外注).  外注先の値域は取引先。",
+     "@id": "urn:node:手配先2.head",
+     "@type": "urn:uv:Source",
+     "variables": [
+      {
+       "@id": "#W",
+       "variableName": "W"
+      }
+     ],
+     "urn:uv:subcontractor": {
+      "@id": "#W"
+     },
+     "urn:uv:arrangement": {"@id": "urn:uv:Outsourced"}
+    },
+    {
+     "_comment": "発注(agent: U, 明細一覧: L, 総額: T) :- 発注書作成(agent: U), 発注書(明細一覧: L, 総額: T).（ゴール節。R789）——起案者が発注書作成をし、本体から計算の節（発注書）を呼ぶ。頭部の担当者は最初のタスクの担当者と同じ変数（R784・R785）",
+     "@id": "urn:node:発注.head",
+     "@type": "urn:uv:Order",
+     "agent": {
+      "@id": "#起案者"
+     },
+     "urn:uv:lineList": {
+      "@id": "#L"
+     },
+     "urn:uv:total": {
+      "@id": "#T"
+     },
+     "variables": [
+      {
+       "@id": "#L",
+       "variableName": "L"
+      },
+      {
+       "@id": "#T",
+       "variableName": "T"
+      },
+      {
+       "@id": "#起案者",
+       "variableName": "起案者"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:発注.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#起案者"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "@id": "urn:node:発注書作成",
+       "@type": "urn:uv:PurchaseOrderCreation",
+       "agent": {
+        "@id": "#起案者"
+       },
+       "okButton": {"@id": "_noOk"}
+      },
+      {
+       "@id": "urn:node:発注書",
+       "@type": "urn:uv:PurchaseOrder",
+       "urn:uv:lineList": {
+        "@id": "#L"
+       },
+       "urn:uv:total": {
+        "@id": "#T"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "Stationery の登録",
+     "@id": "urn:node:Stationery.登録",
+     "@type": "urn:uv:Stationery",
+     "taskUser": [
+      {"@id": "urn:org:グループ.全構成員"}
+     ],
+     "urn:uv:name": {
+      "@id": "#V0"
+     },
+     "urn:uv:unitsPerBox": {
+      "@id": "#V1"
+     },
+     "agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#V1",
+       "variableName": "V1"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:Stationery.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    },
+    {
+     "_comment": "Food の登録",
+     "@id": "urn:node:Food.登録",
+     "@type": "urn:uv:Food",
+     "taskUser": [
+      {"@id": "urn:org:グループ.全構成員"}
+     ],
+     "urn:uv:name": {
+      "@id": "#V0"
+     },
+     "urn:uv:unitsPerBox": {
+      "@id": "#V1"
+     },
+     "agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#V1",
+       "variableName": "V1"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:Food.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    },
+    {
+     "_comment": "Employee の登録",
+     "@id": "urn:node:Employee.登録",
+     "@type": "urn:uv:Employee",
+     "taskUser": [
+      {"@id": "urn:org:グループ.全構成員"}
+     ],
+     "urn:uv:name": {
+      "@id": "#V0"
+     },
+     "agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:Employee.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    },
+    {
+     "_comment": "Partner の登録",
+     "@id": "urn:node:Partner.登録",
+     "@type": "urn:uv:Partner",
+     "taskUser": [
+      {"@id": "urn:org:グループ.全構成員"}
+     ],
+     "urn:uv:name": {
+      "@id": "#V0"
+     },
+     "agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:Partner.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.全構成員"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "_comment": "チャネル設定。ゴール節はその ontoG の値である（追記R488）",
+     "@id": "urn:wamtest:設定.unification_variety_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "発注",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.unification_variety_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:発注.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:wamtest:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.構成員"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "マスターのチャネル設定。マスターのレコードは、この登録の節（頭部だけのゴール節）で作る（R488。R1055 で足した）",
+     "@id": "urn:wamtest:設定.マスター",
+     "@type": "ONTOcF",
+     "onto0": "マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:Stationery.登録"},
+        {"@id": "urn:node:Food.登録"},
+        {"@id": "urn:node:Employee.登録"},
+        {"@id": "urn:node:Partner.登録"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "発注のチャネル（利用者が作った。R867・R860：業務フローは設定の名前付きのチャネルに置く）",
+   "@id": "urn:channel:発注",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.unification_variety_graph_data"
+   },
+   "onto0": "発注",
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "initiator": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:発注",
+      "onto0": "発注"
+     },
+     "task": {
+      "@id": "urn:uv:Order"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    }
+   ],
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "initiator": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:組織マスター",
+      "onto0": "組織マスター"
+     },
+     "task": {
+      "@id": "OrgMember"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  },
+  {
+   "_comment": "マスターのチャネル（管理者がマスターのレコードを書き、構成員が読む。組織マスターと同じ考え）",
+   "@id": "urn:channel:マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.マスター"
+   },
+   "onto0": "マスター",
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "initiator": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:uv:Stationery"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    },
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:uv:Food"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    },
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:uv:Employee"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    },
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:利用者",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:uv:Partner"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:利用者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:利用者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:利用者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  }
+ ],
+ "urn:uv:Stationery": [
+  {
+   "@id": "urn:entity:pencil",
+   "urn:uv:name": "鉛筆",
+   "urn:uv:unitsPerBox": 12,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "agent": "urn:entity:利用者",
+   "completeByOkButton": "urn:entity:利用者",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:sticky",
+   "urn:uv:name": "付箋",
+   "urn:uv:unitsPerBox": 10,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "agent": "urn:entity:利用者",
+   "completeByOkButton": "urn:entity:利用者",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  }
+ ],
+ "urn:uv:Food": [
+  {
+   "@id": "urn:entity:senbei",
+   "urn:uv:name": "煎餅",
+   "urn:uv:unitsPerBox": 20,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "agent": "urn:entity:利用者",
+   "completeByOkButton": "urn:entity:利用者",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  }
+ ],
+ "urn:uv:Employee": [
+  {
+   "@id": "urn:entity:yamada",
+   "urn:uv:name": "山田",
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "agent": "urn:entity:利用者",
+   "completeByOkButton": "urn:entity:利用者",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:suzuki",
+   "urn:uv:name": "鈴木",
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "agent": "urn:entity:利用者",
+   "completeByOkButton": "urn:entity:利用者",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  }
+ ],
+ "urn:uv:Partner": [
+  {
+   "@id": "urn:entity:sato-shoji",
+   "urn:uv:name": "佐藤商事",
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "agent": "urn:entity:利用者",
+   "completeByOkButton": "urn:entity:利用者",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  }
+ ],
+ "Person": [
+  {
+   "@id": "urn:entity:利用者",
+   "@type": "Person",
+   "_comment": "発注書の起案者（start で起案する。追記R748・R784）"
+  }
+ ],
+ "OrgMember": [
+  {
+   "@id": "urn:org:構成員.利用者",
+   "@type": "OrgMember",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "person": {
+    "@id": "urn:entity:利用者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:グループ.全構成員",
+   "@type": "Group",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:利用者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:利用者"
+   },
+   "name": "全構成員",
+   "hasMember": [
+    {
+     "@id": "urn:entity:利用者"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:利用者",
+   "workplaceMark": "urn:wamtest:mark.unification_variety_graph_data.1",
+   "_comment": "組織の構成員みなのグループ（追記d105：定型業務の設定のゴール節の本体の member の集合。担当者を限らない業務も、この例題の構成員の誰かに限る）"
+  }
+ ]
+}

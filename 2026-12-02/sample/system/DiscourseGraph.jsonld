@@ -1,0 +1,1436 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/release_1127c/DiscourseGraph.xlsx",
+  "sha256": "74a391c3fa1919031395824d6a97a21213d7bf2796f7dc4082e64cc00d5372d5"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "@id": "DG",
+ "@type": "PlrOntology",
+ "defines": [
+  {
+   "@id": "#Event",
+   "@type": "Class"
+  },
+  {
+   "@id": "#GraphRelation",
+   "@type": "Class",
+   "label": {
+    "": "relation",
+    "ja": "関係",
+    "zh": "关系"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event"
+    }
+   ]
+  },
+  {
+   "@id": "#PartWhole",
+   "@type": "Class",
+   "label": {
+    "": "part-whole relation",
+    "ja": "部分全体関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Equal",
+   "@type": "Class",
+   "label": {
+    "": "="
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] are equal. One of them may be a summary or elaboration of the other.",
+    "ja": "[%1]は等しい。一方が他方の要約または詳細化のこともある。\n\n[%1この文章は構成が雑で用語も不適切だ。] 要するに[%1悪文だ]。"
+   }
+  },
+  {
+   "@id": "#Elaboration",
+   "@type": "Class",
+   "label": {
+    "": "elaboration",
+    "ja": "詳細"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is an elaboration of [%1]. [%1] summarizes [%2].",
+    "ja": "[%2]は[%1]の詳細化。[%1]は[%2]の要約。\n\n[%2この文章は構成が雑で用語も不適切だ。] 要するに[%1悪文だ]。"
+   }
+  },
+  {
+   "@id": "#Part",
+   "@type": "Class",
+   "label": {
+    "": "pt",
+    "ja": "部分"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is part or component of [%1].\nConnect [%2] to [%1] by a \"in\" link if [%1] is a place, time or situation where [%2] occurs, holds, or exists.\n\n[%2the engine] of [%1a car]\n[%1Tom lives in Tokyo.] [%2He usually dines out for dinner.]",
+    "ja": "[%1]が全体で[%2]がその部分または構成素。\n[%2]が生起または成立または存在する場所または時間または状況が[%1]である場合は[%2]から[%1]へのリンクの型を「状況」にする。\n\n[%1車]の[%2エンジン]\n[%1太郎は東京に住んでいる。] [%2夕食はほぼ外食だ。]"
+   }
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#conjSubIssue"
+     }
+    ]
+   },
+   "@id": "#ConjSubIssue",
+   "@type": "Class",
+   "label": {
+    "": "AND Decomp",
+    "ja": "AND分解"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    }
+   ]
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#disjSubIssue"
+     }
+    ]
+   },
+   "@id": "#DisjSubIssue",
+   "@type": "Class",
+   "label": {
+    "": "OR Decomp",
+    "ja": "OR分解"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    }
+   ]
+  },
+  {
+   "@id": "#Member",
+   "@type": "Class",
+   "label": {
+    "": "member",
+    "ja": "要素"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a member of set [%1].\n\n",
+    "ja": "[%1]が集合で[%2]がその要素。"
+   }
+  },
+  {
+   "@id": "#Example",
+   "@type": "Class",
+   "label": {
+    "": "eg",
+    "ja": "例"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is an example of [%1].\n\n[%1I'm forgetful.] [%2Yesterday I forgot my name.] \n[%1small countries] such as [%2Monaco]",
+    "ja": "[%2]は[%1]の例。\n\n[%1私は忘れっぽい。] [%2昨日は自分の名前を忘れた。]\n[%2モナコ]のような[%1小国]"
+   }
+  },
+  {
+   "@id": "#Extraction",
+   "@type": "Class",
+   "label": {
+    "": "extraction",
+    "ja": "特に"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a particular example of [%1].",
+    "ja": "[%2]は[%1]の著しい例。\n\n[%1すばらしい眺めだ。] とりわけ、[%2森はまるで絵のようだ]。"
+   }
+  },
+  {
+   "@id": "#Minimum",
+   "@type": "Class",
+   "label": {
+    "": "atLeast",
+    "ja": "少なくとも"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a minimal possibility of [%1].",
+    "ja": "[%2]は[%1]の最小限の可能性。\n\n[%1良い成績を取りたい。] 少なくとも[%2数学は落としたくない]。"
+   }
+  },
+  {
+   "@id": "#Step",
+   "@type": "Class",
+   "label": {
+    "": "step",
+    "ja": "ステップ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PartWhole"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a step (or steps) of a process [%1].\n\n[%1Water is circulating.] [%2It falls on the earth as rain or show], and [%2evaporates back to the sky].",
+    "ja": "[%1]がプロセスで[%2]がそのステップまたは手順。\n\n[%1水は循環している。] [%2雨や雪として空から地上に降り、蒸発して空に戻る。]"
+   }
+  },
+  {
+   "@id": "#DiscourseRelation",
+   "@type": "Class",
+   "label": {
+    "": "Discourse Relation",
+    "ja": "談話関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#PositiveAdditive",
+   "@type": "Class",
+   "label": {
+    "": "Positive Additive Relation",
+    "ja": "正付加関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DiscourseRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Conjunction",
+   "@type": "Class",
+   "label": {
+    "": "and",
+    "ja": "かつ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "Both of [%1] hold or take place.\n\n[%1The weather was fine], and [%2the wind was cool].",
+    "ja": "[%1]がいずれも成り立つ。\n\n[%1空はよく晴れていた。] そして[%1涼しい風が吹いていた]。"
+   }
+  },
+  {
+   "@id": "#Addition",
+   "@type": "Class",
+   "label": {
+    "": "also",
+    "ja": "また"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] holds in addition to [%1].\n\n[%1Waling is good for your health.] [%2You'd better walk fast.]\n[%1Tom was tired]. Also [%2he was feverish].",
+    "ja": "[%1]に関連して[%2]も成り立つ。\n\n[%1歩くのは健康に良い。] [%2速く歩くことが望ましい。]\n[%1彼はフランス語が得意だ]。[%2ドイツ語もよくできる]。"
+   }
+  },
+  {
+   "@id": "#Supplement",
+   "@type": "Class",
+   "label": {
+    "": "suppl",
+    "ja": "補充"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] provides complementary information on [%1].\n\n[%1The first meeting shall be held on the 16th.] [%2The next one shall be in next month].",
+    "ja": "[%2]は[%1]の補足。\n\n[%1第1回の研究会を16日に開きます。] なお、[%2次回は来月の予定です]。"
+   }
+  },
+  {
+   "@id": "#Proportion",
+   "@type": "Class",
+   "label": {
+    "": "prop",
+    "ja": "比例"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "The degree of [%1] is in accordance with that of [%2].\n\n[%2the sooner], [%1the better].",
+    "ja": "[%2]の程度に応じて[%1]の程度が大きい。\n\n[%2早い]ほど[%1良い]。"
+   }
+  },
+  {
+   "@id": "#Manner",
+   "@type": "Class",
+   "label": {
+    "": "manner",
+    "ja": "様態"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] in a manner similar to that of [%2].\n\n[%1She cooks a turkey] as [%2her mother did].\n[%1Do it] exactly as [%2I said].",
+    "ja": "[%2]と同じ様態で[%1]。\n\n[%2寝]て[%1暮らす]"
+   }
+  },
+  {
+   "@id": "#Specific",
+   "@type": "Class",
+   "label": {
+    "": "spec",
+    "ja": "具体論"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is a general description and [%2] is a specific aspect of it.\n\n[%1My mother works at a hospital.] [%2She is a nurse.]\n[%1I'm not a novelist.] [%2I'm a poet.]",
+    "ja": "[%2]は[%1]の具体化。\n\n[%1母は病院で働いています。] [%2看護士です。]\n[%1私は小説家ではない。] [%2詩人だ。]"
+   }
+  },
+  {
+   "@id": "#Content",
+   "@type": "Class",
+   "label": {
+    "": "content",
+    "ja": "内容"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is a thinking event, speech event, belief state, somebody thinking or speeking or believing, or document, video, etc. expressing thought, speech, or belief. [%2] is the content of that thought, speech, or belief.\n\n[%1I think] that [%2she is wrong].\n[%1He believes] that [%2the earth revolves around the sun].\na [%1desire] to [%2get married]\n[%1Tom:] [%2That's great!]",
+    "ja": "[%1]は思考すること、発言すること、信念を持つこと、またはその思考や発言をする者、信念を持つ者、あるいは思考や発言や信念を表わす文書や映像。[%2]はその思考や発言や信念の内容。\n\n[%1その人は言った。] [%2「いつかお目にかかりましたね。」]\n[%2結婚したい]という[%1願望]\n[%2「面白い」]と[%1太郎は思った]。 \n[%1花子:] [%2「おはよう。」]"
+   }
+  },
+  {
+   "@id": "#Definition",
+   "@type": "Class",
+   "label": {
+    "": "def",
+    "ja": "定義"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is defined as [%2].\n\n[%1To lie] is [%2to tell a false].",
+    "ja": "[%2]が[%1]の定義。\n\n[%1忘却]とは[%2忘れ去ること]なり。"
+   }
+  },
+  {
+   "@id": "#Similar",
+   "@type": "Class",
+   "label": {
+    "": "similar",
+    "ja": "類似"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveAdditive"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] are similar to each other.\n\n[%1dance] like [%1a butterfly]",
+    "ja": "[%1]が似ている。\n\n健は[%1奈緒美]ぐらい[%1大きな家に住んでいる]。\n[%1蝶]のように[%1舞う]。"
+   }
+  },
+  {
+   "@id": "#NegativeAdditive",
+   "@type": "Class",
+   "label": {
+    "": "Negative Additive Relation",
+    "ja": "負付加関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DiscourseRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Contrast",
+   "@type": "Class",
+   "label": {
+    "": "contr",
+    "ja": "対照"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] are in contrast to each other. Their cooccurrence is neither unlikely nor undesirable, so that they cannot be connected with `despite'.\n\n[%1His hair is white] but [%1his eyes are black].",
+    "ja": "[%1]が対照をなす。[%1]が両立することはありうるまたは両立しても差し支えない。両者を「のに」で結ぶことはできない。\n\n[%1値段が高い。] しかし[%1品質が良い]。\n[%16人がその案に賛成した。] 一方、[%1反対する人は3人だけだった]。"
+   }
+  },
+  {
+   "@id": "#Disjunction",
+   "@type": "Class",
+   "label": {
+    "": "or",
+    "ja": "または"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "Either of [%1] holds or take place.\n\n[%1Publish] or [%1perish].\nUnless [%1you're busy], [%1let's go eat].",
+    "ja": "[%1]のいずれかが成り立つ。\n\n[%1思いきって言おうか。] それとも、[%1やはり黙っていようか]。\n[%1彼はうそつきだ]。または[%1無知だ]。\n[%1忙しく]なければ[%1食事に行こう]。"
+   }
+  },
+  {
+   "@id": "#Comparison",
+   "@type": "Class",
+   "label": {
+    "": "comp",
+    "ja": "比較"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "The degree of [%1] is more than that of [%2].\n\n[%1Tom swims faster] than [%2Sue walks].",
+    "ja": "[%1]の程度の方が[%2]の程度より大きい。\n\n[%2奈緒美]より[%1立派な家に住んでいる]。"
+   }
+  },
+  {
+   "@id": "#LetAlone",
+   "@type": "Class",
+   "label": {
+    "": "letAlone",
+    "ja": "ましてや"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is more natural than [%1].\n\n[%1He can't read], let alone [%2write].",
+    "ja": "[%1]より[%2]の方が当然だ。\n\n[%2この問題は兄にも解けない。] まして[%1ぼくにわかるはずがない]。"
+   }
+  },
+  {
+   "@id": "#Dissimilar",
+   "@type": "Class",
+   "label": {
+    "": "unlike",
+    "ja": "相違"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] are dissimilar to each other.\n\n[%1Tom is rich] unlike [%1Sue].",
+    "ja": "[%1]が似ていない。"
+   }
+  },
+  {
+   "@id": "#Substitution",
+   "@type": "Class",
+   "label": {
+    "": "rather",
+    "ja": "むしろ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is more appropriate than [%1].\n\n[%1I hate bananas.] Rather [%2I'd like ananas].\n[%1It's no cooler today.] Rather [%2it's hotter].",
+    "ja": "[%1]より[%2]の方が適切である。\n\n[%1今日は体調が悪くない。] むしろ[%2非常に良い]."
+   }
+  },
+  {
+   "@id": "#Restriction",
+   "@type": "Class",
+   "label": {
+    "": "though",
+    "ja": "ただし"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeAdditive"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] constrains [%1].\n\n[%1I can come with you] though [%2I must go home by eight].",
+    "ja": "[%2]は[%1]に対する制約。\n\n[%1私はサッカーが好きです。] ただし[%2見るのが好きなんです]。\n[%1もう一度調べる必要がある。] [%2結果はわからない]が。"
+   }
+  },
+  {
+   "@id": "#PositiveCausal",
+   "@type": "Class",
+   "label": {
+    "": "Positive Causal Relation",
+    "ja": "順接"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DiscourseRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Causes",
+   "@type": "Class",
+   "label": {
+    "": "causes",
+    "ja": "引起す"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is a cause of a result [%2]. \n\n[%2Tom passed the exam] because [%1he studied hard].\n[%1Tom studied hard]. So [%2he passed the exam].",
+    "ja": "[%1]が原因で[%2]がその結果。\n\n[%1試験に合格した]。それで[%2入学した]。\n[%2春子は知っていた]。[%1本で読んだことがあった]から。"
+   }
+  },
+  {
+   "@id": "#Conclusion",
+   "@type": "Class",
+   "label": {
+    "": "hence",
+    "ja": "だから"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is inferred from [%1].\n\n[%2It's raining] because [%1people are putting up ambrellas].\n[%1Tom passed the exam.] [%2Tom must have studied hard.]",
+    "ja": "[%1]が理由で[%2]がその結論。[%1]だから[%2]。\n\n[%1入学した]ということは[%2試験に合格した]な。\n[%1山口君もそこにいた。] だから[%2この話を聞いたはずだ。]"
+   }
+  },
+  {
+   "@id": "#Triggers",
+   "@type": "Class",
+   "label": {
+    "": "reveals",
+    "ja": "判明"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] reveals [%2]. [%1] contains no concrete information of the cause or reason of [%2]. Use \"causes\" if [%1] is a cause of [%2], and \"hence\" if [%1] is a reason for [%2].\n\n[%2The density doulbled] as a result of [%1the experiment].",
+    "ja": "[%1]によって[%2]が判明する。\n[%1]は[%2]の原因に関する具体的な情報を含まない。\n[%1]が[%2]の原因である場合は「引起す」を、理由である場合は「だから」を用いる。\n\n[%1試食してみ]たら[%2なかなか美味い]。\n[%1実験]の結果、[%2両方が同時に地面に落ちた]。"
+   }
+  },
+  {
+   "@id": "#Purpose",
+   "@type": "Class",
+   "label": {
+    "": "purp",
+    "ja": "目的"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is a means or method for the purpose of [%2]. [%2] may have been achieved.\n\n[%1Tom studied hard] in order to [%2pass the exam].\n[%2Tom passed the exam] by [%1studying hard].",
+    "ja": "[%1]は手段で[%2]はその目的。\n\n[%25時に着きたい。] それには[%13時に家を出なくては]。\n[%2合格する]ため[%1勉強した]。 \n[%1体勢を整えて] [%2反撃する]"
+   }
+  },
+  {
+   "@id": "#Enables",
+   "@type": "Class",
+   "label": {
+    "": "enables",
+    "ja": "可能化"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Conditional",
+   "@type": "Class",
+   "label": {
+    "": "cond",
+    "ja": "ならば"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "If [%1] then [%2]. Neither [%1] nor [%2] is known to be true.\n\nIf [%1Tom comes here], [%2he'll be surprized].",
+    "ja": "もし[%1]なら[%2]。[%1]も[%2]も本当かどうかわからない。\n\n[%1太郎が女だ]としたら[%2美人だろう]。"
+   }
+  },
+  {
+   "@id": "#Foreground",
+   "@type": "Class",
+   "label": {
+    "": "BGof",
+    "ja": "背景付与"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] provides background information of [%2].\nNamely, [%1] provides a context in which to understand [%2], not any cause or ground of [%2].\n\n[%1John cummutes to Manhattan.] [%2Today he stopped off at Crestwood.]\n[%1I want to travel in August.] [%2Would you join me?]",
+    "ja": "[%1]が[%2]の背景説明。[%1]は[%2]の原因や根拠ではなく、[%2]を理解するための文脈を与える。\n\n[%1太郎は中央線で新宿まで通勤している。] [%2今日は中野で下車した。]\n[%1夏休みには旅行したいと思います。] [%2いっしょに行きませんか。]"
+   }
+  },
+  {
+   "@id": "#Explanation",
+   "@type": "Class",
+   "label": {
+    "": "explanation",
+    "ja": "説明"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is an explanation of [%1].\n\n[%1Most of the dinosaurs died about 65,000,000 years ago.] [%2Maybe the impact of a big meteorite caused this.]",
+    "ja": "[%2]は[%1]の説明。\n\n[%1朝顔が咲いた。] [%2白い大きな花だ。]\n[%1父は政治家ではありません。] [%2医師です。]"
+   }
+  },
+  {
+   "@id": "#Evaluation",
+   "@type": "Class",
+   "label": {
+    "": "eval",
+    "ja": "評価"
+   },
+   "subClassOf": [
+    {
+     "@id": "#PositiveCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#NegativeCausal",
+   "@type": "Class",
+   "label": {
+    "": "Negative Causal Relation",
+    "ja": "逆接"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DiscourseRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Conflict",
+   "@type": "Class",
+   "label": {
+    "": "but",
+    "ja": "しかし"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeCausal"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] are unlikely or undesirable to cooccur.\n\n[%1Tom studied hard] but [%1he failed in the exam].\n[%1Tom failed in the exam] despite [%1his hard work].",
+    "ja": "[%1]が両立しにくいまたは両立すべきでない。\n\n[%1わたしは全力をつくした。] しかし[%1結果は思わしくなかった]。 (時間的前後関係/因果関係があるので非対称)\n[%1太郎は背が高い]のに[%1体重が軽い]。"
+   }
+  },
+  {
+   "@id": "#Unconditional",
+   "@type": "Class",
+   "label": {
+    "": "uncond",
+    "ja": "によらず"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] whether or not [%1]. Use \"Compromize\" if [%1] makes [%2] hard to occur or hold.\n\n[%2I'll go] whether or not [%1it rains].",
+    "ja": "[%1]かどうかによらず[%2]。\n[%1]なら[%2]が生じにくいまたは成立しにくい場合は「であっても」を用いる。\n\n[%1天気が良い]かどうかによらず[%2行く]。"
+   }
+  },
+  {
+   "@id": "#Compromise",
+   "@type": "Class",
+   "label": {
+    "": "compro",
+    "ja": "であっても"
+   },
+   "subClassOf": [
+    {
+     "@id": "#NegativeCausal"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] even if [%1].\n\n[%2I'll go] even if [%1it rains].",
+    "ja": "たとえ[%1]であっても[%2]。\n\n[%1天気が悪く]ても[%2行く]。"
+   }
+  },
+  {
+   "@id": "#DialogueAct",
+   "@type": "Class",
+   "label": {
+    "": "Dialogue Act",
+    "ja": "対話行為"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Response",
+   "@type": "Class",
+   "label": {
+    "": "response",
+    "ja": "応答"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DialogueAct"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a response to [%1].\n\n[%1Is this the right way to go?] [%2Probably not.]",
+    "ja": "[%2]は[%1]への応答。\n\n[%1「あなたはどなたですか。」] [%2「中村です。」]\n[%1この問題はどのようにして解決されるか。] [%2誠意と努力とによってである。]"
+   }
+  },
+  {
+   "@id": "#Approval",
+   "@type": "Class",
+   "label": {
+    "": "yes",
+    "ja": "はい"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DialogueAct"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a positive response to [%1].\n\n[%1Do you know this?] [%2Sure.]",
+    "ja": "[%2]は[%1]への肯定的応答。\n\n[%1これ知ってる?] [%2もちろん。]"
+   }
+  },
+  {
+   "@id": "#Disapproval",
+   "@type": "Class",
+   "label": {
+    "": "no",
+    "ja": "いいえ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DialogueAct"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a negative response to [%1].\n\n[%1Give me some money.] [%2I'm too poor.]",
+    "ja": "[%2]は[%1]への否定的応答。\n\n[%1金を出せ。] [%2いやだ。]"
+   }
+  },
+  {
+   "@id": "#Solution",
+   "@type": "Class",
+   "label": {
+    "": "sol.",
+    "ja": "解決案"
+   },
+   "subClassOf": [
+    {
+     "@id": "#DialogueAct"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a proposed solution to [%1]. Use inverse \"Purpose\" when [%1] is not a problem to dissolve but a purpose.\n\n[%1We might be caught by the traffic jam.] [%2Let's go around donwtown.]",
+    "ja": "[%1]は問題で[%2]はその解決案。\n[%1]が解消すべき問題ではなく目的である場合は逆向きの「目的」を用いる。\n\n[%1酒が多すぎる。] [%2皆で飲もう。]"
+   }
+  },
+  {
+   "@id": "#TemporalRelation",
+   "@type": "Class",
+   "label": {
+    "": "Temporal Relation",
+    "ja": "時間関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Before",
+   "@type": "Class",
+   "label": {
+    "": "later",
+    "ja": "後に"
+   },
+   "subClassOf": [
+    {
+     "@id": "#TemporalRelation"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is temporally followed by [%2].\n\n[%1I arrived] before [%2you came].\n[%2You came] following [%1my arrival].",
+    "ja": "[%1]の後に[%2]。\n\n[%1手紙を書き終えた。] そこへ[%2客が訪ねてきた]。\n[%1食べて]から[%2飲んだ]。"
+   }
+  },
+  {
+   "@id": "#Sametime",
+   "@type": "Class",
+   "label": {
+    "": "simul",
+    "ja": "同時"
+   },
+   "subClassOf": [
+    {
+     "@id": "#TemporalRelation"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] are simultaneous.\n\n[%1Tom finished eating.] At the same time [%1Mary arrived].",
+    "ja": "[%1]が同時。\n\n[%1日が沈む]と同時に[%1雨になった]。"
+   }
+  },
+  {
+   "@id": "#Situation",
+   "@type": "Class",
+   "label": {
+    "": "in",
+    "ja": "状況"
+   },
+   "subClassOf": [
+    {
+     "@id": "#TemporalRelation"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%2] is a time, place, or situation in which [%1] exists, occurs or holds.\n\n[%1It was raining] when [%2he arrived].\n[%1the earthquake] in [%22011]\n[%1my house] in [%2Tokyo]",
+    "ja": "[%2]は[%1]が存在するまたは生ずるまたは成り立つ時間または場所または状況。\n\n[%2私が生まれた]ころ[%1日本は貧しかった]。\n[%2わたしは坂道をのぼっていた]。[%1道ばたに美しい花が咲いている]。\n[%2窓の外は春雨だ]。[%1わたしはたばこに火をつける]。\n[%22011年]の[%1震災]\n[%2東京]の[%1家]"
+   }
+  },
+  {
+   "@id": "#OtherRelation",
+   "@type": "Class",
+   "label": {
+    "": "Other Relation",
+    "ja": "他の関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Object",
+   "@type": "Class",
+   "label": {
+    "": "obj",
+    "ja": "対象"
+   },
+   "subClassOf": [
+    {
+     "@id": "#OtherRelation"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] is a state, action, or operation and [%2] is its object or target.\n\n[%2Tom] is [%1a student].\n[%1find] [%2him]\n[%2Mary hit Tom] [%1very hard].\n[%2walk] [%1fast]",
+    "ja": "[%1]は状態または動作で[%2]はその状態にある対象または動作の対象。\n\n[%2太郎]は[%1賢い]。\n[%2車]を[%1買う]。\n[%2太郎を起用した]のは[%1正しかった]。\n[%1速く][%2歩く]\n[%1美味そうに][%2食う]"
+   }
+  },
+  {
+   "@id": "#RefersTo",
+   "@type": "Class",
+   "label": {
+    "": "refersTo",
+    "ja": "言及"
+   },
+   "subClassOf": [
+    {
+     "@id": "#OtherRelation"
+    },
+    {
+     "@id": "#AsymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "[%1] refers to [%2].",
+    "ja": "[%1]が[%2]に言及する。"
+   }
+  },
+  {
+   "@id": "#Uncertain",
+   "@type": "Class",
+   "label": {
+    "": "?"
+   },
+   "subClassOf": [
+    {
+     "@id": "#OtherRelation"
+    },
+    {
+     "@id": "#SymmetricRelation"
+    }
+   ],
+   "tooltip": {
+    "": "The relation between [%1] is uncertain.",
+    "ja": "[%1]の関係が不明。"
+   }
+  },
+  {
+   "@id": "#Event0",
+   "@type": "Class",
+   "label": {
+    "": "Event",
+    "ja": "事象"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#aiModel"
+    }
+   ]
+  },
+  {
+   "@id": "#aiModel",
+   "@type": "DatatypeProperty",
+   "domain": "#Event0",
+   "label": {
+    "": "AI model",
+    "ja": "AIモデル"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#Statement",
+   "@type": "Class",
+   "label": {
+    "": "Statement",
+    "ja": "言明"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    }
+   ]
+  },
+  {
+   "@id": "#cnt",
+   "@type": "Property",
+   "domain": "#Event0"
+  },
+  {
+   "#builtInFunction": "issueDecomposition",
+   "@id": "#Issue",
+   "@type": "Class",
+   "label": {
+    "": "Issue",
+    "ja": "課題"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#conjSubIssue"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#disjSubIssue"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#issueResult"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#description"
+    },
+    {
+     "@id": "#Constraint"
+    }
+   ]
+  },
+  {
+   "@id": "#conjSubIssue",
+   "@type": "ObjectProperty",
+   "domain": "#Issue",
+   "label": {
+    "": "and-decomp",
+    "ja": "and分解"
+   },
+   "range": "#Issue",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#disjSubIssue",
+   "@type": "ObjectProperty",
+   "domain": "#Issue",
+   "label": {
+    "": "or-decomp",
+    "ja": "or分解"
+   },
+   "range": "#Issue",
+   "subPropertyOf": [
+    "#disjunction"
+   ]
+  },
+  {
+   "@id": "#issueResult",
+   "@type": "ObjectProperty",
+   "domain": "#Issue",
+   "label": {
+    "": "issue result",
+    "ja": "課題の結果"
+   },
+   "range": "#IssueResult"
+  },
+  {
+   "@id": "#IssueResult",
+   "@type": "Class",
+   "label": {
+    "": "Issue Result",
+    "ja": "課題の結果"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#references"
+    }
+   ]
+  },
+  {
+   "@id": "#description",
+   "@type": "ObjectProperty",
+   "domain": "#Issue",
+   "label": {
+    "": "description",
+    "ja": "説明"
+   },
+   "range": "#Statement"
+  },
+  {
+   "@id": "#references",
+   "@type": "ObjectProperty",
+   "domain": "#IssueResult",
+   "label": {
+    "": "references",
+    "ja": "参照"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#Entity",
+   "@type": "Class",
+   "label": {
+    "": "Entity",
+    "ja": "実体"
+   }
+  },
+  {
+   "@id": "#Diff",
+   "@type": "Class",
+   "label": {
+    "": "Diff",
+    "ja": "差分"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    }
+   ]
+  },
+  {
+   "@id": "#Question",
+   "@type": "Class",
+   "label": {
+    "": "Question",
+    "ja": "質問"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    }
+   ]
+  },
+  {
+   "@id": "#Entity1",
+   "@type": "Class",
+   "label": {
+    "": "Entity",
+    "ja": "実体"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    }
+   ]
+  },
+  {
+   "@id": "#Event1",
+   "@type": "Class",
+   "label": {
+    "": "Event",
+    "ja": "事象"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event0"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#cnt"
+    }
+   ]
+  },
+  {
+   "@id": "#Constraint",
+   "@type": "Class"
+  },
+  {
+   "@id": "#retrieve",
+   "@type": "Property"
+  },
+  {
+   "@id": "#disjunction",
+   "@type": "Property",
+   "label": {
+    "": "disjunctive",
+    "ja": "選言的"
+   },
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#SymmetricRelation",
+   "@type": "Class",
+   "label": {
+    "": "Symmetric Relation",
+    "ja": "対称関係"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "minCardinality": 2,
+     "onProperty": "#arg1"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 0,
+     "onProperty": "#arg2"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_DiscourseGraph_arg1"
+    }
+   ]
+  },
+  {
+   "@id": "#arg1",
+   "@type": "ObjectProperty",
+   "domain": "#_AutomaticGeneration_Super_DiscourseGraph_arg1",
+   "label": {
+    "": "arg1",
+    "ja": "第1項"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#arg2",
+   "@type": "ObjectProperty",
+   "domain": "#_AutomaticGeneration_Super_DiscourseGraph_arg1",
+   "label": {
+    "": "arg2",
+    "ja": "第2項"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#AsymmetricRelation",
+   "@type": "Class",
+   "label": {
+    "": "Asymmetric Relation",
+    "ja": "非対称関係"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#arg1"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_DiscourseGraph_arg1"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#arg2"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_Super_DiscourseGraph_arg1",
+   "@type": "Class"
+  }
+ ],
+ "label": {
+  "": "Discourse Graph",
+  "ja": "談話グラフ"
+ }
+}

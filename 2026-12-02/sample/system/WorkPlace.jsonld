@@ -1,0 +1,3956 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/varfor_1128/WorkPlace.xlsx",
+  "sha256": "508a716cbd8a0ca75575445c59504d5950b90d1b96cdabad566da5a231d778b4",
+  "stopgap": "merge で合わせた写し（どの xlsx からも作り直せない：丙で 11/30 の xlsx から作り直し、写しの元を1つにするまでのつなぎ）。ClassOf・instance・ofClass の3つは、master の写しの語を入れるため、/home/hasida/.cache/kgwf2b_onto/fixed_1130/WorkPlace.xlsx（sha256 3c5d8d503f056b0a2edb57a2b17196e028fa472e9455ee5b58cd5ba4cd3b1412）を cto.pl 6597536 に通した定義をそのまま足した（review の決め 12/1）"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "@id": "ONTO",
+ "@type": "PlrOntology",
+ "defines": [
+  {
+   "@id": "#ONTO",
+   "@type": "Class"
+  },
+  {
+   "@id": "#ONTOr",
+   "@type": "Class",
+   "label": {
+    "": "Restriction",
+    "ja": "限定"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#ontoRU"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoRU",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOr",
+   "label": {
+    "": "unit restriction",
+    "ja": "単位限定"
+   },
+   "range": "#ONTOru"
+  },
+  {
+   "@id": "#ONTOru",
+   "@type": "Class",
+   "label": {
+    "": "Unit Restriction",
+    "ja": "単位限定"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#ontoR00"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#ontoR01"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoR00",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOru",
+   "label": {
+    "": "restricted",
+    "ja": "対象"
+   },
+   "range": "#_AutomaticGeneration_ontoR00_0000000006_SelectorClass",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#ONTO1",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR00_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#ONTO3",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR00_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_ontoR00_0000000006_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#ontoR01",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOru",
+   "label": {
+    "": "restriction mode",
+    "ja": "限定方法"
+   },
+   "range": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#_ontoR0",
+   "@type": "Class",
+   "comment": {
+    "ja": "入力不可"
+   },
+   "label": {
+    "": "menu",
+    "ja": "メニュー"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoR1",
+   "@type": "Class",
+   "comment": {
+    "": "gray in menu and unselectable",
+    "ja": "メニューにグレーで表示し選択(入力)不可"
+   },
+   "label": {
+    "": "no input",
+    "ja": "非入力"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#_ontoR2",
+   "@type": "Class",
+   "comment": {
+    "ja": "メニューに表示せず下位クラス/属性は「入力可」の場合のみメニューに表示"
+   },
+   "label": {
+    "": "no input+",
+    "ja": "非入力+"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoR3",
+   "@type": "Class",
+   "label": {
+    "": "input",
+    "ja": "入力"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoR4",
+   "@type": "Class",
+   "label": {
+    "": "input+",
+    "ja": "入力+"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoR7",
+   "@type": "Class",
+   "label": {
+    "": "show",
+    "ja": "表示"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoR8",
+   "@type": "Class",
+   "label": {
+    "": "show+",
+    "ja": "表示+"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoR9",
+   "@type": "Class",
+   "label": {
+    "": "hide",
+    "ja": "非表示"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoRa",
+   "@type": "Class",
+   "label": {
+    "": "hide+",
+    "ja": "非表示+"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoRb",
+   "@type": "Class",
+   "comment": {
+    "": "hide from timeline and graph",
+    "ja": "タイムラインとグラフに表示しない"
+   },
+   "label": {
+    "": "top-level hide",
+    "ja": "トップレベル非表示"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_ontoRc",
+   "@type": "Class",
+   "label": {
+    "": "top-level hide+",
+    "ja": "トップレベル非表示+"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_ontoR01_0000000006_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#ONTO2",
+   "@type": "Class",
+   "label": {
+    "": "Workplace",
+    "ja": "ワークプレース"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#onto"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#ontoO"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#ontoR"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#ontoER"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#onto7"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_ontoER"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#ontoChS"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#onto9"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#ontoMark"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#currentPublicMark"
+    },
+    {
+     "@id": "#Event"
+    }
+   ]
+  },
+  {
+   "@id": "#onto",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "workplace",
+    "ja": "ワークプレース"
+   },
+   "range": "#ONTO2",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#ontoO",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "ontology",
+    "ja": "オントロジー"
+   },
+   "range": "#ONTOo"
+  },
+  {
+   "@id": "#ONTOo",
+   "@type": "Class",
+   "label": {
+    "": "Ontology",
+    "ja": "オントロジー"
+   },
+   "subClassOf": [
+    {
+     "@id": "#RareEvent"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoR",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "restriction",
+    "ja": "限定"
+   },
+   "range": "#ONTOr"
+  },
+  {
+   "@id": "#ontoER",
+   "@type": "ObjectProperty",
+   "domain": "#_AutomaticGeneration_Super_WorkPlace_ontoER",
+   "range": "#ONTOr",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "#onto34": "_onto340",
+   "@id": "#onto7",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "rule",
+    "ja": "ルール"
+   },
+   "range": "#Event",
+   "subPropertyOf": [
+    "#ontoCl"
+   ]
+  },
+  {
+   "@id": "#Event",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#workplaceMark"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#inChannel"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#deleted"
+    }
+   ]
+  },
+  {
+   "@id": "#Atom",
+   "@type": "Class",
+   "comment": {
+    "": "the head of a Horn clause when it is the value of onto7 attribute, and an atom node in the body of a Horn clause when it is in the internal graph of its head",
+    "ja": "onto7属性かontoG属性の値である場合はホーン節の頭部、その内部グラフにおいてはホーン節の本体のアトムノード"
+   },
+   "label": {
+    "": "Atom Node",
+    "ja": "アトムノード"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#once"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#variableFor"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#truthValue"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#isComplete"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#complete"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#completeByOkButton"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#completeOrSuspendByOkButton"
+    }
+   ]
+  },
+  {
+   "@id": "#once",
+   "@type": "DatatypeProperty",
+   "defaultValue": false,
+   "domain": "#Atom",
+   "label": {
+    "": "once"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "#variableFor",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "variable for",
+    "ja": "変数の名前付け"
+   },
+   "range": "#VariableFor"
+  },
+  {
+   "@id": "#VariableFor",
+   "@type": "Class",
+   "label": {
+    "": "Variable For",
+    "ja": "変数の名前付け"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#variableForProperty"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#variableForVariable"
+    }
+   ]
+  },
+  {
+   "@id": "#variableForProperty",
+   "@type": "ObjectProperty",
+   "domain": "#VariableFor",
+   "label": {
+    "": "property",
+    "ja": "名前を付ける属性"
+   },
+   "range": "#ONTO3"
+  },
+  {
+   "@id": "#variableForVariable",
+   "@type": "Property",
+   "domain": "#VariableFor",
+   "label": {
+    "": "variable",
+    "ja": "変数"
+   }
+  },
+  {
+   "@id": "#truthValue",
+   "@type": "DatatypeProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "truth value",
+    "ja": "真偽値"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "#isComplete",
+   "@type": "Property",
+   "domain": "#Atom",
+   "label": {
+    "": "is complete",
+    "ja": "完成"
+   }
+  },
+  {
+   "@id": "#complete",
+   "@type": "DatatypeProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "complete",
+    "ja": "完成"
+   },
+   "range": "boolean",
+   "subPropertyOf": [
+    "#isComplete"
+   ]
+  },
+  {
+   "@id": "#completeByOkButton",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "complete by OK button",
+    "ja": "OKによる完成"
+   },
+   "range": "#CompletionValue",
+   "subPropertyOf": [
+    "#isComplete"
+   ]
+  },
+  {
+   "@id": "#CompletionValue",
+   "@type": "Class",
+   "label": {
+    "": "Completion Value",
+    "ja": "完成の値"
+   }
+  },
+  {
+   "@id": "#Person",
+   "@type": "Class",
+   "label": {
+    "": "Person",
+    "ja": "人"
+   },
+   "subClassOf": [
+    {
+     "@id": "#CompletionValue"
+    },
+    {
+     "@id": "#TaskPrincipal"
+    }
+   ]
+  },
+  {
+   "@id": "#_true",
+   "@type": "Class",
+   "label": {
+    "": "true",
+    "ja": "真"
+   },
+   "subClassOf": [
+    {
+     "@id": "#CompletionValue"
+    },
+    {
+     "@id": "#_AutomaticGeneration_existing_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_false",
+   "@type": "Class",
+   "label": {
+    "": "false",
+    "ja": "偽"
+   },
+   "subClassOf": [
+    {
+     "@id": "#CompletionValue"
+    }
+   ]
+  },
+  {
+   "@id": "#completeOrSuspendByOkButton",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "complete or suspend by OK button",
+    "ja": "OK・中断OKによる完成"
+   },
+   "range": "#CompletionValue",
+   "subPropertyOf": [
+    "#isComplete"
+   ]
+  },
+  {
+   "@id": "#Task",
+   "@type": "Class",
+   "label": {
+    "": "Task",
+    "ja": "タスク"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Atom"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#agent"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#okButton"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#pullback"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#sendback"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#existing"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#initiator"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#remindAfter"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#reminderInterval"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    }
+   ]
+  },
+  {
+   "@id": "#agent",
+   "@type": "ObjectProperty",
+   "domain": "#_AutomaticGeneration_Super_WorkPlace_agent",
+   "label": {
+    "": "agent",
+    "ja": "担当者"
+   },
+   "range": "#Person",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#okButton",
+   "@type": "ObjectProperty",
+   "domain": "#Task",
+   "label": {
+    "": "OK button",
+    "ja": "OKボタン"
+   },
+   "range": "#_AutomaticGeneration_okButton_0000000008_SelectorClass"
+  },
+  {
+   "@id": "#_ok",
+   "@type": "Class",
+   "label": {
+    "": "OK",
+    "ja": "OK"
+   },
+   "selected": true,
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_okButton_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_suspendingOk",
+   "@type": "Class",
+   "label": {
+    "": "suspending OK",
+    "ja": "中断のあるOK"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_okButton_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_okButton_0000000008_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#_noOk",
+   "@type": "Class",
+   "label": {
+    "": "no OK",
+    "ja": "OKなし"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_okButton_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#pullback",
+   "@type": "ObjectProperty",
+   "domain": "#Task",
+   "label": {
+    "": "pull back",
+    "ja": "引き戻し"
+   },
+   "range": "#CompletionValue"
+  },
+  {
+   "@id": "#sendback",
+   "@type": "ObjectProperty",
+   "domain": "#Task",
+   "label": {
+    "": "send back",
+    "ja": "差し戻し先"
+   },
+   "range": "#CompletionValue"
+  },
+  {
+   "@id": "#existing",
+   "@type": "ObjectProperty",
+   "domain": "#Task",
+   "label": {
+    "": "existing",
+    "ja": "既存"
+   },
+   "range": "#_AutomaticGeneration_existing_0000000008_SelectorClass",
+   "subPropertyOf": [
+    "#searchDirective"
+   ]
+  },
+  {
+   "@id": "#_latest",
+   "@type": "Class",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_existing_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_existing_0000000008_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#initiator",
+   "@type": "ObjectProperty",
+   "domain": "#Task",
+   "label": {
+    "": "initiator",
+    "ja": "起案者"
+   },
+   "range": "#Person"
+  },
+  {
+   "@id": "#remindAfter",
+   "@type": "DatatypeProperty",
+   "domain": "#Task",
+   "label": {
+    "": "remind after",
+    "ja": "督促までの期間"
+   },
+   "range": "duration"
+  },
+  {
+   "@id": "#reminderInterval",
+   "@type": "DatatypeProperty",
+   "defaultValue": "P1D",
+   "domain": "#Task",
+   "label": {
+    "": "reminder interval",
+    "ja": "督促の間隔"
+   },
+   "range": "duration"
+  },
+  {
+   "@id": "#Cancelable",
+   "@type": "Class",
+   "label": {
+    "": "Cancelable Task",
+    "ja": "取消可能タスク"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Task"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "formAggregation",
+   "@id": "#FormAggregation",
+   "@type": "Class",
+   "label": {
+    "": "Form Aggregation",
+    "ja": "帳票集約"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Cancelable"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#faSet"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#faCommon"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#faIndividual"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#faAggregation"
+    }
+   ]
+  },
+  {
+   "@id": "#faSet",
+   "@type": "ObjectProperty",
+   "domain": "#FormAggregation",
+   "label": {
+    "": "form set",
+    "ja": "帳票集合"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#Entity",
+   "@type": "Class"
+  },
+  {
+   "@id": "#faCommon",
+   "@type": "ObjectProperty",
+   "domain": "#FormAggregation",
+   "label": {
+    "": "common",
+    "ja": "共通"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#faIndividual",
+   "@type": "ObjectProperty",
+   "domain": "#FormAggregation",
+   "label": {
+    "": "individual",
+    "ja": "個別"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#faAggregation",
+   "@type": "ObjectProperty",
+   "domain": "#FormAggregation",
+   "label": {
+    "": "aggregation",
+    "ja": "統合"
+   },
+   "range": "#Entity"
+  },
+  {
+   "@id": "#TaskAccess",
+   "@type": "Class",
+   "label": {
+    "": "TaskAccess"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Cancelable"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#channel"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#task"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#taskAgent"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#taskEditor"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#taskUser"
+    }
+   ]
+  },
+  {
+   "@id": "#channel",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "channel",
+    "ja": "チャネル"
+   },
+   "range": "#ONTOc1",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#ONTOc1",
+   "@type": "Class",
+   "label": {
+    "": "Channel",
+    "ja": "チャネル"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Cancelable"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#ontoC"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#channels"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#completeByOkButton"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#productionChannel"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#onto0"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_onto0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#organization"
+    },
+    {
+     "@id": "#ONTO"
+    }
+   ]
+  },
+  {
+   "@id": "#task",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "task",
+    "ja": "タスク"
+   },
+   "range": "#ONTO1",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#taskAgent",
+   "@type": "ObjectProperty",
+   "domain": "#TaskAccess",
+   "label": {
+    "": "task agent",
+    "ja": "タスク担当者"
+   },
+   "range": "#TaskPrincipal",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#TaskPrincipal",
+   "@type": "Class",
+   "label": {
+    "": "Task Principal",
+    "ja": "利用主体"
+   }
+  },
+  {
+   "@id": "#Post",
+   "@type": "Class",
+   "format": {
+    "": "[%name]"
+   },
+   "label": {
+    "": "Post",
+    "ja": "役職"
+   },
+   "subClassOf": [
+    {
+     "@id": "#TaskPrincipal"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#name"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#incumbent"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    },
+    {
+     "@id": "#Task"
+    }
+   ]
+  },
+  {
+   "@id": "#name",
+   "@type": "DatatypeProperty",
+   "domain": "#TaskPrincipal",
+   "label": {
+    "": "name",
+    "ja": "名前"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#incumbent",
+   "@type": "ObjectProperty",
+   "domain": "#Post",
+   "label": {
+    "": "incumbent",
+    "ja": "就任者"
+   },
+   "range": "#Person",
+   "subPropertyOf": [
+    "#hasElement"
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_Super_WorkPlace_agent",
+   "@type": "Class"
+  },
+  {
+   "@id": "#Group",
+   "@type": "Class",
+   "format": {
+    "": "[%name]"
+   },
+   "label": {
+    "": "Group",
+    "ja": "グループ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#TaskPrincipal"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#name"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#hasMember"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    },
+    {
+     "@id": "#Task"
+    }
+   ]
+  },
+  {
+   "@id": "#hasMember",
+   "@type": "ObjectProperty",
+   "domain": "#Group",
+   "label": {
+    "": "member",
+    "ja": "メンバー"
+   },
+   "range": "#TaskPrincipal",
+   "subPropertyOf": [
+    "#hasNestedElement"
+   ]
+  },
+  {
+   "@id": "#Organization",
+   "@type": "Class",
+   "format": {
+    "": "[%name]"
+   },
+   "label": {
+    "": "Organization",
+    "ja": "組織"
+   },
+   "subClassOf": [
+    {
+     "@id": "#TaskPrincipal"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#name"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#orgMembers"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#orgAdmins"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    },
+    {
+     "@id": "#Event"
+    }
+   ]
+  },
+  {
+   "@id": "#orgMembers",
+   "@type": "ObjectProperty",
+   "domain": "#Organization",
+   "label": {
+    "": "organization members",
+    "ja": "構成員"
+   },
+   "range": "#OrgMember",
+   "subPropertyOf": [
+    "#hasNestedElement"
+   ]
+  },
+  {
+   "@id": "#OrgMember",
+   "@type": "Class",
+   "label": {
+    "": "Organization Member",
+    "ja": "構成員"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Task"
+    },
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#person"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#publicFolder"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#publicKey"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    }
+   ]
+  },
+  {
+   "@id": "#orgAdmins",
+   "@type": "ObjectProperty",
+   "domain": "#Organization",
+   "label": {
+    "": "administrators",
+    "ja": "管理者"
+   },
+   "range": "#TaskPrincipal"
+  },
+  {
+   "@id": "#taskEditor",
+   "@type": "ObjectProperty",
+   "domain": "#TaskAccess",
+   "label": {
+    "": "task editor",
+    "ja": "タスク編集者"
+   },
+   "range": "#TaskPrincipal",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#taskUser",
+   "@type": "ObjectProperty",
+   "domain": "#TaskAccess",
+   "label": {
+    "": "task user",
+    "ja": "タスク利用者"
+   },
+   "range": "#TaskPrincipal",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#ontoC",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOc1",
+   "label": {
+    "": "channel setting",
+    "ja": "チャネル設定"
+   },
+   "range": "#ONTOc",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#ONTOc",
+   "@type": "Class",
+   "label": {
+    "ja": "チャネル設定"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#onto0"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#ontoCs"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_onto0"
+    },
+    {
+     "@id": "#ONTO"
+    }
+   ]
+  },
+  {
+   "@id": "#onto0",
+   "@type": "Property",
+   "domain": "#_AutomaticGeneration_Super_WorkPlace_onto0"
+  },
+  {
+   "@id": "#ontoCs",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOc",
+   "label": {
+    "": "channel schema",
+    "ja": "チャネルスキーマ"
+   },
+   "range": "#ONTOcS"
+  },
+  {
+   "@id": "#ONTOcS",
+   "@type": "Class",
+   "label": {
+    "": "Channel Schema",
+    "ja": "チャネルスキーマ"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#ontoG"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#ontoER"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_ontoER"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoG",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOcS",
+   "label": {
+    "": "goal",
+    "ja": "ゴール"
+   },
+   "range": "#Event",
+   "subPropertyOf": [
+    "#retrieve",
+    "#ontoCl"
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_Super_WorkPlace_ontoER",
+   "@type": "Class"
+  },
+  {
+   "@id": "#ONTOcF",
+   "@type": "Class",
+   "label": {
+    "": "Structured Channel Setting",
+    "ja": "定型業務のチャネル設定"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTOc"
+    }
+   ]
+  },
+  {
+   "@id": "#ONTOcN",
+   "@type": "Class",
+   "label": {
+    "": "Unstructured Channel Setting",
+    "ja": "非定型業務のチャネル設定"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTOc"
+    }
+   ]
+  },
+  {
+   "@id": "#channels",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOc1",
+   "label": {
+    "": "child channel",
+    "ja": "子チャネル"
+   },
+   "range": "#ONTOc1",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#productionChannel",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOc1",
+   "label": {
+    "": "production channel",
+    "ja": "本番のチャネル"
+   },
+   "range": "#ONTOc1",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_Super_WorkPlace_onto0",
+   "@type": "Class"
+  },
+  {
+   "@id": "#organization",
+   "@type": "ObjectProperty",
+   "domain": "#ONTOc1",
+   "label": {
+    "": "organization",
+    "ja": "組織"
+   },
+   "range": "#Organization",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#Compensable",
+   "@type": "Class",
+   "label": {
+    "": "Compensable Task",
+    "ja": "補償可能タスク"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Task"
+    }
+   ]
+  },
+  {
+   "@id": "#Incompensable",
+   "@type": "Class",
+   "label": {
+    "": "Incompensable Task",
+    "ja": "補償不能タスク"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Task"
+    }
+   ]
+  },
+  {
+   "@id": "#Tally",
+   "@type": "Class",
+   "label": {
+    "": "Tally",
+    "ja": "締め"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Task"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    }
+   ]
+  },
+  {
+   "@id": "#BusinessCalendar",
+   "@type": "Class",
+   "label": {
+    "": "Business Calendar",
+    "ja": "営業日カレンダー"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Task"
+    },
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#holiday"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#weeklyHoliday"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#validThrough"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#utcOffset"
+    }
+   ]
+  },
+  {
+   "@id": "#Constraint",
+   "@type": "Class",
+   "label": {
+    "": "Constraint",
+    "ja": "制約"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Atom"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#field"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#complete"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#target"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#quant"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#quantAll"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#quantCount"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#quantRatioGt"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#quantRatioGeq"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#tallyAgent"
+    }
+   ]
+  },
+  {
+   "@id": "#field",
+   "@type": "ObjectProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "field",
+    "ja": "欄"
+   },
+   "range": "#Field"
+  },
+  {
+   "@id": "#Field",
+   "@type": "Class",
+   "label": {
+    "": "Field",
+    "ja": "欄"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#fieldArgument"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#fieldNode"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#fieldProperty"
+    }
+   ]
+  },
+  {
+   "@id": "#fieldArgument",
+   "@type": "ObjectProperty",
+   "domain": "#Field",
+   "label": {
+    "": "argument",
+    "ja": "引数"
+   },
+   "range": "#ONTO3"
+  },
+  {
+   "@id": "#fieldNode",
+   "@type": "Property",
+   "domain": "#Field",
+   "label": {
+    "": "node",
+    "ja": "ノード"
+   }
+  },
+  {
+   "@id": "#fieldProperty",
+   "@type": "ObjectProperty",
+   "domain": "#Field",
+   "label": {
+    "": "property",
+    "ja": "属性"
+   },
+   "range": "#ONTO3"
+  },
+  {
+   "@id": "#target",
+   "@type": "Property",
+   "domain": "#Constraint",
+   "label": {
+    "": "target",
+    "ja": "対象"
+   }
+  },
+  {
+   "@id": "#quant",
+   "@type": "Property",
+   "domain": "#Constraint",
+   "label": {
+    "": "quantification",
+    "ja": "量化"
+   },
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#quantAll",
+   "@type": "ObjectProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "all",
+    "ja": "全"
+   },
+   "range": "#_true",
+   "subPropertyOf": [
+    "#quant"
+   ]
+  },
+  {
+   "@id": "#quantCount",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "count",
+    "ja": "個数"
+   },
+   "minInclusive": 2,
+   "range": "positiveInteger",
+   "subPropertyOf": [
+    "#quant"
+   ]
+  },
+  {
+   "@id": "#quantRatioGt",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "ratio greater than",
+    "ja": "割合超"
+   },
+   "maxInclusive": 1,
+   "minInclusive": 0,
+   "range": "decimal",
+   "subPropertyOf": [
+    "#quant"
+   ]
+  },
+  {
+   "@id": "#quantRatioGeq",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "ratio at least",
+    "ja": "割合以上"
+   },
+   "maxInclusive": 1,
+   "minInclusive": 0,
+   "range": "decimal",
+   "subPropertyOf": [
+    "#quant"
+   ]
+  },
+  {
+   "@id": "#tallyAgent",
+   "@type": "ObjectProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "tally agent",
+    "ja": "締める人"
+   },
+   "range": "#Person"
+  },
+  {
+   "#builtInFunction": "equal",
+   "@id": "#Equal",
+   "@type": "Class",
+   "label": {
+    "": "="
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "@id": "#operand1",
+   "@type": "Property",
+   "domain": "#Constraint",
+   "label": {
+    "": "operand 1",
+    "ja": "第1項"
+   }
+  },
+  {
+   "@id": "#operand2",
+   "@type": "Property",
+   "domain": "#Constraint",
+   "label": {
+    "": "operand 2",
+    "ja": "第2項"
+   }
+  },
+  {
+   "#builtInFunction": "greaterEqual",
+   "@id": "#GreaterEqual",
+   "@type": "Class",
+   "label": {
+    "": "≧"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "greaterThan",
+   "@id": "#GreaterThan",
+   "@type": "Class",
+   "label": {
+    "": ">"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "times",
+   "@id": "#Times",
+   "@type": "Class",
+   "label": {
+    "": "×"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "plus",
+   "@id": "#Plus",
+   "@type": "Class",
+   "label": {
+    "": "+"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "divide",
+   "@id": "#Divide",
+   "@type": "Class",
+   "label": {
+    "": "÷"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#dividend"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#divisor"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#quotient"
+    }
+   ]
+  },
+  {
+   "@id": "#dividend",
+   "@type": "DatatypeProperty",
+   "domain": "#Divide",
+   "label": {
+    "": "dividend",
+    "ja": "被除数"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#divisor",
+   "@type": "DatatypeProperty",
+   "domain": "#Divide",
+   "label": {
+    "": "divisor",
+    "ja": "除数"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#quotient",
+   "@type": "DatatypeProperty",
+   "domain": "#Divide",
+   "label": {
+    "": "quotient",
+    "ja": "商"
+   },
+   "range": "decimal"
+  },
+  {
+   "#builtInFunction": "round",
+   "@id": "#Round",
+   "@type": "Class",
+   "label": {
+    "": "Round",
+    "ja": "端数処理"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#method"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#value"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#rounded"
+    }
+   ]
+  },
+  {
+   "@id": "#method",
+   "@type": "ObjectProperty",
+   "domain": "#Round",
+   "label": {
+    "": "method",
+    "ja": "方式"
+   },
+   "range": "#RoundingMethod"
+  },
+  {
+   "@id": "#RoundingMethod",
+   "@type": "Class",
+   "label": {
+    "": "Rounding Method",
+    "ja": "端数処理の方式"
+   }
+  },
+  {
+   "@id": "#_roundDown",
+   "@type": "Class",
+   "label": {
+    "": "round down",
+    "ja": "切り捨て"
+   },
+   "subClassOf": [
+    {
+     "@id": "#RoundingMethod"
+    }
+   ]
+  },
+  {
+   "@id": "#_roundHalfUp",
+   "@type": "Class",
+   "label": {
+    "": "round half up",
+    "ja": "四捨五入"
+   },
+   "subClassOf": [
+    {
+     "@id": "#RoundingMethod"
+    }
+   ]
+  },
+  {
+   "@id": "#_roundUp",
+   "@type": "Class",
+   "label": {
+    "": "round up",
+    "ja": "切り上げ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#RoundingMethod"
+    }
+   ]
+  },
+  {
+   "@id": "#value",
+   "@type": "DatatypeProperty",
+   "domain": "#Round",
+   "label": {
+    "": "value",
+    "ja": "値"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#rounded",
+   "@type": "DatatypeProperty",
+   "domain": "#Round",
+   "label": {
+    "": "rounded",
+    "ja": "端数処理の結果"
+   },
+   "range": "decimal"
+  },
+  {
+   "#builtInFunction": "subsetOf",
+   "@id": "#SubsetOf",
+   "@type": "Class",
+   "label": {
+    "": "⊆"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "member",
+   "@id": "#Member",
+   "@type": "Class",
+   "label": {
+    "": "∋",
+    "ja": "成員"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 1,
+     "onProperty": "#set"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#element"
+    }
+   ]
+  },
+  {
+   "@id": "#set",
+   "@type": "Property",
+   "domain": "#Member",
+   "label": {
+    "": "set",
+    "ja": "集合"
+   }
+  },
+  {
+   "@id": "#element",
+   "@type": "Property",
+   "domain": "#Member",
+   "label": {
+    "": "elem",
+    "ja": "要素"
+   }
+  },
+  {
+   "#builtInFunction": "soleChannel",
+   "@id": "#SoleChannel",
+   "@type": "Class",
+   "label": {
+    "": "sole channel",
+    "ja": "唯一のチャネル"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#setting"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#channel"
+    }
+   ]
+  },
+  {
+   "@id": "#setting",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "setting",
+    "ja": "設定"
+   },
+   "range": "#ONTOc"
+  },
+  {
+   "#builtInFunction": "ownerDecidedTasks",
+   "@id": "#OwnerDecidedTasks",
+   "@type": "Class",
+   "label": {
+    "": "owner-decided tasks",
+    "ja": "所有者が決めるタスク"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#setting"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#task"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "today",
+   "@id": "#Today",
+   "@type": "Class",
+   "label": {
+    "": "today",
+    "ja": "今日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#baseDate"
+    }
+   ]
+  },
+  {
+   "@id": "#baseDate",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "base date",
+    "ja": "基準日"
+   },
+   "range": "date"
+  },
+  {
+   "#builtInFunction": "daysBetween",
+   "@id": "#DaysBetween",
+   "@type": "Class",
+   "label": {
+    "": "days between",
+    "ja": "日数差"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#startDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#endDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#days"
+    }
+   ]
+  },
+  {
+   "@id": "#startDate",
+   "@type": "DatatypeProperty",
+   "domain": "#DaysBetween",
+   "label": {
+    "": "start date",
+    "ja": "開始日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#endDate",
+   "@type": "DatatypeProperty",
+   "domain": "#DaysBetween",
+   "label": {
+    "": "end date",
+    "ja": "終了日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#days",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "days",
+    "ja": "日数"
+   },
+   "range": "integer"
+  },
+  {
+   "#builtInFunction": "fiscalYear",
+   "@id": "#FiscalYear",
+   "@type": "Class",
+   "label": {
+    "": "fiscal year",
+    "ja": "年度"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#baseDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#startMonth"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#fiscalYear"
+    }
+   ]
+  },
+  {
+   "@id": "#startMonth",
+   "@type": "DatatypeProperty",
+   "domain": "#FiscalYear",
+   "label": {
+    "": "start month",
+    "ja": "開始月"
+   },
+   "range": "gMonth"
+  },
+  {
+   "@id": "#fiscalYear",
+   "@type": "DatatypeProperty",
+   "domain": "#FiscalYear",
+   "label": {
+    "": "fiscal year",
+    "ja": "年度"
+   },
+   "range": "gYear"
+  },
+  {
+   "#builtInFunction": "billingPeriod",
+   "@id": "#BillingPeriod",
+   "@type": "Class",
+   "label": {
+    "": "billing period",
+    "ja": "請求期間"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#baseDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#closingDay"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#closingDate"
+    }
+   ]
+  },
+  {
+   "@id": "#closingDay",
+   "@type": "DatatypeProperty",
+   "domain": "#BillingPeriod",
+   "label": {
+    "": "closing day",
+    "ja": "締め日"
+   },
+   "range": "gDay"
+  },
+  {
+   "@id": "#closingDate",
+   "@type": "DatatypeProperty",
+   "domain": "#BillingPeriod",
+   "label": {
+    "": "closing date",
+    "ja": "締日"
+   },
+   "range": "date"
+  },
+  {
+   "#builtInFunction": "distinct",
+   "@id": "#Distinct",
+   "@type": "Class",
+   "label": {
+    "": "≠"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "dateOnOrAfter",
+   "@id": "#DateOnOrAfter",
+   "@type": "Class",
+   "label": {
+    "": "date on or after",
+    "ja": "日付≧"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand1"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#operand2"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "businessDayAfter",
+   "@id": "#BusinessDayAfter",
+   "@type": "Class",
+   "label": {
+    "": "business day after",
+    "ja": "営業日後"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#baseDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#days"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#holidays"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#weeklyHolidays"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#validThrough"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#result"
+    }
+   ]
+  },
+  {
+   "@id": "#result",
+   "@type": "DatatypeProperty",
+   "domain": "#BusinessDayAfter",
+   "label": {
+    "": "result",
+    "ja": "結果"
+   },
+   "range": "date"
+  },
+  {
+   "#builtInFunction": "count",
+   "@id": "#Count",
+   "@type": "Class",
+   "label": {
+    "": "count",
+    "ja": "個数"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#arg"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#val"
+    }
+   ]
+  },
+  {
+   "@id": "#arg",
+   "@type": "Property",
+   "domain": "#Count",
+   "label": {
+    "": "argument",
+    "ja": "対象"
+   }
+  },
+  {
+   "@id": "#val",
+   "@type": "DatatypeProperty",
+   "domain": "#Count",
+   "label": {
+    "": "value",
+    "ja": "個数"
+   },
+   "range": "integer"
+  },
+  {
+   "#builtInFunction": "ageInMonths",
+   "@id": "#AgeInMonths",
+   "@type": "Class",
+   "label": {
+    "": "age in months",
+    "ja": "月齢"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#birthDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#baseDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#months"
+    }
+   ]
+  },
+  {
+   "@id": "#birthDate",
+   "@type": "DatatypeProperty",
+   "domain": "#AgeInMonths",
+   "label": {
+    "": "birth date",
+    "ja": "生年月日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#months",
+   "@type": "DatatypeProperty",
+   "domain": "#AgeInMonths",
+   "label": {
+    "": "months",
+    "ja": "月数"
+   },
+   "range": "integer"
+  },
+  {
+   "#builtInFunction": "alwaysTrue",
+   "@id": "#AlwaysTrue",
+   "@type": "Class",
+   "label": {
+    "": "true",
+    "ja": "真"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    }
+   ]
+  },
+  {
+   "@id": "#OtherAtom",
+   "@type": "Class",
+   "label": {
+    "": "Other Atomic Formula",
+    "ja": "他の要素式"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Atom"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#complete"
+    }
+   ]
+  },
+  {
+   "@id": "#TaskAgent",
+   "@type": "Class",
+   "label": {
+    "": "TaskAgent"
+   },
+   "subClassOf": [
+    {
+     "@id": "#OtherAtom"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#channel"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#task"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#person"
+    }
+   ]
+  },
+  {
+   "@id": "#person",
+   "@type": "ObjectProperty",
+   "domain": "#Atom",
+   "label": {
+    "": "person",
+    "ja": "人"
+   },
+   "range": "#Person",
+   "subPropertyOf": [
+    "#retrieve",
+    "#hasElement"
+   ]
+  },
+  {
+   "@id": "#DecideChannelPrincipals",
+   "@type": "Class",
+   "label": {
+    "": "decide channel principals",
+    "ja": "利用主体を決める"
+   },
+   "subClassOf": [
+    {
+     "@id": "#OtherAtom"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#setting"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#channel"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoChS",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "channel setting",
+    "ja": "チャネル設定"
+   },
+   "range": "#ONTOc"
+  },
+  {
+   "@id": "#onto9",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "rendering",
+    "ja": "レンダリング"
+   },
+   "range": "#REND"
+  },
+  {
+   "@id": "#REND",
+   "@type": "Class",
+   "label": {
+    "": "GUI"
+   }
+  },
+  {
+   "@id": "#ontoMark",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "referenced version mark",
+    "ja": "参照先の版の印"
+   },
+   "range": "#VersionMark",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#VersionMark",
+   "@type": "Class",
+   "label": {
+    "": "Version Mark",
+    "ja": "版の印の記録"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#markedWorkplace"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#trial"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#versionRoot"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#contentHash"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#previousMark"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#changedPart"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#creator"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#begin"
+    }
+   ]
+  },
+  {
+   "@id": "#markedWorkplace",
+   "@type": "ObjectProperty",
+   "domain": "#VersionMark",
+   "label": {
+    "": "marked workplace",
+    "ja": "印を付けたワークプレース"
+   },
+   "range": "#ONTO2",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#trial",
+   "@type": "ObjectProperty",
+   "domain": "#VersionMark",
+   "label": {
+    "": "trial",
+    "ja": "試用"
+   },
+   "range": "#Trial"
+  },
+  {
+   "@id": "#Trial",
+   "@type": "Class",
+   "label": {
+    "": "Trial",
+    "ja": "試用"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#agent"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_WorkPlace_agent"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#verifier"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#searchScope"
+    }
+   ]
+  },
+  {
+   "@id": "#verifier",
+   "@type": "ObjectProperty",
+   "domain": "#Trial",
+   "label": {
+    "": "verifier",
+    "ja": "検証者"
+   },
+   "range": "#Person",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#searchScope",
+   "@type": "ObjectProperty",
+   "domain": "#Trial",
+   "label": {
+    "": "search scope",
+    "ja": "検索の範囲"
+   },
+   "range": "#_AutomaticGeneration_searchScope_0000000008_SelectorClass"
+  },
+  {
+   "@id": "#_trialOnly",
+   "@type": "Class",
+   "label": {
+    "": "trial only",
+    "ja": "試用だけ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_searchScope_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_productionOnly",
+   "@type": "Class",
+   "label": {
+    "": "production only",
+    "ja": "本番だけ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_searchScope_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_searchScope_0000000008_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#_trialAndProduction",
+   "@type": "Class",
+   "label": {
+    "": "trial and production",
+    "ja": "試用と本番"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_searchScope_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#versionRoot",
+   "@type": "ObjectProperty",
+   "domain": "#VersionMark",
+   "label": {
+    "": "version root",
+    "ja": "版の根"
+   },
+   "range": "#VersionRoot",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#VersionRoot",
+   "@type": "Class",
+   "label": {
+    "": "Version Root",
+    "ja": "版の根"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#versionPart"
+    }
+   ]
+  },
+  {
+   "@id": "#versionPart",
+   "@type": "Property",
+   "domain": "#VersionRoot",
+   "label": {
+    "": "version part",
+    "ja": "版の部品"
+   },
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#contentHash",
+   "@type": "DatatypeProperty",
+   "domain": "#VersionMark",
+   "label": {
+    "": "content hash",
+    "ja": "中身のハッシュ"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#previousMark",
+   "@type": "ObjectProperty",
+   "domain": "#VersionMark",
+   "label": {
+    "": "previous mark",
+    "ja": "前の版の印"
+   },
+   "range": "#VersionMark",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#changedPart",
+   "@type": "ObjectProperty",
+   "domain": "#VersionMark",
+   "label": {
+    "": "changed part",
+    "ja": "変わった部品"
+   },
+   "range": "#PartChange"
+  },
+  {
+   "@id": "#PartChange",
+   "@type": "Class",
+   "label": {
+    "": "Part Change",
+    "ja": "部品の変更"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#partId"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#partNode"
+    }
+   ]
+  },
+  {
+   "@id": "#partId",
+   "@type": "DatatypeProperty",
+   "domain": "#PartChange",
+   "label": {
+    "": "part id",
+    "ja": "部品のid"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#partNode",
+   "@type": "Property",
+   "domain": "#PartChange",
+   "label": {
+    "": "part node",
+    "ja": "部品のノード"
+   },
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#creator",
+   "@type": "Property",
+   "domain": "#VersionMark"
+  },
+  {
+   "@id": "#begin",
+   "@type": "Property",
+   "domain": "#VersionMark"
+  },
+  {
+   "@id": "#currentPublicMark",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO2",
+   "label": {
+    "": "current public mark",
+    "ja": "いまの公開"
+   },
+   "range": "#VersionMark",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#workplaceMark",
+   "@type": "ObjectProperty",
+   "domain": "#Event",
+   "label": {
+    "": "workplace mark",
+    "ja": "版の印"
+   },
+   "range": "#VersionMark",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#inChannel",
+   "@type": "ObjectProperty",
+   "domain": "#Event",
+   "label": {
+    "": "in channel",
+    "ja": "チャネル"
+   },
+   "range": "#ONTOc1",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#deleted",
+   "@type": "ObjectProperty",
+   "domain": "#Event",
+   "label": {
+    "": "deleted",
+    "ja": "削除"
+   },
+   "range": "#Person"
+  },
+  {
+   "@id": "#publicFolder",
+   "@type": "DatatypeProperty",
+   "domain": "#OrgMember",
+   "label": {
+    "": "public folder",
+    "ja": "publicフォルダ"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#publicKey",
+   "@type": "DatatypeProperty",
+   "domain": "#OrgMember",
+   "label": {
+    "": "public key",
+    "ja": "公開鍵"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#holiday",
+   "@type": "DatatypeProperty",
+   "domain": "#BusinessCalendar",
+   "label": {
+    "": "holiday",
+    "ja": "休日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#weeklyHoliday",
+   "@type": "ObjectProperty",
+   "domain": "#BusinessCalendar",
+   "label": {
+    "": "weekly holiday",
+    "ja": "定休日の曜日"
+   },
+   "range": "#Weekday"
+  },
+  {
+   "@id": "#Weekday",
+   "@type": "Class",
+   "label": {
+    "": "Weekday",
+    "ja": "曜日"
+   }
+  },
+  {
+   "@id": "#_Monday",
+   "@type": "Class",
+   "label": {
+    "": "Monday",
+    "ja": "月曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#_Tuesday",
+   "@type": "Class",
+   "label": {
+    "": "Tuesday",
+    "ja": "火曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#_Wednesday",
+   "@type": "Class",
+   "label": {
+    "": "Wednesday",
+    "ja": "水曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#_Thursday",
+   "@type": "Class",
+   "label": {
+    "": "Thursday",
+    "ja": "木曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#_Friday",
+   "@type": "Class",
+   "label": {
+    "": "Friday",
+    "ja": "金曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#_Saturday",
+   "@type": "Class",
+   "label": {
+    "": "Saturday",
+    "ja": "土曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#_Sunday",
+   "@type": "Class",
+   "label": {
+    "": "Sunday",
+    "ja": "日曜日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Weekday"
+    }
+   ]
+  },
+  {
+   "@id": "#validThrough",
+   "@type": "DatatypeProperty",
+   "domain": "#Event",
+   "label": {
+    "": "valid through",
+    "ja": "暦の終わり"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#GraphRelation",
+   "@type": "Class"
+  },
+  {
+   "@id": "#ControlRelation",
+   "@type": "Class",
+   "label": {
+    "": "Control Relation",
+    "ja": "制御関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#arg1"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#arg2"
+    }
+   ]
+  },
+  {
+   "@id": "#arg1",
+   "@type": "Property",
+   "domain": "#ControlRelation"
+  },
+  {
+   "@id": "#arg2",
+   "@type": "Property",
+   "domain": "#ControlRelation"
+  },
+  {
+   "@id": "#Then",
+   "@type": "Class",
+   "label": {
+    "": "then"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ControlRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#Else",
+   "@type": "Class",
+   "label": {
+    "": "else"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ControlRelation"
+    }
+   ]
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#sendback"
+     },
+     "-",
+     {
+      "@id": "#isComplete"
+     }
+    ]
+   },
+   "@id": "#Sendback",
+   "@type": "Class",
+   "label": {
+    "": "Send Back",
+    "ja": "差戻し"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ControlRelation"
+    }
+   ]
+  },
+  {
+   "@id": "#RareEvent",
+   "@type": "Class"
+  },
+  {
+   "@id": "#retrieve",
+   "@type": "Property"
+  },
+  {
+   "@id": "#compensatesWith",
+   "@type": "Property",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#onto34",
+   "@type": "Property",
+   "subPropertyOf": [
+    "#retrieve"
+   ]
+  },
+  {
+   "@id": "#hasElement",
+   "@type": "Property",
+   "label": {
+    "": "has element",
+    "ja": "要素を持つ"
+   }
+  },
+  {
+   "@id": "#hasNestedElement",
+   "@type": "Property",
+   "label": {
+    "": "has nested element",
+    "ja": "入れ子をたどって要素を持つ"
+   },
+   "subPropertyOf": [
+    "#hasElement"
+   ]
+  },
+  {
+   "@id": "#ontoCl",
+   "@type": "Property",
+   "label": {
+    "": "clause",
+    "ja": "節"
+   }
+  },
+  {
+   "#builtInFunction": "addMonths",
+   "@id": "#AddMonths",
+   "@type": "Class",
+   "label": {
+    "": "add months",
+    "ja": "月の加算"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#addMonthsBase"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#addMonthsCount"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#addMonthsResult"
+    }
+   ]
+  },
+  {
+   "#externalSource": "kobuyCatalog",
+   "@id": "#CatalogItem",
+   "@type": "Class",
+   "label": {
+    "": "catalog item",
+    "ja": "商品"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#itemCode"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#itemName"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#searchText"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#supplier"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#unit"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#retrievedAt"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "dateParts",
+   "@id": "#DateParts",
+   "@type": "Class",
+   "label": {
+    "": "date parts",
+    "ja": "日付の部品"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#partsDate"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#dateYear"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#dateMonth"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#dateDay"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "daysInMonth",
+   "@id": "#DaysInMonth",
+   "@type": "Class",
+   "label": {
+    "": "days in month",
+    "ja": "月の日数"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#dateYear"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#dateMonth"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#monthDays"
+    }
+   ]
+  },
+  {
+   "#builtInFunction": "joinText",
+   "#onto34": {
+    "@id": "#_onto340"
+   },
+   "@id": "#JoinText",
+   "@type": "Class",
+   "label": {
+    "": "join text",
+    "ja": "文字列をつなぐ"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "minCardinality": 0,
+     "onProperty": "#parts"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#text"
+    }
+   ]
+  },
+  {
+   "@id": "#Place",
+   "@type": "Class"
+  },
+  {
+   "#externalSource": "kobuyQuote",
+   "@id": "#Quote",
+   "@type": "Class",
+   "label": {
+    "": "quote",
+    "ja": "見積"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#catalogItem"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#quantity"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#unitPrice"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#deliveryDate"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#validThrough"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#retrievedAt"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#retrievedFor"
+    }
+   ]
+  },
+  {
+   "#externalSource": "kobuyScreening",
+   "@id": "#ScreeningResult",
+   "@type": "Class",
+   "label": {
+    "": "screening result",
+    "ja": "反社チェック結果"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Event"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#party"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#verdict"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#checkedOn"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#retrievedAt"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_verdict_0000000004_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#_clear",
+   "@type": "Class",
+   "label": {
+    "": "clear",
+    "ja": "問題なし"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_verdict_0000000004_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_flagged",
+   "@type": "Class",
+   "label": {
+    "": "flagged",
+    "ja": "要確認"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_verdict_0000000004_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_pending",
+   "@type": "Class",
+   "label": {
+    "": "pending",
+    "ja": "確認中"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_verdict_0000000004_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#addMonthsBase",
+   "@type": "DatatypeProperty",
+   "domain": "#AddMonths",
+   "label": {
+    "": "add months base",
+    "ja": "基準日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#addMonthsCount",
+   "@type": "DatatypeProperty",
+   "domain": "#AddMonths",
+   "label": {
+    "": "add months count",
+    "ja": "月数"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#addMonthsResult",
+   "@type": "DatatypeProperty",
+   "domain": "#AddMonths",
+   "label": {
+    "": "add months result",
+    "ja": "結果"
+   },
+   "range": "date"
+  },
+  {
+   "#builtInFunction": "classOf",
+   "@id": "#ClassOf",
+   "@type": "Class",
+   "label": {
+    "": "class of",
+    "ja": "クラス"
+   },
+   "subClassOf": [
+    {
+     "@id": "#Constraint"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#instance"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#ofClass"
+    }
+   ]
+  },
+  {
+   "@id": "#instance",
+   "@type": "Property",
+   "domain": "#ClassOf",
+   "label": {
+    "": "instance",
+    "ja": "対象のノード"
+   }
+  },
+  {
+   "@id": "#ofClass",
+   "@type": "DatatypeProperty",
+   "domain": "#ClassOf",
+   "label": {
+    "": "of class",
+    "ja": "クラス"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#catalogItem",
+   "@type": "ObjectProperty",
+   "domain": "#Quote",
+   "label": {
+    "": "catalog item",
+    "ja": "商品"
+   },
+   "range": "#CatalogItem"
+  },
+  {
+   "@id": "#checkedOn",
+   "@type": "DatatypeProperty",
+   "domain": "#ScreeningResult",
+   "label": {
+    "": "checked on",
+    "ja": "確認日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#dateDay",
+   "@type": "DatatypeProperty",
+   "domain": "#DateParts",
+   "label": {
+    "": "date day",
+    "ja": "日"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#dateMonth",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "date month",
+    "ja": "月"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#dateYear",
+   "@type": "DatatypeProperty",
+   "domain": "#Constraint",
+   "label": {
+    "": "date year",
+    "ja": "年"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#deliveryDate",
+   "@type": "DatatypeProperty",
+   "domain": "#Quote",
+   "label": {
+    "": "delivery date",
+    "ja": "納期"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#holidays",
+   "@type": "DatatypeProperty",
+   "domain": "#BusinessDayAfter",
+   "label": {
+    "": "holidays",
+    "ja": "休日の並び"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#itemCode",
+   "@type": "DatatypeProperty",
+   "domain": "#CatalogItem",
+   "label": {
+    "": "item code",
+    "ja": "商品コード"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#itemName",
+   "@type": "DatatypeProperty",
+   "domain": "#CatalogItem",
+   "label": {
+    "": "item name",
+    "ja": "商品名"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#monthDays",
+   "@type": "DatatypeProperty",
+   "domain": "#DaysInMonth",
+   "label": {
+    "": "month days",
+    "ja": "月の日数"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#parts",
+   "@type": "DatatypeProperty",
+   "domain": "#JoinText",
+   "label": {
+    "": "parts",
+    "ja": "部分"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#partsDate",
+   "@type": "DatatypeProperty",
+   "domain": "#DateParts",
+   "label": {
+    "": "parts date",
+    "ja": "基準日"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#party",
+   "@type": "ObjectProperty",
+   "domain": "#ScreeningResult",
+   "label": {
+    "": "party",
+    "ja": "取引先"
+   },
+   "range": "#Place"
+  },
+  {
+   "@id": "#quantity",
+   "@type": "DatatypeProperty",
+   "domain": "#Quote",
+   "label": {
+    "": "quantity",
+    "ja": "数量"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#retrievedAt",
+   "@type": "DatatypeProperty",
+   "domain": "#Event",
+   "label": {
+    "": "retrieved at",
+    "ja": "取得日時"
+   },
+   "range": "dateTime"
+  },
+  {
+   "@id": "#retrievedFor",
+   "@type": "ObjectProperty",
+   "domain": "#Quote",
+   "label": {
+    "": "retrieved for",
+    "ja": "問い合わせた組織"
+   },
+   "range": "#Place"
+  },
+  {
+   "@id": "#searchDirective",
+   "@type": "Property",
+   "label": {
+    "": "search directive",
+    "ja": "検索の指示"
+   }
+  },
+  {
+   "@id": "#searchText",
+   "@type": "DatatypeProperty",
+   "domain": "#CatalogItem",
+   "label": {
+    "": "search text",
+    "ja": "検索語"
+   },
+   "range": "string",
+   "subPropertyOf": [
+    "#searchDirective"
+   ]
+  },
+  {
+   "@id": "#supplier",
+   "@type": "ObjectProperty",
+   "domain": "#CatalogItem",
+   "label": {
+    "": "supplier",
+    "ja": "サプライヤ"
+   },
+   "range": "#Place"
+  },
+  {
+   "@id": "#text",
+   "@type": "DatatypeProperty",
+   "domain": "#JoinText",
+   "label": {
+    "": "text",
+    "ja": "文字列"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#unit",
+   "@type": "DatatypeProperty",
+   "domain": "#CatalogItem",
+   "label": {
+    "": "unit",
+    "ja": "単位"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#unitPrice",
+   "@type": "DatatypeProperty",
+   "domain": "#Quote",
+   "label": {
+    "": "unit price",
+    "ja": "単価"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#utcOffset",
+   "@type": "DatatypeProperty",
+   "domain": "#BusinessCalendar",
+   "label": {
+    "": "UTC offset",
+    "ja": "時刻帯"
+   },
+   "range": "duration"
+  },
+  {
+   "@id": "#verdict",
+   "@type": "ObjectProperty",
+   "domain": "#ScreeningResult",
+   "label": {
+    "": "verdict",
+    "ja": "判定"
+   },
+   "range": "#_AutomaticGeneration_verdict_0000000004_SelectorClass"
+  },
+  {
+   "@id": "#weeklyHolidays",
+   "@type": "ObjectProperty",
+   "domain": "#BusinessDayAfter",
+   "label": {
+    "": "weekly holidays",
+    "ja": "定休日の曜日の並び"
+   },
+   "range": "#Weekday"
+  }
+ ],
+ "label": {
+  "": "Ontology",
+  "ja": "オントロジー"
+ }
+}

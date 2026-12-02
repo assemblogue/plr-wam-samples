@@ -1,0 +1,155 @@
+{
+ "_comment": "グループ承認（量化）の例題のオントロジー（tool/make_kobuy_approval.py が書き出す）。承認の仕方を金額で選ぶ——100万円未満なら課長が1人で承認、100万円以上なら承認グループ（鈴木・山本・田中）の過半数（系の量化 割合超 0.5）で承認する",
+ "@id": "urn:kapp:ontology",
+ "@type": "Ontology",
+ "agentProperty": "agent",
+ "channelProperty": "inChannel",
+ "defines": [
+  {
+   "@id": "urn:kapp:amount",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "金額"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "urn:kapp:approvalAmount",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "金額"
+   },
+   "range": "nonNegativeInteger",
+   "subPropertyOf": "#refersTo",
+   "_comment": "承認から見た金額——注文者が入れた値を承認者が読む（R517）"
+  },
+  {
+   "@id": "urn:kapp:orderAmount",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "発注金額"
+   },
+   "range": "nonNegativeInteger",
+   "subPropertyOf": "#refersTo",
+   "_comment": "発注から見た金額——注文者が入れた値を発注担当が読む（R517）"
+  },
+  {
+   "@id": "urn:kapp:orderer",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "注文者"
+   },
+   "range": "#Person"
+  },
+  {
+   "@id": "urn:kapp:Purchase",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "購買"
+   }
+  },
+  {
+   "@id": "urn:kapp:Order",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kapp:amount",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "注文"
+   }
+  },
+  {
+   "@id": "urn:kapp:Approval",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kapp:approvalAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認"
+   }
+  },
+  {
+   "@id": "urn:kapp:PurchaseOrder",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kapp:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "発注"
+   }
+  },
+  {
+   "@id": "urn:kapp:ApprovalRoute",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kapp:amount",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kapp:orderer",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認の仕方"
+   }
+  }
+ ]
+}

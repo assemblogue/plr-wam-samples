@@ -1,0 +1,31 @@
+as urn:person:山田
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002
+new urn:kobuy2:line-1 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines
+ok urn:kobuy2:rule.Purchase#入力
+as urn:person:佐藤
+set urn:kobuy2:rule.ApprovalFlow.small#承認1 urn:kobuy2:approvalDecision urn:kobuy2:Approve
+ok urn:kobuy2:rule.ApprovalFlow.small#承認1
+as urn:person:小川
+set urn:kobuy2:rule.LineFulfilment#受付 urn:kobuy2:receptionDecision urn:kobuy2:ReceiveLine
+ok urn:kobuy2:rule.LineFulfilment#受付
+set urn:kobuy2:rule.LineAfterReception.receive#納期 urn:kobuy2:plannedDeliveryDate 2026-12-01
+ok urn:kobuy2:rule.LineAfterReception.receive#納期
+set urn:kobuy2:rule.ShipRound.next#出荷 urn:kobuy2:shipQuantity 2
+set urn:kobuy2:rule.ShipRound.next#出荷 urn:kobuy2:cancelledQuantity 0
+set urn:kobuy2:rule.ShipRound.next#出荷 urn:kobuy2:shipDate 2026-11-28
+ok urn:kobuy2:rule.ShipRound.next#出荷
+as urn:person:中村
+set urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検査 urn:kobuy2:inspectedQuantity 2
+set urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検査 urn:kobuy2:inspectionDate 2026-11-30
+ok urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検査
+as urn:person:田中
+set urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収 urn:kobuy2:acceptedQuantity 2
+set urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収 urn:kobuy2:returnedQuantity 0
+set urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収 urn:kobuy2:acceptanceDate 2026-12-01
+ok urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収
+as urn:person:山田
+ok @注文
+list
+end

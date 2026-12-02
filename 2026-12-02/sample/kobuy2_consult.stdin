@@ -1,0 +1,14 @@
+as urn:person:山田
+start urn:kobuy2:Consultation channel urn:channel:備品の相談 urn:kobuy2:consultBody プロジェクタはX200とX300のどちらがよいでしょうか as @備品
+ok @備品
+start urn:kobuy2:Consultation channel urn:channel:経理への相談 urn:kobuy2:consultBody 研究費で備品を買うときの科目を教えてください as @経理
+ok @経理
+start urn:kobuy2:Consultation urn:kobuy2:consultBody チャネルを選ばない相談
+as urn:person:鈴木
+list
+show @備品
+show @経理
+as urn:person:高橋
+list
+show @経理
+end

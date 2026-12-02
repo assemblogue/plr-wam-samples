@@ -1,0 +1,863 @@
+{
+ "_comment": "避難所の質問紙の例題のオントロジー（tool/make_shelter_survey.py が書き出す）。避難した本人が自分で業務フローを起案し、生活状況票と健康状態票を記入して終わる（橋田さんの決め 11/24：使う人は本人1人）。選択肢は値域のクラスの下位クラス",
+ "@id": "urn:sh:ontology",
+ "@type": "Ontology",
+ "agentProperty": "agent",
+ "channelProperty": "inChannel",
+ "defines": [
+  {
+   "@id": "urn:sh:HousingDamage",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "住まいの被害"
+   }
+  },
+  {
+   "@id": "urn:sh:TotalLoss",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:HousingDamage"
+   ],
+   "label": {
+    "ja": "全壊"
+   }
+  },
+  {
+   "@id": "urn:sh:HalfLoss",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:HousingDamage"
+   ],
+   "label": {
+    "ja": "半壊"
+   }
+  },
+  {
+   "@id": "urn:sh:PartialLoss",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:HousingDamage"
+   ],
+   "label": {
+    "ja": "一部損壊"
+   }
+  },
+  {
+   "@id": "urn:sh:NoDamage",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:HousingDamage"
+   ],
+   "label": {
+    "ja": "被害なし"
+   }
+  },
+  {
+   "@id": "urn:sh:DamageUnknown",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:HousingDamage"
+   ],
+   "label": {
+    "ja": "不明"
+   }
+  },
+  {
+   "@id": "urn:sh:HousingDamageOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:HousingDamage"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:CareNeed",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "要配慮"
+   }
+  },
+  {
+   "@id": "urn:sh:Over75",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "高齢（75歳以上）"
+   }
+  },
+  {
+   "@id": "urn:sh:Disability",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "障害"
+   }
+  },
+  {
+   "@id": "urn:sh:Pregnant",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "妊娠中"
+   }
+  },
+  {
+   "@id": "urn:sh:WithInfant",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "乳幼児同伴"
+   }
+  },
+  {
+   "@id": "urn:sh:LimitedJapanese",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "日本語が不自由"
+   }
+  },
+  {
+   "@id": "urn:sh:NoCareNeed",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "要配慮なし"
+   }
+  },
+  {
+   "@id": "urn:sh:CareNeedOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:CareNeed"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:DietRestriction",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "食事の制限"
+   }
+  },
+  {
+   "@id": "urn:sh:FoodAllergy",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:DietRestriction"
+   ],
+   "label": {
+    "ja": "食物アレルギー"
+   }
+  },
+  {
+   "@id": "urn:sh:ReligiousDiet",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:DietRestriction"
+   ],
+   "label": {
+    "ja": "宗教上の制限"
+   }
+  },
+  {
+   "@id": "urn:sh:Dysphagia",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:DietRestriction"
+   ],
+   "label": {
+    "ja": "飲み込みにくい"
+   }
+  },
+  {
+   "@id": "urn:sh:NoRestriction",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:DietRestriction"
+   ],
+   "label": {
+    "ja": "制限なし"
+   }
+  },
+  {
+   "@id": "urn:sh:DietRestrictionOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:DietRestriction"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:SleepState",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "睡眠"
+   }
+  },
+  {
+   "@id": "urn:sh:SleepWell",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:SleepState"
+   ],
+   "label": {
+    "ja": "眠れている"
+   }
+  },
+  {
+   "@id": "urn:sh:SleepSometimes",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:SleepState"
+   ],
+   "label": {
+    "ja": "眠れないことがある"
+   }
+  },
+  {
+   "@id": "urn:sh:SleepPoorly",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:SleepState"
+   ],
+   "label": {
+    "ja": "ほとんど眠れない"
+   }
+  },
+  {
+   "@id": "urn:sh:SleepStateOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:SleepState"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:Symptom",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "症状"
+   }
+  },
+  {
+   "@id": "urn:sh:Fever",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Symptom"
+   ],
+   "label": {
+    "ja": "発熱"
+   }
+  },
+  {
+   "@id": "urn:sh:Cough",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Symptom"
+   ],
+   "label": {
+    "ja": "咳"
+   }
+  },
+  {
+   "@id": "urn:sh:Gastro",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Symptom"
+   ],
+   "label": {
+    "ja": "下痢や嘔吐"
+   }
+  },
+  {
+   "@id": "urn:sh:Headache",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Symptom"
+   ],
+   "label": {
+    "ja": "頭痛"
+   }
+  },
+  {
+   "@id": "urn:sh:NoSymptom",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Symptom"
+   ],
+   "label": {
+    "ja": "症状なし"
+   }
+  },
+  {
+   "@id": "urn:sh:SymptomOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Symptom"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:Injury",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "けが"
+   }
+  },
+  {
+   "@id": "urn:sh:NoInjury",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Injury"
+   ],
+   "label": {
+    "ja": "けがなし"
+   }
+  },
+  {
+   "@id": "urn:sh:MinorInjury",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Injury"
+   ],
+   "label": {
+    "ja": "軽いけが"
+   }
+  },
+  {
+   "@id": "urn:sh:NeedsTreatment",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Injury"
+   ],
+   "label": {
+    "ja": "手当てが要る"
+   }
+  },
+  {
+   "@id": "urn:sh:InjuryOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:Injury"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:ChronicIllness",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "持病"
+   }
+  },
+  {
+   "@id": "urn:sh:Hypertension",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "高血圧"
+   }
+  },
+  {
+   "@id": "urn:sh:Diabetes",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "糖尿病"
+   }
+  },
+  {
+   "@id": "urn:sh:HeartDisease",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "心臓の病気"
+   }
+  },
+  {
+   "@id": "urn:sh:RespiratoryDisease",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "呼吸器の病気"
+   }
+  },
+  {
+   "@id": "urn:sh:Dialysis",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "透析"
+   }
+  },
+  {
+   "@id": "urn:sh:NoIllness",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "持病なし"
+   }
+  },
+  {
+   "@id": "urn:sh:ChronicIllnessOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:ChronicIllness"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:MentalState",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "心の状態"
+   }
+  },
+  {
+   "@id": "urn:sh:Calm",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:MentalState"
+   ],
+   "label": {
+    "ja": "落ち着いている"
+   }
+  },
+  {
+   "@id": "urn:sh:Anxious",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:MentalState"
+   ],
+   "label": {
+    "ja": "不安が強い"
+   }
+  },
+  {
+   "@id": "urn:sh:NoSleepNoAppetite",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:MentalState"
+   ],
+   "label": {
+    "ja": "眠れず食欲もない"
+   }
+  },
+  {
+   "@id": "urn:sh:MentalStateOther",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:sh:MentalState"
+   ],
+   "label": {
+    "ja": "その他"
+   }
+  },
+  {
+   "@id": "urn:sh:evacuee",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "避難者"
+   },
+   "range": "#Person"
+  },
+  {
+   "@id": "urn:sh:familyCount",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "同行の家族の人数（人）"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "urn:sh:housingDamage",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "住まいの被害"
+   },
+   "range": "urn:sh:HousingDamage"
+  },
+  {
+   "@id": "urn:sh:housingDamageDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "住まいの被害の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:careNeed",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "要配慮"
+   },
+   "range": "urn:sh:CareNeed"
+  },
+  {
+   "@id": "urn:sh:careNeedDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "要配慮の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:dietRestriction",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "食事の制限"
+   },
+   "range": "urn:sh:DietRestriction"
+  },
+  {
+   "@id": "urn:sh:dietDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "食事の制限の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:sleep",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "睡眠"
+   },
+   "range": "urn:sh:SleepState"
+  },
+  {
+   "@id": "urn:sh:sleepDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "睡眠の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:withPet",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "ペット同伴"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "urn:sh:temperature",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "体温（℃）"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "urn:sh:symptom",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "症状"
+   },
+   "range": "urn:sh:Symptom"
+  },
+  {
+   "@id": "urn:sh:symptomDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "症状の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:injury",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "けが"
+   },
+   "range": "urn:sh:Injury"
+  },
+  {
+   "@id": "urn:sh:injuryDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "けがの内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:chronicIllness",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "持病"
+   },
+   "range": "urn:sh:ChronicIllness"
+  },
+  {
+   "@id": "urn:sh:chronicIllnessDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "持病の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:medicineShort",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "薬が足りない"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "urn:sh:mentalState",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "心の状態"
+   },
+   "range": "urn:sh:MentalState"
+  },
+  {
+   "@id": "urn:sh:mentalStateDetail",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "心の状態の内容"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:sh:ShelterSupport",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:evacuee",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "避難者支援"
+   }
+  },
+  {
+   "@id": "urn:sh:LivingForm",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:evacuee",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:familyCount",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:housingDamage",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:housingDamageDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:careNeed",
+     "minCardinality": 1,
+     "maxCardinality": 7
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:careNeedDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:dietRestriction",
+     "minCardinality": 1,
+     "maxCardinality": 5
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:dietDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:sleep",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:sleepDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:withPet",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "生活状況票"
+   }
+  },
+  {
+   "@id": "urn:sh:HealthForm",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:evacuee",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:temperature",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:symptom",
+     "minCardinality": 1,
+     "maxCardinality": 6
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:symptomDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:injury",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:injuryDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:chronicIllness",
+     "minCardinality": 1,
+     "maxCardinality": 7
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:chronicIllnessDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:medicineShort",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:mentalState",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:sh:mentalStateDetail",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "健康状態票"
+   }
+  }
+ ]
+}

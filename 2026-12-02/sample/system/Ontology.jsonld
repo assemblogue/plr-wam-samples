@@ -1,0 +1,1770 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/release_1127c/Ontology.xlsx",
+  "sha256": "f38a6bf8a3373cb39adbd9da15c9ca5b69f874d74a006627d1d720f8180a21cd"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "@id": "ONTO",
+ "@type": "PlrOntology",
+ "defines": [
+  {
+   "@id": "#ONTO",
+   "@type": "Class",
+   "label": {
+    "": "Ontology",
+    "ja": "オントロジー"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto1"
+    }
+   ]
+  },
+  {
+   "@id": "#onto0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO",
+   "format": {
+    "": "[]"
+   },
+   "label": {
+    "": "name",
+    "ja": "名前"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO",
+   "label": {
+    "": "abberv name",
+    "ja": "短縮名"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#ONTO1",
+   "@type": "Class",
+   "abbrev": {
+    "": ""
+   },
+   "format": {
+    "": "[%onto0]"
+   },
+   "label": {
+    "": "Class",
+    "ja": "クラス"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#ontoID"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#onto5"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_Ontology_ontoID"
+    },
+    {
+     "@id": "#ONTO0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#ontoD"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#onto10"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#builtInFunction"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#compensatesWith"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#coAuthored"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#externalSource"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoID",
+   "@type": "DatatypeProperty",
+   "domain": "#_AutomaticGeneration_Super_Ontology_ontoID",
+   "label": {
+    "": "ontoID"
+   },
+   "range": "token"
+  },
+  {
+   "#onto34": {
+    "@id": "#_onto340"
+   },
+   "@id": "#onto5",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO1",
+   "format": {
+    "": "([])"
+   },
+   "label": {
+    "": "prop spec",
+    "ja": "属性指定"
+   },
+   "range": "#ONTO4"
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#onto5"
+     },
+     "|",
+     {
+      "@id": "#ontoA"
+     }
+    ]
+   },
+   "@id": "#ONTO4",
+   "@type": "Class",
+   "abbrev": {
+    "": ""
+   },
+   "format": {
+    "": "{[%onto30].}{.[%onto31]}"
+   },
+   "label": {
+    "": "Property",
+    "ja": "属性"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#ontoA"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto30"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto31"
+    },
+    {
+     "@id": "#GraphRelation"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoA",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO4",
+   "format": {
+    "": "[]"
+   },
+   "label": {
+    "": "prop body",
+    "ja": "属性本体"
+   },
+   "range": "#ONTO3"
+  },
+  {
+   "@id": "#ONTO3",
+   "@type": "Class",
+   "abbrev": {
+    "": ""
+   },
+   "format": {
+    "": "[%onto0]"
+   },
+   "label": {
+    "": "Property Body",
+    "ja": "属性本体"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#ontoID"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_Ontology_ontoID"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto8"
+    },
+    {
+     "@type": "Restriction",
+     "cardinality": 1,
+     "onProperty": "#onto32"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#onto33"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto34"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto35"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto36"
+    },
+    {
+     "@id": "#ONTO"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_Super_Ontology_ontoID",
+   "@type": "Class"
+  },
+  {
+   "@id": "#onto8",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO3",
+   "label": {
+    "": "format",
+    "ja": "書式"
+   },
+   "range": "#ONTO8"
+  },
+  {
+   "@id": "#ONTO8",
+   "@type": "Class",
+   "label": {
+    "ja": "書式"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto80"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto81"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto82"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_Ontology_onto80"
+    },
+    {
+     "@id": "#ONTO"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "@id": "#onto80",
+   "@type": "DatatypeProperty",
+   "domain": "#_AutomaticGeneration_Super_Ontology_onto80",
+   "label": {
+    "": "prefix",
+    "ja": "接頭辞"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto81",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO8",
+   "label": {
+    "": "infix",
+    "ja": "接中辞"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto82",
+   "@type": "DatatypeProperty",
+   "domain": "#_AutomaticGeneration_Super_Ontology_onto80",
+   "label": {
+    "": "postfix",
+    "ja": "接尾辞"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto32",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO3",
+   "format": {
+    "": "[]"
+   },
+   "label": {
+    "": "value",
+    "ja": "値"
+   },
+   "range": "#ONTO0"
+  },
+  {
+   "@id": "#ONTO0",
+   "@type": "Class",
+   "label": {
+    "": "Value",
+    "ja": "値"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "@id": "#ONTO02",
+   "@type": "Class",
+   "label": {
+    "": "Literal",
+    "ja": "リテラル"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO0"
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#ontoFMT"
+    }
+   ]
+  },
+  {
+   "@id": "#ontoFMT",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO02",
+   "label": {
+    "": "format",
+    "ja": "書式"
+   },
+   "range": "#ONTOfmt"
+  },
+  {
+   "@id": "#ONTOfmt",
+   "@type": "Class",
+   "label": {
+    "ja": "書式"
+   },
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto80"
+    },
+    {
+     "@id": "#_AutomaticGeneration_Super_Ontology_onto80"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "minCardinality": 0,
+     "onProperty": "#onto82"
+    },
+    {
+     "@id": "#ONTO"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_Super_Ontology_onto80",
+   "@type": "Class"
+  },
+  {
+   "@id": "#ONTO20",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto200]~}{~[%onto201]}"
+   },
+   "label": {
+    "": "Integer",
+    "ja": "整数"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto200"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto201"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto202"
+    }
+   ]
+  },
+  {
+   "@id": "#onto200",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO20",
+   "label": {
+    "": "min",
+    "ja": "最小"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto201",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO20",
+   "label": {
+    "": "max",
+    "ja": "最大"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto202",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO20",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#ONTO26",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto260]~}{~[%onto261]}"
+   },
+   "label": {
+    "": "Positive Integer",
+    "ja": "正整数"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto260"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto261"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto262"
+    }
+   ]
+  },
+  {
+   "@id": "#onto260",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO26",
+   "label": {
+    "": "min",
+    "ja": "最小"
+   },
+   "range": "positiveInteger"
+  },
+  {
+   "@id": "#onto261",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO26",
+   "label": {
+    "": "max",
+    "ja": "最大"
+   },
+   "range": "positiveInteger"
+  },
+  {
+   "@id": "#onto262",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO26",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "positiveInteger"
+  },
+  {
+   "@id": "#ONTO27",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto270]~}{~[%onto271]}"
+   },
+   "label": {
+    "": "Non-Negative Integer",
+    "ja": "非負整数"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto270"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto271"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto272"
+    }
+   ]
+  },
+  {
+   "@id": "#onto270",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO27",
+   "label": {
+    "": "min",
+    "ja": "最小"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "#onto271",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO27",
+   "label": {
+    "": "max",
+    "ja": "最大"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "#onto272",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO27",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "#ONTO21",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto210]~}{~[%onto211]}"
+   },
+   "label": {
+    "": "Decimal",
+    "ja": "十進数"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto210"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto211"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto212"
+    }
+   ]
+  },
+  {
+   "@id": "#onto210",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO21",
+   "label": {
+    "": "min",
+    "ja": "最小"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#onto211",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO21",
+   "label": {
+    "": "max",
+    "ja": "最大"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#onto212",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO21",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "decimal"
+  },
+  {
+   "@id": "#ONTO22",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto220]~}{~[%onto221]}"
+   },
+   "label": {
+    "": "String",
+    "ja": "文字列"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto220"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto221"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto222"
+    }
+   ]
+  },
+  {
+   "@id": "#onto220",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO22",
+   "label": {
+    "": "shortest",
+    "ja": "最短"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto221",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO22",
+   "label": {
+    "": "longest",
+    "ja": "最長"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto222",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO22",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#ONTO23",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto230]~}{~[%onto231]}"
+   },
+   "label": {
+    "": "DateTime",
+    "ja": "日時"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto230"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto231"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto232"
+    }
+   ]
+  },
+  {
+   "@id": "#onto230",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO23",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "dateTime"
+  },
+  {
+   "@id": "#onto231",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO23",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "dateTime"
+  },
+  {
+   "@id": "#onto232",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO23",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "dateTime"
+  },
+  {
+   "@id": "#ONTO24",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto240]~}{~[%onto241]}"
+   },
+   "label": {
+    "": "Date",
+    "ja": "日付"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto240"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto241"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto242"
+    }
+   ]
+  },
+  {
+   "@id": "#onto240",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO24",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#onto241",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO24",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#onto242",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO24",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "#ONTO25",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto250]~}{~[%onto251]}"
+   },
+   "label": {
+    "": "Time",
+    "ja": "時刻"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto250"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto251"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto252"
+    }
+   ]
+  },
+  {
+   "@id": "#onto250",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO25",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "time"
+  },
+  {
+   "@id": "#onto251",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO25",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "time"
+  },
+  {
+   "@id": "#onto252",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO25",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "time"
+  },
+  {
+   "@id": "#ONTO28",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto280]~}{~[%onto281]}"
+   },
+   "label": {
+    "": "Year",
+    "ja": "年"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto280"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto281"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto282"
+    }
+   ]
+  },
+  {
+   "@id": "#onto280",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO28",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "gYear"
+  },
+  {
+   "@id": "#onto281",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO28",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "gYear"
+  },
+  {
+   "@id": "#onto282",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO28",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "gYear"
+  },
+  {
+   "@id": "#ONTO29",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto290]~}{~[%onto291]}"
+   },
+   "label": {
+    "": "Year Month",
+    "ja": "年月"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto290"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto291"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto292"
+    }
+   ]
+  },
+  {
+   "@id": "#onto290",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO29",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "gYearMonth"
+  },
+  {
+   "@id": "#onto291",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO29",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "gYearMonth"
+  },
+  {
+   "@id": "#onto292",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO29",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "gYearMonth"
+  },
+  {
+   "@id": "#ONTO2a",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto2a0]~}{~[%onto2a1]}"
+   },
+   "label": {
+    "": "Month",
+    "ja": "月"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2a0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2a1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2a2"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2a0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2a",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "gMonth"
+  },
+  {
+   "@id": "#onto2a1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2a",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "gMonth"
+  },
+  {
+   "@id": "#onto2a2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2a",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "gMonth"
+  },
+  {
+   "@id": "#ONTO2b",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto2b0]~}{~[%onto2b1]}"
+   },
+   "label": {
+    "": "Day",
+    "ja": "日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2b0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2b1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2b2"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2b0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2b",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "gDay"
+  },
+  {
+   "@id": "#onto2b1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2b",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "gDay"
+  },
+  {
+   "@id": "#onto2b2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2b",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "gDay"
+  },
+  {
+   "@id": "#ONTO2c",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto2c0]~}{~[%onto2c1]}"
+   },
+   "label": {
+    "": "Month Day",
+    "ja": "月日"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2c0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2c1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2c2"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2c0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2c",
+   "label": {
+    "": "earliest",
+    "ja": "最古"
+   },
+   "range": "gMonthDay"
+  },
+  {
+   "@id": "#onto2c1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2c",
+   "label": {
+    "": "latest",
+    "ja": "最新"
+   },
+   "range": "gMonthDay"
+  },
+  {
+   "@id": "#onto2c2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2c",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "gMonthDay"
+  },
+  {
+   "@id": "#ONTO2d",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto2d0]~}{~[%onto2d1]}"
+   },
+   "label": {
+    "": "URL",
+    "ja": "URL"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2d0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2d1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2d2"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2d0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2d",
+   "label": {
+    "": "shortest",
+    "ja": "最短"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto2d1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2d",
+   "label": {
+    "": "longest",
+    "ja": "最長"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto2d2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2d",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "anyURI"
+  },
+  {
+   "@id": "#ONTO2e",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto2e0]~}{~[%onto2e1]}"
+   },
+   "label": {
+    "": "Token",
+    "ja": "トークン"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2e0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2e1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2e2"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2e0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2e",
+   "label": {
+    "": "shortest",
+    "ja": "最短"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto2e1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2e",
+   "label": {
+    "": "longest",
+    "ja": "最長"
+   },
+   "range": "integer"
+  },
+  {
+   "@id": "#onto2e2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2e",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#ONTO2f",
+   "@type": "Class",
+   "label": {
+    "": "Boolean",
+    "ja": "真偽値"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2f0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2f1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2f2"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2f3"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2f4"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2f0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2f",
+   "label": {
+    "": "true label",
+    "ja": "真の語"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto2f1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2f",
+   "label": {
+    "": "false label",
+    "ja": "偽の語"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto2f2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2f",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "#onto2f3",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2f",
+   "label": {
+    "": "true abbreviation",
+    "ja": "真の略記"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#onto2f4",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2f",
+   "label": {
+    "": "false abbreviation",
+    "ja": "偽の略記"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "#ONTO2g",
+   "@type": "Class",
+   "format": {
+    "": " {[%onto2g0]~}{~[%onto2g1]}"
+   },
+   "label": {
+    "": "Duration",
+    "ja": "時間長"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2g0"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2g1"
+    },
+    {
+     "@type": "Restriction",
+     "maxCardinality": 1,
+     "onProperty": "#onto2g2"
+    }
+   ]
+  },
+  {
+   "@id": "#onto2g0",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2g",
+   "label": {
+    "": "shortest",
+    "ja": "最短"
+   },
+   "range": "duration"
+  },
+  {
+   "@id": "#onto2g1",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2g",
+   "label": {
+    "": "longest",
+    "ja": "最長"
+   },
+   "range": "duration"
+  },
+  {
+   "@id": "#onto2g2",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO2g",
+   "label": {
+    "": "default",
+    "ja": "デフォルト"
+   },
+   "range": "duration"
+  },
+  {
+   "@id": "#ONTO2h",
+   "@type": "Class",
+   "label": {
+    "": "Multimedia Data",
+    "ja": "マルチメディア"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO02"
+    }
+   ]
+  },
+  {
+   "@id": "#onto33",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO3",
+   "label": {
+    "": "subprop",
+    "ja": "下位属性"
+   },
+   "range": "#ONTO3"
+  },
+  {
+   "@id": "#onto34",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO3",
+   "label": {
+    "": "collection type",
+    "ja": "集まりの種類"
+   },
+   "range": "#_AutomaticGeneration_onto34_0000000008_SelectorClass"
+  },
+  {
+   "@id": "#_onto340",
+   "@type": "Class",
+   "label": {
+    "": "ordered",
+    "ja": "列"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_onto34_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_onto341",
+   "@type": "Class",
+   "label": {
+    "": "multiset",
+    "ja": "多重集合"
+   },
+   "selected": true,
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_onto34_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#_AutomaticGeneration_onto34_0000000008_SelectorClass",
+   "@type": "Class"
+  },
+  {
+   "@id": "#_onto342",
+   "@type": "Class",
+   "label": {
+    "": "set",
+    "ja": "集合"
+   },
+   "subClassOf": [
+    {
+     "@id": "#_AutomaticGeneration_onto34_0000000008_SelectorClass"
+    }
+   ]
+  },
+  {
+   "@id": "#onto35",
+   "@type": "DatatypeProperty",
+   "defaultValue": false,
+   "domain": "#ONTO3",
+   "label": {
+    "": "partial",
+    "ja": "部分的"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "#onto36",
+   "@type": "DatatypeProperty",
+   "defaultValue": false,
+   "domain": "#ONTO3",
+   "label": {
+    "": "system-written",
+    "ja": "系が書く値"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "#onto30",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO4",
+   "label": {
+    "": "minOccurrence",
+    "ja": "最小"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "#onto31",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO4",
+   "label": {
+    "": "maxOccurrence",
+    "ja": "最大"
+   },
+   "range": "nonNegativeInteger"
+  },
+  {
+   "@id": "#ontoD",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO1",
+   "label": {
+    "": "duration",
+    "ja": "時間長"
+   },
+   "range": "duration"
+  },
+  {
+   "#onto34": {
+    "@id": "#_onto340"
+   },
+   "@id": "#onto10",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO1",
+   "label": {
+    "": "subclass",
+    "ja": "下位クラス"
+   },
+   "range": "#ONTO1"
+  },
+  {
+   "@id": "#builtInFunction",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO1",
+   "label": {
+    "": "built-in fuction",
+    "ja": "組込関数"
+   },
+   "range": "token"
+  },
+  {
+   "@id": "#compensatesWith",
+   "@type": "ObjectProperty",
+   "domain": "#ONTO1",
+   "label": {
+    "": "compensates with",
+    "ja": "補償"
+   },
+   "range": "#ONTO1"
+  },
+  {
+   "@id": "#coAuthored",
+   "@type": "DatatypeProperty",
+   "defaultValue": false,
+   "domain": "#ONTO1",
+   "label": {
+    "": "coauthored",
+    "ja": "共著"
+   },
+   "range": "boolean"
+  },
+  {
+   "@id": "#GraphRelation",
+   "@type": "Class"
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#onto32"
+     }
+    ]
+   },
+   "@id": "#ONTOrv",
+   "@type": "Class",
+   "label": {
+    "": "Value Relation",
+    "ja": "値の関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#onto10"
+     }
+    ]
+   },
+   "@id": "#ONTOrc",
+   "@type": "Class",
+   "label": {
+    "": "Subclass Relation",
+    "ja": "下位クラスの関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "#linkPath": {
+    "@list": [
+     {
+      "@id": "#onto33"
+     }
+    ]
+   },
+   "@id": "#ONTOrp",
+   "@type": "Class",
+   "label": {
+    "": "Subproperty Relation",
+    "ja": "下位属性の関係"
+   },
+   "subClassOf": [
+    {
+     "@id": "#GraphRelation"
+    },
+    {
+     "@id": "#ONTOm"
+    }
+   ]
+  },
+  {
+   "@id": "#ONTOm",
+   "@type": "Class",
+   "label": {
+    "": "Meta Class",
+    "ja": "メタオントロジーのクラス"
+   },
+   "subClassOf": [
+    {
+     "@id": "#ONTO"
+    }
+   ]
+  },
+  {
+   "@id": "#externalSource",
+   "@type": "DatatypeProperty",
+   "domain": "#ONTO1",
+   "label": {
+    "": "external source",
+    "ja": "問い合わせ先"
+   },
+   "range": "token"
+  }
+ ],
+ "label": {
+  "": "Ontology",
+  "ja": "オントロジー"
+ }
+}

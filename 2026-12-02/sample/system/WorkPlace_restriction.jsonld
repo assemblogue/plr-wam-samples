@@ -1,0 +1,94 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/varfor_1128/WorkPlace.xlsx",
+  "sha256": "508a716cbd8a0ca75575445c59504d5950b90d1b96cdabad566da5a231d778b4"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "ONTO",
+  "defines": [
+   {
+    "#Next": "i"
+   },
+   {
+    "#Task": "I"
+   },
+   {
+    "#Constraint": "I"
+   },
+   {
+    "#existing": "n"
+   },
+   {
+    "#once": "n"
+   },
+   {
+    "#variableFor": "n"
+   },
+   {
+    "#completeByOkButton": "h"
+   },
+   {
+    "#isComplete": "n"
+   },
+   {
+    "#complete": "n"
+   },
+   {
+    "#completeOrSuspendByOkButton": "n"
+   },
+   {
+    "#truthValue": "n"
+   },
+   {
+    "#okButton": "n"
+   },
+   {
+    "#pullback": "n"
+   },
+   {
+    "#sendback": "n"
+   },
+   {
+    "#workplaceMark": "h"
+   },
+   {
+    "#ontoMark": "h"
+   },
+   {
+    "#currentPublicMark": "h"
+   },
+   {
+    "#markedWorkplace": "h"
+   },
+   {
+    "#trial": "h"
+   },
+   {
+    "#verifier": "h"
+   },
+   {
+    "#searchScope": "h"
+   },
+   {
+    "#contentHash": "h"
+   },
+   {
+    "#versionRoot": "h"
+   },
+   {
+    "#previousMark": "h"
+   },
+   {
+    "#changedPart": "h"
+   },
+   {
+    "#initiator": "h"
+   }
+  ],
+  "label": {
+   "": "Ontology",
+   "ja": "オントロジー"
+  }
+ }
+}
