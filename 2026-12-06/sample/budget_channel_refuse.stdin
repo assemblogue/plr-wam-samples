@@ -1,0 +1,4 @@
+as urn:entity:山田
+start ONTOc1 ontoC urn:bud:設定.予算合計 onto0 合計2 as @合計
+list
+end
