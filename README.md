@@ -16,6 +16,8 @@
 | `2026-10-21/sample/` | 2026-10-21 版（plrDart の master `4e925d76`） |
 | `2026-11-08/sample/` | 2026-11-08 版（新しい核。plrDart の `wam/records-with-segments` `f4d7c9862` の例題。EXE は plrDart の `wam/exe-2026-11-08` `15765af1f` で作った） |
 | `2026-11-25/sample/` | 2026-11-25 版（新しい核が既定。避難所の例題を含む。EXE は plrDart の `wam/exe-2026-11-25` `0f5c9fa68` で作った） |
+| `2026-12-06/sample/` | 2026-12-06 版（出張の例題。EXE は plrDart の `kgwf2b/exe-2026-12-06` `9dd795d8d` で作った） |
+| `2026-12-05/sample/` | 2026-12-05 版（出張の例題に、親を付けずに作れないときの手がかり・一覧の業務フローの名前・行をいくつも足す `add_new_nodes` を入れた版。2026-12-06 版の後に作った。EXE は plrDart の `kgwf2b/exe-2026-12-05` `37b5a8f65` で作った） |
 
 ```
 sample/quote_graph_*      見積書（空から作る）
