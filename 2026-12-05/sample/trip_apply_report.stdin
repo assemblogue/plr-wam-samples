@@ -1,0 +1,28 @@
+as urn:person:山田
+new urn:trip:trip-1 urn:trip:Trip urn:trip:traveller urn:person:山田 urn:trip:budget 個人研究費 into @山田 urn:trip:trip
+new urn:trip:day-1 urn:trip:TripDay urn:trip:date 2026-12-10 urn:trip:dayKind urn:trip:TravelDay into urn:trip:trip-1 urn:trip:day
+new urn:trip:move-1 urn:trip:Move urn:trip:transport urn:trip:Air urn:trip:departure 大通 urn:trip:via 新千歳空港 urn:trip:arrival 品川 urn:trip:businessKind urn:trip:Stay into urn:trip:day-1 urn:trip:move
+new urn:trip:lodging-1 urn:trip:Lodging urn:trip:name サンプルホテル into urn:trip:move-1 urn:trip:destination
+new urn:trip:day-2 urn:trip:TripDay urn:trip:date 2026-12-11 urn:trip:dayKind urn:trip:BusinessDay into urn:trip:trip-1 urn:trip:day
+new urn:trip:move-2 urn:trip:Move urn:trip:transport urn:trip:Rail urn:trip:departure 品川 urn:trip:arrival 神田 urn:trip:businessKind urn:trip:OtherBusiness into urn:trip:day-2 urn:trip:move
+new urn:trip:site-1 urn:trip:BusinessSite urn:trip:name 架空会議センター urn:trip:area 東京都千代田区 urn:trip:conferenceUrl https://example.org/conference into urn:trip:move-2 urn:trip:destination
+new urn:trip:move-3 urn:trip:Move urn:trip:transport urn:trip:Rail urn:trip:departure 神田 urn:trip:arrival 品川 urn:trip:destination urn:trip:lodging-1 urn:trip:businessKind urn:trip:Stay into urn:trip:day-2 urn:trip:move
+new urn:trip:day-3 urn:trip:TripDay urn:trip:date 2026-12-12 urn:trip:dayKind urn:trip:BusinessDay into urn:trip:trip-1 urn:trip:day
+new urn:trip:move-4 urn:trip:Move urn:trip:destination urn:trip:site-1 urn:trip:businessKind urn:trip:OtherBusiness into urn:trip:day-3 urn:trip:move
+new urn:trip:move-5 urn:trip:Move urn:trip:destination urn:trip:lodging-1 urn:trip:businessKind urn:trip:Stay into urn:trip:day-3 urn:trip:move
+new urn:trip:day-4 urn:trip:TripDay urn:trip:date 2026-12-13 urn:trip:dayKind urn:trip:TravelDay into urn:trip:trip-1 urn:trip:day
+new urn:trip:move-6 urn:trip:Move urn:trip:transport urn:trip:Air urn:trip:departure 品川 urn:trip:via 羽田空港 urn:trip:arrival 大通 urn:trip:businessKind urn:trip:Stay into urn:trip:day-4 urn:trip:move
+new urn:trip:home urn:trip:Lodging urn:trip:name 自宅 into urn:trip:move-6 urn:trip:destination
+add urn:trip:move-6 urn:trip:via 新千歳空港
+ok urn:trip:rule.出張#申請
+schema urn:trip:rule.出張#申請
+set urn:trip:move-3 urn:trip:arrival 東京
+set urn:trip:move-2 urn:trip:business 架空会議センターで、サンプル研究会の打合せに出席した
+set urn:trip:move-4 urn:trip:business 同じ会場で、サンプル研究会の2日目に出席した
+unok urn:trip:rule.出張#申請
+set urn:trip:move-3 urn:trip:arrival 東京
+ok urn:trip:rule.出張#申請
+new urn:trip:doc-1 urn:trip:SubmittedDocument urn:trip:documentKind urn:trip:BoardingPass into urn:trip:rule.出張#報告 urn:trip:document
+ok urn:trip:rule.出張#報告
+list
+end

@@ -1,0 +1,13 @@
+as urn:entity:バイヤー
+start urn:kinsp:InspectionGoal
+as -
+as urn:entity:バイヤー
+set urn:node:検収 urn:kinsp:inspectedQuantity 50
+ok urn:node:検収
+restart
+unok urn:node:検収
+restart
+set urn:node:検収 urn:kinsp:inspectedQuantity 40
+ok urn:node:検収
+restart
+end

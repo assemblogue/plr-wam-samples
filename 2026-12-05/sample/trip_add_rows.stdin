@@ -1,0 +1,6 @@
+as urn:person:山田
+new urn:trip:trip-1 urn:trip:Trip urn:trip:traveller urn:person:山田 urn:trip:budget 個人研究費 into @山田 urn:trip:trip
+new urn:trip:day-1 urn:trip:TripDay urn:trip:date 2026-12-10 urn:trip:dayKind urn:trip:TravelDay into urn:trip:trip-1 urn:trip:day
+new urn:trip:move-1 urn:trip:Move urn:trip:transport urn:trip:Air urn:trip:departure 大通 urn:trip:arrival 品川 ; urn:trip:move-2 urn:trip:Move urn:trip:transport urn:trip:Rail urn:trip:departure 品川 urn:trip:arrival 神田 ; urn:trip:move-3 urn:trip:Nope urn:trip:departure 神田 into urn:trip:day-1 urn:trip:move
+show urn:trip:day-1
+end
