@@ -1,0 +1,38 @@
+{
+ "_comment": "kobuy_workplace に、組織の構成員でない社外協力者（人）と、その人をメンバーに持つ社外協力者のグループを足すデータ（追記d110・d112。外注作業は社外協力者のグループの成員だけが起案できる：起案を試す人は、設定のゴールの節が起案を許す主体ごとの成員の1人。橋田さんの決め 12/3）。チャネルは持たない（kobuy_workplace_outsider_data.json が持つ）。kobuy_workplace_channel_structured_admin（外注作業のチャネルを系が作る）と、outsider_data を読む例題が読む",
+ "Person": [
+  {
+   "@id": "urn:person:社外協力者",
+   "@type": "Person"
+  }
+ ],
+ "Group": [
+  {
+   "_comment": "社外協力者のグループ。種（kobuy_workplace_seed_data.json）の空のグループに、メンバー 社外協力者 と 管理者 を足す（後から読むデータのノードが勝つ。d112 の確かめ）。管理者を入れるのは、試用の印の核で外注作業を起案できる人を置くため——試用の核で起案を試すのは試用の担当者と検証者だけで（R991）、例題の試用の担当者は管理者（review の決め 12/3）",
+   "@id": "urn:org:グループ.社外協力者",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "社外協力者",
+   "hasMember": [
+    {
+     "@id": "urn:person:社外協力者"
+    },
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy_workplace_graph_data.1"
+  }
+ ]
+}

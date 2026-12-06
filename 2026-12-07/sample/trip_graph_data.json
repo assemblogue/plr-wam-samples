@@ -1,0 +1,392 @@
+{
+ "_comment": "出張の申請・報告の例題のホーン節プログラム（ワークプレース。tool/make_trip.py が書き出す）。業務フロー「出張の手続き」の節1つと、申請・報告のタスクの述語の頭部だけの節",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.trip_graph_data",
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {
+    "@id": "urn:channel:ワークプレース"
+   },
+   "workplaceMark": "urn:wamtest:mark.trip_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.trip_graph_data.1"
+   },
+   "onto0": "出張",
+   "onto7": [
+    {
+     "_comment": "日帰りでない出張の申請：最初の日の出発の区間の移動の出発地と、最後の日の帰着の区間の移動の到着地は、出張者の勤務先の最寄駅（制約 (1)(2)）",
+     "@id": "urn:trip:rule.TripApplication.MultiDayTrip",
+     "@type": "urn:trip:TripApplication",
+     "variables": [
+      {
+       "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.W",
+       "@type": "string",
+       "variableName": "W"
+      },
+      {
+       "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.P",
+       "@type": "",
+       "variableName": "P"
+      }
+     ],
+     "okButton": {
+      "@id": "_suspendingOk"
+     },
+     "urn:trip:traveller": {
+      "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.P"
+     },
+     "urn:trip:trip": {
+      "@type": "urn:trip:MultiDayTrip",
+      "urn:trip:firstDay": {
+       "@type": "urn:trip:FirstDay",
+       "urn:trip:departureSection": {
+        "@type": "urn:trip:DepartureSection",
+        "urn:trip:moveLeg": {
+         "@type": "urn:trip:Move",
+         "urn:trip:departure": {
+          "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.W"
+         }
+        }
+       }
+      },
+      "urn:trip:lastDay": {
+       "@type": "urn:trip:LastDay",
+       "urn:trip:returnSection": {
+        "@type": "urn:trip:ReturnSection",
+        "urn:trip:moveLeg": {
+         "@type": "urn:trip:Move",
+         "urn:trip:arrival": {
+          "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.W"
+         }
+        }
+       }
+      }
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:trip:rule.TripApplication.MultiDayTrip#所属",
+       "@type": "urn:trip:Affiliation",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:trip:member": {
+        "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.P"
+       },
+       "urn:trip:office": {
+        "@type": "urn:trip:Office",
+        "urn:trip:nearestStation": {
+         "@id": "urn:trip:rule.TripApplication.MultiDayTrip#v.W"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "日帰りの出張の申請：日帰りの日の出発の区間の移動の出発地と、帰着の区間の移動の到着地は、出張者の勤務先の最寄駅（制約 (1)(2)）",
+     "@id": "urn:trip:rule.TripApplication.DayTrip",
+     "@type": "urn:trip:TripApplication",
+     "variables": [
+      {
+       "@id": "urn:trip:rule.TripApplication.DayTrip#v.W",
+       "@type": "string",
+       "variableName": "W"
+      },
+      {
+       "@id": "urn:trip:rule.TripApplication.DayTrip#v.P",
+       "@type": "",
+       "variableName": "P"
+      }
+     ],
+     "okButton": {
+      "@id": "_suspendingOk"
+     },
+     "urn:trip:traveller": {
+      "@id": "urn:trip:rule.TripApplication.DayTrip#v.P"
+     },
+     "urn:trip:trip": {
+      "@type": "urn:trip:DayTrip",
+      "urn:trip:dayTripDay": {
+       "@type": "urn:trip:DayTripDay",
+       "urn:trip:departureSection": {
+        "@type": "urn:trip:DepartureSection",
+        "urn:trip:moveLeg": {
+         "@type": "urn:trip:Move",
+         "urn:trip:departure": {
+          "@id": "urn:trip:rule.TripApplication.DayTrip#v.W"
+         }
+        }
+       },
+       "urn:trip:returnSection": {
+        "@type": "urn:trip:ReturnSection",
+        "urn:trip:moveLeg": {
+         "@type": "urn:trip:Move",
+         "urn:trip:arrival": {
+          "@id": "urn:trip:rule.TripApplication.DayTrip#v.W"
+         }
+        }
+       }
+      }
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:trip:rule.TripApplication.DayTrip#所属",
+       "@type": "urn:trip:Affiliation",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:trip:member": {
+        "@id": "urn:trip:rule.TripApplication.DayTrip#v.P"
+       },
+       "urn:trip:office": {
+        "@type": "urn:trip:Office",
+        "urn:trip:nearestStation": {
+         "@id": "urn:trip:rule.TripApplication.DayTrip#v.W"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "最後の区間の用務が機中泊なら、行程は航空機の移動（制約 (3)）",
+     "@id": "urn:trip:rule.LastSection.機中泊",
+     "@type": "urn:trip:LastSection",
+     "variables": [],
+     "urn:trip:stayErrand": {
+      "@type": "urn:trip:OvernightFlight"
+     },
+     "urn:trip:leg": {
+      "@type": "urn:trip:Move",
+      "urn:trip:transport": {
+       "@id": "urn:trip:Air"
+      }
+     }
+    },
+    {
+     "_comment": "最後の区間の用務が宿泊先に泊まるなら、行程は問わない（制約 (3) の代替節）",
+     "@id": "urn:trip:rule.LastSection.宿泊先",
+     "@type": "urn:trip:LastSection",
+     "variables": [],
+     "urn:trip:stayErrand": {
+      "@type": "urn:trip:LodgingStay"
+     }
+    },
+    {
+     "@id": "urn:trip:rule.TripReport",
+     "@type": "urn:trip:TripReport",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "_comment": "出張(出張者: P, trip: T, agent: P) :- 出張申請(出張者: P, trip: T, agent: P) ├Then→ 出張報告(出張者: P, trip: T, agent: P). 申請と報告は別のタスクで、同じ出張 T（日と行程の項、目的地への参照）を共有する。申請の OK は、申請のスキーマで見える出張の欄を凍結する（用務は申請のスキーマで見えないので凍結されず、報告で書ける：d259）。申請の欄を直すときは申請を引き戻す（申請に pullback：橋田さんの決め 12/3）",
+     "@id": "urn:trip:rule.出張",
+     "@type": "urn:trip:TripFlow",
+     "variables": [
+      {
+       "@id": "urn:trip:rule.出張#v.P",
+       "@type": "",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:trip:rule.出張#v.T",
+       "@type": "",
+       "variableName": "T"
+      }
+     ],
+     "urn:trip:traveller": {
+      "@id": "urn:trip:rule.出張#v.P"
+     },
+     "urn:trip:trip": {
+      "@id": "urn:trip:rule.出張#v.T"
+     },
+     "agent": {
+      "@id": "urn:trip:rule.出張#v.P"
+     },
+     "okButton": {
+      "@id": "_noOk"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:trip:rule.出張#申請",
+       "@type": "urn:trip:TripApplication",
+       "urn:trip:traveller": {
+        "@id": "urn:trip:rule.出張#v.P"
+       },
+       "urn:trip:trip": {
+        "@id": "urn:trip:rule.出張#v.T"
+       },
+       "agent": {
+        "@id": "urn:trip:rule.出張#v.P"
+       },
+       "pullback": {
+        "@id": "plrfield:isComplete?node=urn%3Atrip%3Arule.%E5%87%BA%E5%BC%B5%23%E7%94%B3%E8%AB%8B"
+       }
+      },
+      {
+       "@id": "urn:trip:rule.出張#報告",
+       "@type": "urn:trip:TripReport",
+       "urn:trip:traveller": {
+        "@id": "urn:trip:rule.出張#v.P"
+       },
+       "urn:trip:trip": {
+        "@id": "urn:trip:rule.出張#v.T"
+       },
+       "agent": {
+        "@id": "urn:trip:rule.出張#v.P"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:trip:rule.出張#申請"
+       },
+       "arg2": {
+        "@id": "urn:trip:rule.出張#報告"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoR": [
+    {
+     "@id": "urn:trip:限定.申請",
+     "@type": "ONTOr",
+     "onto0": "申請のスキーマの限定",
+     "ontoRU": [
+      {
+       "ontoR00": {
+        "@id": "urn:trip:business"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      }
+     ]
+    },
+    {
+     "@id": "urn:trip:限定.基本の欄",
+     "@type": "ONTOr",
+     "onto0": "人が書かない基本の欄",
+     "ontoRU": [
+      {
+       "ontoR00": {
+        "@id": "cnt"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      },
+      {
+       "ontoR00": {
+        "@id": "provenance"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      },
+      {
+       "ontoR00": {
+        "@id": "externalId"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      },
+      {
+       "ontoR00": {
+        "@id": "remindAfter"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      },
+      {
+       "ontoR00": {
+        "@id": "reminderInterval"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      },
+      {
+       "ontoR00": {
+        "@id": "taskUser"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      },
+      {
+       "ontoR00": {
+        "@id": "taskEditor"
+       },
+       "ontoR01": {
+        "@id": "_ontoR9"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:trip:設定.出張",
+     "@type": "ONTOcF",
+     "onto0": "出張",
+     "ontoCs": [
+      {
+       "@id": "urn:trip:設定.出張.cs申請",
+       "@type": "ONTOcS",
+       "onto0": "申請",
+       "ontoG": [
+        {
+         "@id": "urn:trip:rule.出張"
+        }
+       ],
+       "ontoER": [
+        {
+         "@id": "urn:trip:限定.申請"
+        },
+        {
+         "@id": "urn:trip:限定.基本の欄"
+        }
+       ]
+      },
+      {
+       "@id": "urn:trip:設定.出張.cs報告",
+       "@type": "ONTOcS",
+       "onto0": "報告",
+       "ontoG": [
+        {
+         "@id": "urn:trip:rule.TripReport"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系のものを参照で持つ）",
+     "@id": "urn:trip:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:trip:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.役職"
+        },
+        {
+         "@id": "urn:system:rule.グループ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

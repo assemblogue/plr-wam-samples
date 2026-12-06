@@ -1,0 +1,133 @@
+{
+ "_comment": "避難所の質問紙の例題の種のデータ：人・組織マスター（構成員・役職・グループ）・チャネル",
+ "Person": [
+  {
+   "@id": "urn:person:大野",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:小川",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:管理者",
+   "@type": "Person"
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員・役職・グループのレコードを書き、全員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:sh:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {
+    "@id": "urn:wamtest:workplace.shelter_survey_graph_data"
+   },
+   "memberGroup": {
+    "@id": "urn:org:構成員のグループ"
+   }
+  },
+  {
+   "_comment": "避難者支援のチャネル（避難した本人が自分の業務フローを起案する。R867）",
+   "@id": "urn:channel:避難者支援",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:sh:設定.避難者支援"
+   },
+   "onto0": "避難者支援",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:管理者",
+     "channel": {
+      "@id": "urn:channel:避難者支援",
+      "onto0": "避難者支援"
+     },
+     "task": {
+      "@id": "urn:sh:ShelterSupport"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:管理者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:管理者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {
+    "@id": "urn:wamtest:workplace.shelter_survey_graph_data"
+   }
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {
+    "@id": "urn:org:構成員のグループ"
+   },
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:person:大野"
+    },
+    {
+     "@id": "urn:person:小川"
+    },
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.shelter_survey_graph_data.1"
+  }
+ ]
+}

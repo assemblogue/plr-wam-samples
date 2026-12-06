@@ -1,0 +1,37 @@
+as urn:person:山田
+new urn:trip:trip-1 urn:trip:MultiDayTrip urn:trip:traveller urn:person:山田 urn:trip:budget 個人研究費 into @山田 urn:trip:trip
+new urn:trip:day-1 urn:trip:FirstDay urn:trip:date 2026-12-07 into urn:trip:trip-1 urn:trip:firstDay
+new urn:trip:sec-1-1 urn:trip:DepartureSection into urn:trip:day-1 urn:trip:departureSection
+new urn:trip:leg-1-1 urn:trip:Move urn:trip:transport urn:trip:Air urn:trip:departure 大通 urn:trip:via 新千歳空港 urn:trip:arrival 神田 into urn:trip:sec-1-1 urn:trip:moveLeg
+new urn:trip:err-1-1 urn:trip:OtherBusiness into urn:trip:sec-1-1 urn:trip:businessErrand
+new urn:trip:site-1 urn:trip:BusinessSite urn:trip:name 架空会議センター urn:trip:address 東京都千代田区架空1-2-3 urn:trip:conferenceUrl https://example.org/conference into urn:trip:err-1-1 urn:trip:siteDestination
+new urn:trip:sec-1-2 urn:trip:LastSection into urn:trip:day-1 urn:trip:lastSection
+new urn:trip:leg-1-2 urn:trip:Move urn:trip:transport urn:trip:Rail urn:trip:departure 神田 urn:trip:arrival 品川 into urn:trip:sec-1-2 urn:trip:leg
+new urn:trip:err-1-2 urn:trip:LodgingStay into urn:trip:sec-1-2 urn:trip:stayErrand
+new urn:trip:lodging-1 urn:trip:Lodging urn:trip:name サンプルホテル into urn:trip:err-1-2 urn:trip:lodgingDestination
+new urn:trip:day-2 urn:trip:WorkTravelDay urn:trip:date 2026-12-08 into urn:trip:trip-1 urn:trip:middleDay
+new urn:trip:sec-2-1 urn:trip:Section into urn:trip:day-2 urn:trip:section
+new urn:trip:leg-2-1 urn:trip:NoMove into urn:trip:sec-2-1 urn:trip:leg
+new urn:trip:err-2-1 urn:trip:OtherBusiness into urn:trip:sec-2-1 urn:trip:businessErrand
+new urn:trip:site-2 urn:trip:BusinessSite urn:trip:name サンプルホテル会議室 urn:trip:address 東京都品川区架空4-5-6 into urn:trip:err-2-1 urn:trip:siteDestination
+new urn:trip:sec-2-2 urn:trip:LastSection into urn:trip:day-2 urn:trip:lastSection
+new urn:trip:leg-2-2 urn:trip:NoMove into urn:trip:sec-2-2 urn:trip:leg
+new urn:trip:err-2-2 urn:trip:LodgingStay urn:trip:lodgingDestination urn:trip:lodging-1 into urn:trip:sec-2-2 urn:trip:stayErrand
+new urn:trip:day-3 urn:trip:Vacation urn:trip:date 2026-12-09 urn:trip:vacationReason 有給休暇 into urn:trip:trip-1 urn:trip:middleDay
+new urn:trip:day-4 urn:trip:LastDay urn:trip:date 2026-12-10 into urn:trip:trip-1 urn:trip:lastDay
+new urn:trip:sec-4-1 urn:trip:ReturnSection into urn:trip:day-4 urn:trip:returnSection
+new urn:trip:leg-4-1 urn:trip:Move urn:trip:transport urn:trip:Air urn:trip:departure 品川 urn:trip:via 羽田空港 urn:trip:arrival 大通 into urn:trip:sec-4-1 urn:trip:moveLeg
+new urn:trip:err-4-1 urn:trip:Return into urn:trip:sec-4-1 urn:trip:returnErrand
+add urn:trip:leg-4-1 urn:trip:via 新千歳空港
+ok urn:trip:rule.出張#申請
+schema urn:trip:rule.出張#申請
+set urn:trip:leg-1-2 urn:trip:arrival 東京
+set urn:trip:err-1-1 urn:trip:business 架空会議センターで、サンプル研究会の打合せに出席した
+set urn:trip:err-2-1 urn:trip:business ホテルの会議室で、サンプル研究会の2日目に出席した
+unok urn:trip:rule.出張#申請
+set urn:trip:leg-1-2 urn:trip:arrival 東京
+ok urn:trip:rule.出張#申請
+new urn:trip:doc-1 urn:trip:SubmittedDocument urn:trip:documentKind urn:trip:BoardingPass into urn:trip:rule.出張#報告 urn:trip:document
+ok urn:trip:rule.出張#報告
+list
+end

@@ -1,0 +1,313 @@
+{
+ "_comment": "見積 :- 注文(担当者: buyer, 明細一覧: [明細(商品: えんぴつ, 個数: Q1, 金額: W1), 明細(商品: ノート, 個数: Q2, 金額: W2)]), ＝(合計, [W1, W2]).  注文(明細一覧: 明細(商品: S, 個数: N)).  明細(個数: N, 金額: W) :- ×([N, 100], W).",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.element_pair_graph_data",
+   "@type": "ONTO2",
+   "onto0": "注文の明細の組",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.element_pair_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.element_pair_graph_data.1"
+   },
+   "onto7": [
+    {
+     "_comment": "注文(明細一覧: 明細(商品: S, 個数: N)).——頭部はパターン1個（条件C）",
+     "@id": "urn:node:PairOrder.head",
+     "@type": "PairOrder",
+     "variables": [
+      {
+       "@id": "#S",
+       "variableName": "S"
+      },
+      {
+       "@id": "#N",
+       "variableName": "N"
+      }
+     ],
+     "lines": {
+      "@type": "PairLine",
+      "product": {
+       "@id": "#S"
+      },
+      "qty": {
+       "@id": "#N"
+      }
+     }
+    },
+    {
+     "_comment": "明細(個数: N, 金額: W) :- ×([N, 100], W).——要素ごとの計算は要素の述語の節に",
+     "@id": "urn:node:PairLine.head",
+     "@type": "PairLine",
+     "variables": [
+      {
+       "@id": "#N",
+       "variableName": "N"
+      },
+      {
+       "@id": "#W",
+       "variableName": "W"
+      }
+     ],
+     "qty": {
+      "@id": "#N"
+     },
+     "amount": {
+      "@id": "#W"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:node:PairLine.times",
+       "@type": "PairTimes",
+       "operand1": [
+        {
+         "@id": "#N"
+        },
+        100
+       ],
+       "operand2": {
+        "@id": "#W"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "見積(合計: T) :- 注文(…), ＝(T, [W1, W2]).",
+     "@id": "urn:node:PairQuote.head",
+     "@type": "PairQuote",
+     "pairAgent": {
+      "@id": "#起案者"
+     },
+     "variables": [
+      {
+       "@id": "#T",
+       "variableName": "T"
+      },
+      {
+       "@id": "#Q1",
+       "variableName": "Q1"
+      },
+      {
+       "@id": "#Q2",
+       "variableName": "Q2"
+      },
+      {
+       "@id": "#W1",
+       "variableName": "W1"
+      },
+      {
+       "@id": "#W2",
+       "variableName": "W2"
+      },
+      {
+       "@id": "#起案者",
+       "variableName": "起案者"
+      }
+     ],
+     "total": {
+      "@id": "#T"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:node:PairQuote.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#起案者"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "@id": "urn:node:pair.order",
+       "@type": "PairOrder",
+       "pairAgent": {
+        "@id": "#起案者"
+       },
+       "okButton": {"@id": "_suspendingOk"},
+       "lines": [
+        {
+         "@type": "PairLine",
+         "product": "えんぴつ",
+         "qty": {
+          "@id": "#Q1"
+         },
+         "amount": {
+          "@id": "#W1"
+         }
+        },
+        {
+         "@type": "PairLine",
+         "product": "ノート",
+         "qty": {
+          "@id": "#Q2"
+         },
+         "amount": {
+          "@id": "#W2"
+         }
+        }
+       ]
+      },
+      {
+       "@id": "urn:node:pair.total",
+       "@type": "PairEquals",
+       "operand1": {
+        "@id": "#T"
+       },
+       "operand2": [
+        {
+         "@id": "#W1"
+        },
+        {
+         "@id": "#W2"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:wamtest:設定.element_pair_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "見積",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.element_pair_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:PairQuote.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:wamtest:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "見積のチャネル（buyerが作った。R867・R860：業務フローは設定の名前付きのチャネルに置く）",
+   "@id": "urn:channel:見積",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.element_pair_graph_data"
+   },
+   "onto0": "見積",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:buyer",
+     "channel": {
+      "@id": "urn:channel:見積",
+      "onto0": "見積"
+     },
+     "task": {
+      "@id": "PairQuote"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:buyer"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:buyer"
+     }
+    }
+   ],
+   "workplace": {"@id": "urn:wamtest:workplace.element_pair_graph_data"}
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplace": {"@id": "urn:wamtest:workplace.element_pair_graph_data"},
+   "memberGroup": {"@id": "urn:org:構成員のグループ"}
+  }
+ ],
+ "Person": [
+  {
+   "@id": "urn:entity:buyer",
+   "@type": "Person"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {"@id": "urn:org:構成員のグループ"},
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.element_pair_graph_data.1",
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:entity:buyer"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）"
+  }
+ ]
+}
