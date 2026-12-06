@@ -1,0 +1,12 @@
+as urn:person:山田
+set urn:kapp:rule.Purchase#注文 urn:kapp:amount 2000000
+ok urn:kapp:rule.Purchase#注文
+as urn:person:鈴木
+ok urn:kapp:rule.ApprovalRoute.group#承認
+as urn:person:小川
+list
+as urn:person:事務局
+ok urn:kapp:rule.ApprovalRoute.group#構成員#締め
+as urn:person:山田
+list
+end

@@ -1,0 +1,88 @@
+{
+ "_source": {
+  "path": "/home/hasida/.cache/kgwf2b_onto/release_1127c/DiscourseGraph.xlsx",
+  "sha256": "74a391c3fa1919031395824d6a97a21213d7bf2796f7dc4082e64cc00d5372d5"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "DG",
+  "defines": [
+   {
+    "#Elaboration": "h"
+   },
+   {
+    "#Additive": "h"
+   },
+   {
+    "#Causal": "h"
+   },
+   {
+    "#Extraction": "h"
+   },
+   {
+    "#Minimum": "h"
+   },
+   {
+    "#Step": "h"
+   },
+   {
+    "#Conjunction": "h"
+   },
+   {
+    "#Supplement": "h"
+   },
+   {
+    "#Proportion": "h"
+   },
+   {
+    "#Manner": "h"
+   },
+   {
+    "#Definition": "h"
+   },
+   {
+    "#Similar": "h"
+   },
+   {
+    "#Comparison": "h"
+   },
+   {
+    "#LetAlone": "h"
+   },
+   {
+    "#Substitution": "h"
+   },
+   {
+    "#Constraint": "h"
+   },
+   {
+    "#Enables": "h"
+   },
+   {
+    "#Explanation": "h"
+   },
+   {
+    "#Evaluation": "h"
+   },
+   {
+    "#Statement": "H"
+   },
+   {
+    "#Issue": "H"
+   },
+   {
+    "#Question": "H"
+   },
+   {
+    "#Entity1": "H"
+   },
+   {
+    "#Event1": "H"
+   }
+  ],
+  "label": {
+   "": "Discourse Graph",
+   "ja": "談話グラフ"
+  }
+ }
+}

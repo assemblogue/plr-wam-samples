@@ -1,0 +1,111 @@
+{
+ "_source": {
+  "path": "/mnt/c/home/doc/PLR/dist/schemata/WorkPlace.xlsx",
+  "sha256": "c21380c8cbe3811bf4ab0ebf6d18ff93228623bc59e5c7823bfa14c8b49bf646"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": [
+  {
+   "@id": "WKPL.cs.restriction",
+   "defines": [
+    {
+     "#Next": "I"
+    },
+    {
+     "#Task": "I"
+    },
+    {
+     "#Constraint": "I"
+    }
+   ],
+   "label": {
+    "": "Workplace Setting Schema",
+    "ja": "ワークプレースの設定のスキーマ"
+   }
+  },
+  {
+   "@id": "WKPL.restriction",
+   "defines": [
+    {
+     "#retrieved": "n"
+    },
+    {
+     "#once": "n"
+    },
+    {
+     "#variableFor": "n"
+    },
+    {
+     "#completeByOkButton": "h"
+    },
+    {
+     "#isComplete": "n"
+    },
+    {
+     "#complete": "n"
+    },
+    {
+     "#completeOrSuspendByOkButton": "n"
+    },
+    {
+     "#truthValue": "n"
+    },
+    {
+     "#okButton": "n"
+    },
+    {
+     "#pullback": "n"
+    },
+    {
+     "#sendback": "n"
+    },
+    {
+     "#thenOn": "n"
+    },
+    {
+     "#elseOn": "n"
+    },
+    {
+     "#workplaceMark": "h"
+    },
+    {
+     "#ontoMark": "h"
+    },
+    {
+     "#currentPublicMark": "h"
+    },
+    {
+     "#markedWorkplace": "h"
+    },
+    {
+     "#trial": "h"
+    },
+    {
+     "#verifier": "h"
+    },
+    {
+     "#searchScope": "h"
+    },
+    {
+     "#contentHash": "h"
+    },
+    {
+     "#versionRoot": "h"
+    },
+    {
+     "#previousMark": "h"
+    },
+    {
+     "#changedPart": "h"
+    },
+    {
+     "#initiator": "h"
+    }
+   ],
+   "label": {
+    "": "Work Place",
+    "ja": "ワークプレース"
+   }
+  }
+ ]
+}
