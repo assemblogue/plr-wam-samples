@@ -1,0 +1,7 @@
+as urn:entity:バイヤー
+start urn:kinsp:CalculationExample as @計算例
+new urn:entity:tax-ex-1 urn:kinsp:TaxCalculation urn:kinsp:unitPrice 257 urn:kinsp:quantity 7 urn:kinsp:taxRate 8 urn:kinsp:rounding _roundDown urn:kinsp:calculationPattern urn:kinsp:Pattern1 urn:kinsp:priceCategory urn:kinsp:TaxExcluded into @計算例 urn:kinsp:calculationExamples
+new urn:entity:tax-ex-2 urn:kinsp:TaxCalculation urn:kinsp:unitPrice 257 urn:kinsp:quantity 7 urn:kinsp:taxRate 8 urn:kinsp:rounding _roundDown urn:kinsp:calculationPattern urn:kinsp:Pattern1 urn:kinsp:priceCategory urn:kinsp:TaxIncluded into @計算例 urn:kinsp:calculationExamples
+new urn:entity:tax-ex-3 urn:kinsp:TaxCalculation urn:kinsp:unitPrice 257 urn:kinsp:quantity 3 urn:kinsp:taxRate 8 urn:kinsp:rounding _roundHalfUp urn:kinsp:calculationPattern urn:kinsp:Pattern2 urn:kinsp:priceCategory urn:kinsp:TaxExcluded into @計算例 urn:kinsp:calculationExamples
+new urn:entity:tax-ex-4 urn:kinsp:TaxCalculation urn:kinsp:unitPrice 257 urn:kinsp:quantity 3 urn:kinsp:taxRate 8 urn:kinsp:rounding _roundHalfUp urn:kinsp:calculationPattern urn:kinsp:Pattern1 urn:kinsp:priceCategory urn:kinsp:TaxExcluded into @計算例 urn:kinsp:calculationExamples
+as -
