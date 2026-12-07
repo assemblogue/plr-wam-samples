@@ -1,0 +1,501 @@
+{
+ "_comment": "系のワークプレース（追記R1006・R1017）——Base! とシステムワークプレース（Ontology。Base! を onto で参照する。R1006・spec_ops）のノード（層0に置き、どのチャネルのレコードでもない）と、初めから完成した系のチャネルに置くレコード：システムワークプレースの部品のうちオントロジーの文書（Base.jsonld・Ontology.jsonld）に無いもの（系のチャネル設定）。形は --data と save の書き出し（graphDataOf）と同じ。ハーネスの配る関数（_distributeSystemWorkplaces）が、オントロジーの文書の部品と合わせて、最初の版を置き（plr_util の placeReferencedWorkplaces・placeFirstVersion。R1055）、ここのレコードを保管先に置く。完成していることは完成の印 complete で表す（R1017）。系のチャネル自身は inChannel を持たない。系のチャネルと、そこに入るレコード（システムワークプレースの部品：系のチャネル設定）の workplaceMark は、システムワークプレースの公開の印 system-mark-4（チャネルに入るレコードは例外なく印を持つ：R1055）。Base! とシステムワークプレースのノードそのものは、どのチャネルのレコードでもなく、層0に置く（inChannel・workplaceMark を持たない：spec_ops「ワークプレースを置くチャネル」。review の決め 11/24）。公開の印の id は、ワークプレースのノードの currentPublicMark が決める（Base! は system-mark-2、システムワークプレースは system-mark-4。例題と同じく種データが決め、配る関数はそれで置く。試用の印は配る関数が振る）",
+ "ONTOc1": [
+  {
+   "@id": "urn:system:チャネル.系",
+   "@type": "ONTOc1",
+   "workplace": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "onto0": "系",
+   "complete": true
+  },
+  {
+   "_note": "ワークプレースのチャネル（決め 10 の (i)）。例題のワークプレースのノード（ONTO2）はこのチャネルのレコードで、版の印を持つ（R1055。R1004 の印の無いレコードにしない）",
+   "@id": "urn:channel:ワークプレース",
+   "@type": "ONTOc1",
+   "workplace": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "onto0": "ワークプレース",
+   "complete": true,
+   "ontoC": {
+    "@id": "urn:system:設定.ワークプレース"
+   }
+  }
+ ],
+ "ONTO2": [
+  {
+   "@id": "urn:system:workplace.Base",
+   "ontoER": [{"@id": "Base!"}],
+   "@type": "ONTO2",
+   "onto0": "Base!",
+   "complete": true,
+   "currentPublicMark": {
+    "@id": "system-mark-2"
+   },
+   "onto7": []
+  },
+  {
+   "@id": "urn:system:workplace.Ontology",
+   "ontoER": [{"@id": "ONTO.restriction"}, {"@id": "WKPL.restriction"}],
+   "@type": "ONTO2",
+   "onto0": "Ontology",
+   "complete": true,
+   "currentPublicMark": {
+    "@id": "system-mark-4"
+   },
+   "onto": {
+    "@id": "urn:system:workplace.Base"
+   },
+   "onto7": [
+    {
+     "_comment": "利用主体を決める(設定: S, channel: Ch, agent: O) :- 所有者が決めるタスク(全↗: _true, 設定: S, task: T), TaskAccess(channel: Ch, task: T, taskAgent: G, taskUser: H, taskEditor: E, agent: O).  チャネル作成の節の下の節（追記d83）。設定 S のトーク型の業務のうち担当者を所有者が決めるもの T ごとに、作る人 O が TaskAccess を書く",
+     "@id": "urn:system:rule.利用主体を決める",
+     "@type": "DecideChannelPrincipals",
+     "variables": [
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.S",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.Ch",
+       "variableName": "Ch"
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.O",
+       "variableName": "O"
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.T",
+       "variableName": "T"
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.G",
+       "variableName": "G"
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.H",
+       "variableName": "H"
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#v.E",
+       "variableName": "E"
+      }
+     ],
+     "setting": {
+      "@id": "urn:system:rule.利用主体を決める#v.S"
+     },
+     "channel": {
+      "@id": "urn:system:rule.利用主体を決める#v.Ch"
+     },
+     "agent": {
+      "@id": "urn:system:rule.利用主体を決める#v.O"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:system:rule.利用主体を決める#所有者が決めるタスク",
+       "@type": "OwnerDecidedTasks",
+       "quantAll": {
+        "@id": "_true"
+       },
+       "setting": {
+        "@id": "urn:system:rule.利用主体を決める#v.S"
+       },
+       "task": {
+        "@id": "urn:system:rule.利用主体を決める#v.T"
+       }
+      },
+      {
+       "@id": "urn:system:rule.利用主体を決める#TaskAccess",
+       "@type": "TaskAccess",
+       "channel": {
+        "@id": "urn:system:rule.利用主体を決める#v.Ch"
+       },
+       "task": {
+        "@id": "urn:system:rule.利用主体を決める#v.T"
+       },
+       "taskAgent": {
+        "@id": "urn:system:rule.利用主体を決める#v.G"
+       },
+       "taskUser": {
+        "@id": "urn:system:rule.利用主体を決める#v.H"
+       },
+       "taskEditor": {
+        "@id": "urn:system:rule.利用主体を決める#v.E"
+       },
+       "agent": {
+        "@id": "urn:system:rule.利用主体を決める#v.O"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "OrgMembers(channel: R, group: G) :- ONTOc1(node: R, memberGroup: G, retrieved: _true). 述語「組織の構成員」の節（橋田さんの決め 12/4。正本の WorkPlace.xlsx の OrgMembers）。根のチャネル R の組織の構成員のグループ G。節が「この組織の構成員」を求めるときはこの述語を通し、根のチャネルの memberGroup を読むのはこの節だけ（memberGroup をいつでも外せるように）。本体は既にある完成したチャネルを検索で読む（existing。R733）。保管層の側で同じものを求めるのは _plr_common の organizationMemberGroupsOf で、どちらも同じ根のチャネルの memberGroup を読む。保管層の側にも要るのは、核（版）を選ぶ前の所（人のワークプレース・構成員が加わったワークプレース）で使うから。版を決めずに問える核の問いができれば外す（#981 の review）",
+     "@id": "urn:system:rule.組織の構成員",
+     "@type": "OrgMembers",
+     "variables": [
+      {
+       "@id": "urn:system:rule.組織の構成員#v.R",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:system:rule.組織の構成員#v.G",
+       "variableName": "G"
+      }
+     ],
+     "channel": {
+      "@id": "urn:system:rule.組織の構成員#v.R"
+     },
+     "group": {
+      "@id": "urn:system:rule.組織の構成員#v.G"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:system:rule.組織の構成員#根のチャネル",
+       "@type": "ONTOc1",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "node": {
+        "@id": "urn:system:rule.組織の構成員#v.R"
+       },
+       "memberGroup": {
+        "@id": "urn:system:rule.組織の構成員#v.G"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "TaskAccess().  頭部だけの節。TaskAccess の欄はチャネルを作る人が書く（spec_ops「チャネルの作成」）",
+     "@id": "urn:system:rule.TaskAccess",
+     "@type": "TaskAccess",
+     "variables": [],
+     "internalGraph": []
+    },
+    {
+     "_comment": "役職(agent: A, inChannel↗: ONTOc1(node: M, inChannel↗: ONTOc1(node: R, organization: A)), taskUser: G) :- 組織の構成員(channel: R, group: G). 組織マスターのレコードの登録の節（d114・d158：定型業務の設定のゴール。Task）。作れるのは、レコードを置くチャネル M が置かれた根のチャネル R の organization が指す組織（管理者のユーザ A。頭部の agent が A：d158）だけで、読めるのは組織の構成員（taskUser に、R の組織の構成員のグループ G）。組織の構成員は、根のチャネルの memberGroup を直に読まず、述語「組織の構成員」（OrgMembers）を通す（橋田さんの決め 12/4：memberGroup をいつでも外せるように）。組織に届く道は、置き場所のチャネル → それが置かれた根のチャネル → organization（d111）",
+     "@id": "urn:system:rule.役職",
+     "@type": "Post",
+     "variables": [
+      {
+       "@id": "urn:system:rule.役職#v.A",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:system:rule.役職#v.M",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:system:rule.役職#v.G",
+       "variableName": "G"
+      },
+      {
+       "@id": "urn:system:rule.役職#v.R",
+       "variableName": "R"
+      }
+     ],
+     "agent": {
+      "@id": "urn:system:rule.役職#v.A"
+     },
+     "inChannel": {
+      "@type": "ONTOc1",
+      "node": {
+       "@id": "urn:system:rule.役職#v.M"
+      },
+      "inChannel": {
+       "@type": "ONTOc1",
+       "node": {
+        "@id": "urn:system:rule.役職#v.R"
+       },
+       "organization": {
+        "@id": "urn:system:rule.役職#v.A"
+       }
+      }
+     },
+     "taskUser": {
+      "@id": "urn:system:rule.役職#v.G"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:system:rule.役職#組織の構成員",
+       "@type": "OrgMembers",
+       "channel": {
+        "@id": "urn:system:rule.役職#v.R"
+       },
+       "group": {
+        "@id": "urn:system:rule.役職#v.G"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "Group(agent: A, taskUser: U, inChannel↗: ONTOc1(inChannel↗: ONTOc1(organization: A))). グループを登録する1つの節（橋田さんの決め 12/4：構成員のグループ・関係者のグループという特別なクラスは無く、どのグループが構成員のグループかは、根のチャネルの memberGroup が指すことで決まる：d249）。作れるのは、レコードを置くチャネルが置かれた根のチャネルの organization が指す組織（管理者のユーザ A。頭部の agent が A：d158）だけ。読める人（taskUser の U）は節で決めず、管理者がグループのレコードの欄に入れる（d270）（グループごとのアクセスの設定）——構成員のグループには自分自身、関係者（社外協力者など）のグループには管理者と構成員のグループ。入れ忘れたら担当者（管理者）だけが読める",
+     "@id": "urn:system:rule.グループ",
+     "@type": "Group",
+     "variables": [
+      {
+       "@id": "urn:system:rule.グループ#v.A",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:system:rule.グループ#v.U",
+       "variableName": "U"
+      }
+     ],
+     "agent": {
+      "@id": "urn:system:rule.グループ#v.A"
+     },
+     "taskUser": {
+      "@id": "urn:system:rule.グループ#v.U"
+     },
+     "inChannel": {
+      "@type": "ONTOc1",
+      "inChannel": {
+       "@type": "ONTOc1",
+       "organization": {
+        "@id": "urn:system:rule.グループ#v.A"
+       }
+      }
+     },
+     "internalGraph": []
+    },
+    {
+     "_comment": "ONTOc1(node: C, inChannel↗: ONTOc1(organization: A), ontoC↗: 定型業務のチャネル設定(node: S, onto0: N), onto0: N, agent: A, pullback: <C の OK の欄>) :- SoleChannel(setting: S, channel: C).  定型業務の設定（ONTOcF）のチャネル作成の系の標準の節（追記d105）。作れるのは、作るチャネルの置き場所（inChannel の先＝根のチャネル）の organization が指す組織＝管理者のユーザ（追記d158・spec_ops「チャネルの作成」：頭部の agent が A。管理者は1人で組織そのものなので、member で限る形は要らない）。定型業務の設定のチャネルは1つなので、SoleChannel が2つ目を断る（追記d90・d91）。担当者も読む人もゴールの節が決めるので、所有者は TaskAccess を書かない。名前（onto0）は設定の名前を写す（頭部の ↗ の先の設定の onto0 を、同じ変数 N で自分の onto0 に入れる。管理者が手で定型業務のチャネルを作るときも同じ節を通るので、名前は設定の名前になる：橋田さんの決め 11/28）。名前（onto0）が要ることはオントロジー（ONTOc1 の onto0 の個数1）が表す（追記d103）",
+     "@id": "urn:system:rule.チャネル.定型",
+     "@type": "ONTOc1",
+     "pullback": {
+      "@id": "plrfield:isComplete?node=urn%3Asystem%3Arule.%E3%83%81%E3%83%A3%E3%83%8D%E3%83%AB.%E5%AE%9A%E5%9E%8B"
+     },
+     "variables": [
+      {
+       "@id": "urn:system:rule.チャネル.定型#v.C",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.定型#v.S",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.定型#v.A",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.定型#v.N",
+       "variableName": "N"
+      }
+     ],
+     "node": {
+      "@id": "urn:system:rule.チャネル.定型#v.C"
+     },
+     "inChannel": {
+      "@type": "ONTOc1",
+      "organization": {
+       "@id": "urn:system:rule.チャネル.定型#v.A"
+      }
+     },
+     "ontoC": {
+      "@type": "ONTOcF",
+      "node": {
+       "@id": "urn:system:rule.チャネル.定型#v.S"
+      },
+      "onto0": {
+       "@id": "urn:system:rule.チャネル.定型#v.N"
+      }
+     },
+     "onto0": {
+      "@id": "urn:system:rule.チャネル.定型#v.N"
+     },
+     "agent": {
+      "@id": "urn:system:rule.チャネル.定型#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:system:rule.チャネル.定型#唯一",
+       "@type": "SoleChannel",
+       "setting": {
+        "@id": "urn:system:rule.チャネル.定型#v.S"
+       },
+       "channel": {
+        "@id": "urn:system:rule.チャネル.定型#v.C"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "ONTOc1(node: C, inChannel↗: ONTOc1(node: R), ontoC↗: 非定型業務のチャネル設定(node: S), agent: O, pullback: <C の OK の欄>) :- 組織の構成員(channel: R, group: G), member(set: G, element: O), 利用主体を決める(設定: S, channel: C, agent: O).  非定型業務の設定（ONTOcN）のチャネル作成の系の標準の節（追記d105）。作れるのは、作るチャネルの置き場所（inChannel の先＝根のチャネル R）の組織の構成員だけ。組織の構成員のグループ G は、述語「組織の構成員」（OrgMembers）で引く（d249。根のチャネルの memberGroup を直に読まない：橋田さんの決め 12/4）",
+     "@id": "urn:system:rule.チャネル.非定型",
+     "@type": "ONTOc1",
+     "pullback": {
+      "@id": "plrfield:isComplete?node=urn%3Asystem%3Arule.%E3%83%81%E3%83%A3%E3%83%8D%E3%83%AB.%E9%9D%9E%E5%AE%9A%E5%9E%8B"
+     },
+     "variables": [
+      {
+       "@id": "urn:system:rule.チャネル.非定型#v.C",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.非定型#v.S",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.非定型#v.O",
+       "variableName": "O"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.非定型#v.G",
+       "variableName": "G"
+      },
+      {
+       "@id": "urn:system:rule.チャネル.非定型#v.R",
+       "variableName": "R"
+      }
+     ],
+     "node": {
+      "@id": "urn:system:rule.チャネル.非定型#v.C"
+     },
+     "inChannel": {
+      "@type": "ONTOc1",
+      "node": {
+       "@id": "urn:system:rule.チャネル.非定型#v.R"
+      }
+     },
+     "ontoC": {
+      "@type": "ONTOcN",
+      "node": {
+       "@id": "urn:system:rule.チャネル.非定型#v.S"
+      }
+     },
+     "agent": {
+      "@id": "urn:system:rule.チャネル.非定型#v.O"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:system:rule.チャネル.非定型#組織の構成員",
+       "@type": "OrgMembers",
+       "channel": {
+        "@id": "urn:system:rule.チャネル.非定型#v.R"
+       },
+       "group": {
+        "@id": "urn:system:rule.チャネル.非定型#v.G"
+       }
+      },
+      {
+       "@id": "urn:system:rule.チャネル.非定型#構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:system:rule.チャネル.非定型#v.G"
+       },
+       "element": {
+        "@id": "urn:system:rule.チャネル.非定型#v.O"
+       }
+      },
+      {
+       "@id": "urn:system:rule.チャネル.非定型#利用主体を決める",
+       "@type": "DecideChannelPrincipals",
+       "setting": {
+        "@id": "urn:system:rule.チャネル.非定型#v.S"
+       },
+       "channel": {
+        "@id": "urn:system:rule.チャネル.非定型#v.C"
+       },
+       "agent": {
+        "@id": "urn:system:rule.チャネル.非定型#v.O"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "ワークプレース(…, agent: A). 本体は無い。ワークプレースのチャネルに置くワークプレースのレコードの登録の節（頭部だけのゴール節。決め 10 の (i)）。誰が作れるかはワークプレースのチャネルの TaskAccess が決める",
+     "@id": "urn:system:rule.ワークプレース",
+     "@type": "ONTO2",
+     "variables": [
+      {
+       "@id": "urn:system:rule.ワークプレース#v.A",
+       "variableName": "A"
+      }
+     ],
+     "agent": {
+      "@id": "urn:system:rule.ワークプレース#v.A"
+     },
+     "internalGraph": []
+    }
+   ],
+   "ontoChS": [
+    {
+     "_note": "組織マスター（構成員のグループ・関係者のグループ・役職・グループ・営業日のカレンダー）の定型業務の設定（d108・d114・d158）。作れるのは組織（管理者のユーザ）だけ。構成員のグループと関係者のグループは組織マスターのチャネルに置く（d158 の決め6）",
+     "@id": "urn:system:設定.組織マスター",
+     "workplaceMark": "system-mark-4",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "complete": true,
+     "inChannel": {
+      "@id": "urn:system:チャネル.系"
+     },
+     "ontoCs": [
+      {
+       "@id": "urn:system:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.役職"
+        },
+        {
+         "@id": "urn:system:rule.グループ"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_note": "チャネル作成のチャネル設定（spec_ops「チャネルの作成」「用語: 根のチャネル」。追記R862）。節は系の標準の節1つで、各組織のチャネル作成の設定は ontoG でこの節を参照する（組織マスターと同じ形。R1028）",
+     "@id": "urn:system:設定.チャネル",
+     "workplaceMark": "system-mark-4",
+     "@type": "ONTOcF",
+     "onto0": "チャネル",
+     "complete": true,
+     "inChannel": {
+      "@id": "urn:system:チャネル.系"
+     },
+     "ontoCs": [
+      {
+       "@id": "urn:system:設定.チャネル.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.チャネル.定型"
+        },
+        {
+         "@id": "urn:system:rule.チャネル.非定型"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_note": "ワークプレースのチャネル設定（決め 10 の (i)：ONTO2 を Event の下位にした）。ワークプレースのチャネルは Personary の各インスタンスが1つ持ち、ワークプレースのノード（レコード）を入れる。ゴールは頭部だけの節 ONTO2(agent: A)。誰が作れるかは TaskAccess が決める（非定型業務）",
+     "@id": "urn:system:設定.ワークプレース",
+     "workplaceMark": "system-mark-4",
+     "@type": "ONTOcN",
+     "onto0": "ワークプレース",
+     "complete": true,
+     "inChannel": {
+      "@id": "urn:system:チャネル.系"
+     },
+     "ontoCs": [
+      {
+       "@id": "urn:system:設定.ワークプレース.cs1",
+       "ontoER": [{"@id": "WKPL.cs.restriction"}],
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.ワークプレース"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
