@@ -1,0 +1,1202 @@
+{
+ "_comment": "出張の申請・報告の例題のオントロジー（tool/make_trip.py が書き出す）。出張者が出張申請を書いて OK すると、同じ出張のデータを指す出張報告ができ、用務の中身を書いて提出書類を添える（橋田さんの決め 12/1）。出張は日帰りでない出張（最初の日・途中の日の列・最後の日）か日帰りの出張（日帰りの日）。日は区間（出発の区間・区間の列・最後の区間・帰着の区間）を持ち、区間は行程（移動なしか移動）と用務を持つ（橋田さんの決め 12/6 夜）。勤務先と所属は組織マスターのレコード。用務先・宿泊先は複数の区間が共有するノード。選択肢は値域のクラスの下位クラス",
+ "@id": "urn:trip:ontology",
+ "@type": "Ontology",
+ "agentProperty": "agent",
+ "channelProperty": "inChannel",
+ "defines": [
+  {
+   "@id": "urn:trip:Transport",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "交通手段"
+   }
+  },
+  {
+   "@id": "urn:trip:Rail",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "鉄道"
+   }
+  },
+  {
+   "@id": "urn:trip:Air",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "航空機"
+   }
+  },
+  {
+   "@id": "urn:trip:Bus",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "バス"
+   }
+  },
+  {
+   "@id": "urn:trip:Taxi",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "タクシー"
+   }
+  },
+  {
+   "@id": "urn:trip:Car",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "車"
+   }
+  },
+  {
+   "@id": "urn:trip:Ship",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "船"
+   }
+  },
+  {
+   "@id": "urn:trip:Walk",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Transport"
+   ],
+   "label": {
+    "ja": "徒歩"
+   }
+  },
+  {
+   "@id": "urn:trip:DocumentKind",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "提出書類の種類"
+   }
+  },
+  {
+   "@id": "urn:trip:BoardingPass",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:DocumentKind"
+   ],
+   "label": {
+    "ja": "搭乗券"
+   }
+  },
+  {
+   "@id": "urn:trip:AirReceipt",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:DocumentKind"
+   ],
+   "label": {
+    "ja": "航空券の領収書"
+   }
+  },
+  {
+   "@id": "urn:trip:HotelReceipt",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:DocumentKind"
+   ],
+   "label": {
+    "ja": "宿泊の領収書"
+   }
+  },
+  {
+   "@id": "urn:trip:MealCondition",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:DocumentKind"
+   ],
+   "label": {
+    "ja": "食事条件の分かる書類"
+   }
+  },
+  {
+   "@id": "urn:trip:traveller",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "出張者"
+   },
+   "range": "#Person"
+  },
+  {
+   "@id": "urn:trip:trip",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "出張"
+   },
+   "range": "urn:trip:Trip"
+  },
+  {
+   "@id": "urn:trip:nearestStation",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "最寄駅"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:member",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "人"
+   },
+   "range": "#Person"
+  },
+  {
+   "@id": "urn:trip:office",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "勤務先"
+   },
+   "range": "urn:trip:Office"
+  },
+  {
+   "@id": "urn:trip:budget",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "支払予算"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:note",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "備考"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:firstDay",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "最初の日"
+   },
+   "range": "urn:trip:FirstDay"
+  },
+  {
+   "@id": "urn:trip:middleDay",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "途中の日"
+   },
+   "range": "urn:trip:MiddleDay"
+  },
+  {
+   "@id": "urn:trip:lastDay",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "最後の日"
+   },
+   "range": "urn:trip:LastDay"
+  },
+  {
+   "@id": "urn:trip:dayTripDay",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "日帰りの日"
+   },
+   "range": "urn:trip:DayTripDay"
+  },
+  {
+   "@id": "urn:trip:date",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "日付"
+   },
+   "range": "date"
+  },
+  {
+   "@id": "urn:trip:vacationReason",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "休みの理由"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:departureSection",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "出発の区間"
+   },
+   "range": "urn:trip:DepartureSection"
+  },
+  {
+   "@id": "urn:trip:section",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "区間"
+   },
+   "range": "urn:trip:Section"
+  },
+  {
+   "@id": "urn:trip:lastSection",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "最後の区間"
+   },
+   "range": "urn:trip:LastSection"
+  },
+  {
+   "@id": "urn:trip:returnSection",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "帰着の区間"
+   },
+   "range": "urn:trip:ReturnSection"
+  },
+  {
+   "@id": "urn:trip:leg",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "行程"
+   },
+   "range": "urn:trip:Leg"
+  },
+  {
+   "@id": "urn:trip:moveLeg",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "行程"
+   },
+   "range": "urn:trip:Move",
+   "subPropertyOf": [
+    "urn:trip:leg"
+   ]
+  },
+  {
+   "@id": "urn:trip:errand",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "用務"
+   },
+   "range": "urn:trip:Errand"
+  },
+  {
+   "@id": "urn:trip:businessErrand",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "用務"
+   },
+   "range": "urn:trip:OtherBusiness",
+   "subPropertyOf": [
+    "urn:trip:errand"
+   ]
+  },
+  {
+   "@id": "urn:trip:stayErrand",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "用務"
+   },
+   "range": "urn:trip:Stay",
+   "subPropertyOf": [
+    "urn:trip:errand"
+   ]
+  },
+  {
+   "@id": "urn:trip:returnErrand",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "用務"
+   },
+   "range": "urn:trip:Return",
+   "subPropertyOf": [
+    "urn:trip:errand"
+   ]
+  },
+  {
+   "@id": "urn:trip:siteDestination",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "目的地"
+   },
+   "range": "urn:trip:BusinessSite"
+  },
+  {
+   "@id": "urn:trip:lodgingDestination",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "目的地"
+   },
+   "range": "urn:trip:Lodging"
+  },
+  {
+   "@id": "urn:trip:businessTitle",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "用務の件名"
+   },
+   "range": "string",
+   "comment": {
+    "ja": "何のための用務かを申請で書く（例：研究会の打合せ）。中身は報告の用務の中身に書く。"
+   }
+  },
+  {
+   "@id": "urn:trip:business",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "用務の中身"
+   },
+   "range": "string",
+   "comment": {
+    "ja": "出張報告で書く。出張申請では書かない（申請では欄として現れない）。"
+   }
+  },
+  {
+   "@id": "urn:trip:transport",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "交通手段"
+   },
+   "range": "urn:trip:Transport"
+  },
+  {
+   "@id": "urn:trip:departure",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "出発地"
+   },
+   "range": "string",
+   "comment": {
+    "ja": "最寄駅（成り立つべき条件は 移動 の説明）"
+   }
+  },
+  {
+   "@id": "urn:trip:via",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "経由地"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:arrival",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "到着地"
+   },
+   "range": "string",
+   "comment": {
+    "ja": "最寄駅（成り立つべき条件は 移動 の説明）"
+   }
+  },
+  {
+   "@id": "urn:trip:name",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "名前"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:address",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "住所"
+   },
+   "range": "string"
+  },
+  {
+   "@id": "urn:trip:conferenceUrl",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "会議の URL"
+   },
+   "range": "anyURI"
+  },
+  {
+   "@id": "urn:trip:home",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "自宅"
+   },
+   "range": "urn:trip:Home"
+  },
+  {
+   "@id": "urn:trip:homeDestination",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "目的地"
+   },
+   "range": "urn:trip:Home",
+   "subPropertyOf": [
+    "#retrieve"
+   ],
+   "comment": {
+    "ja": "組織マスターに登録した自宅のレコードを指す（新しく作らない）。自宅が2つ以上あれば、どの自宅かを利用者に聞く。"
+   }
+  },
+  {
+   "@id": "urn:trip:document",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "提出書類"
+   },
+   "range": "urn:trip:SubmittedDocument"
+  },
+  {
+   "@id": "urn:trip:documentKind",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "種類"
+   },
+   "range": "urn:trip:DocumentKind"
+  },
+  {
+   "@id": "urn:trip:file",
+   "@type": "DatatypeProperty",
+   "label": {
+    "ja": "ファイル"
+   },
+   "range": "mmdata"
+  },
+  {
+   "@id": "urn:trip:Trip",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:traveller",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:budget",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:note",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出張"
+   }
+  },
+  {
+   "@id": "urn:trip:MultiDayTrip",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Trip",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:firstDay",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:middleDay",
+     "minCardinality": 0,
+     "maxCardinality": 400,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:lastDay",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "日帰りでない出張"
+   }
+  },
+  {
+   "@id": "urn:trip:DayTrip",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Trip",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:dayTripDay",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "日帰りの出張"
+   }
+  },
+  {
+   "@id": "urn:trip:TripDay",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:date",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出張日"
+   }
+  },
+  {
+   "@id": "urn:trip:FirstDay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:TripDay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:departureSection",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:section",
+     "minCardinality": 0,
+     "maxCardinality": 20,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:lastSection",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "最初の日"
+   }
+  },
+  {
+   "@id": "urn:trip:MiddleDay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:TripDay"
+   ],
+   "label": {
+    "ja": "途中の日"
+   }
+  },
+  {
+   "@id": "urn:trip:WorkTravelDay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:MiddleDay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:section",
+     "minCardinality": 0,
+     "maxCardinality": 20,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:lastSection",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "用務・移動日"
+   }
+  },
+  {
+   "@id": "urn:trip:Vacation",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:MiddleDay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:vacationReason",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "休暇"
+   }
+  },
+  {
+   "@id": "urn:trip:LastDay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:TripDay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:section",
+     "minCardinality": 0,
+     "maxCardinality": 20,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:returnSection",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "最後の日"
+   }
+  },
+  {
+   "@id": "urn:trip:DayTripDay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:TripDay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:departureSection",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:section",
+     "minCardinality": 0,
+     "maxCardinality": 20,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:returnSection",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "日帰りの日"
+   }
+  },
+  {
+   "@id": "urn:trip:DepartureSection",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:moveLeg",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:businessErrand",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出発の区間"
+   }
+  },
+  {
+   "@id": "urn:trip:Section",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:leg",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:businessErrand",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "区間"
+   }
+  },
+  {
+   "@id": "urn:trip:LastSection",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:leg",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:stayErrand",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "最後の区間"
+   }
+  },
+  {
+   "@id": "urn:trip:ReturnSection",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:moveLeg",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:returnErrand",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "帰着の区間"
+   }
+  },
+  {
+   "@id": "urn:trip:Leg",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "行程"
+   }
+  },
+  {
+   "@id": "urn:trip:NoMove",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Leg"
+   ],
+   "label": {
+    "ja": "移動なし"
+   }
+  },
+  {
+   "@id": "urn:trip:Move",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Leg",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:transport",
+     "minCardinality": 1,
+     "maxCardinality": 20,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:departure",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:arrival",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:via",
+     "minCardinality": 0,
+     "maxCardinality": 10,
+     "#onto34": {
+      "@id": "#_onto340"
+     }
+    }
+   ],
+   "label": {
+    "ja": "移動"
+   },
+   "comment": {
+    "ja": "到着地はその区間の用務先（宿泊なら宿泊先、自宅に泊まるなら自宅、帰着なら勤務先）の最寄駅で、空港や乗り継ぎの駅は経由地に書く。出発地は、その前の区間の用務先（宿泊なら宿泊先、自宅に泊まるなら自宅、最初の移動なら勤務先）の最寄駅である。交通手段は乗り継ぎの順に並べる（出発地から経由地を順にたどって到着地まで、1区切りに1つ）。最寄駅が分からなければ、推し量らずに利用者に聞く。"
+   }
+  },
+  {
+   "@id": "urn:trip:Errand",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "用務"
+   }
+  },
+  {
+   "@id": "urn:trip:OtherBusiness",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Errand",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:siteDestination",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:businessTitle",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:business",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "その他の用務"
+   }
+  },
+  {
+   "@id": "urn:trip:Stay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Errand"
+   ],
+   "label": {
+    "ja": "宿泊"
+   }
+  },
+  {
+   "@id": "urn:trip:LodgingStay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Stay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:lodgingDestination",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "宿泊先に泊まる"
+   }
+  },
+  {
+   "@id": "urn:trip:OvernightFlight",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Stay"
+   ],
+   "label": {
+    "ja": "機中泊"
+   }
+  },
+  {
+   "@id": "urn:trip:HomeStay",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Stay",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:homeDestination",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "自宅に泊まる"
+   }
+  },
+  {
+   "@id": "urn:trip:Home",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:name",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:address",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:nearestStation",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "自宅"
+   }
+  },
+  {
+   "@id": "urn:trip:Residence",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:member",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:home",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "住まい"
+   }
+  },
+  {
+   "@id": "urn:trip:Return",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:trip:Errand"
+   ],
+   "label": {
+    "ja": "帰着"
+   }
+  },
+  {
+   "@id": "urn:trip:BusinessSite",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:name",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:address",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:conferenceUrl",
+     "minCardinality": 0,
+     "maxCardinality": 10
+    }
+   ],
+   "label": {
+    "ja": "用務先"
+   }
+  },
+  {
+   "@id": "urn:trip:Lodging",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:name",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:address",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "宿泊先"
+   }
+  },
+  {
+   "@id": "urn:trip:Office",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:name",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:nearestStation",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "勤務先"
+   }
+  },
+  {
+   "@id": "urn:trip:Affiliation",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:member",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:office",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "所属"
+   }
+  },
+  {
+   "@id": "urn:trip:SubmittedDocument",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:documentKind",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:file",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "提出書類"
+   }
+  },
+  {
+   "@id": "urn:trip:TripFlow",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:traveller",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:trip",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出張の手続き"
+   }
+  },
+  {
+   "@id": "urn:trip:TripApplication",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:traveller",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:trip",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出張申請"
+   }
+  },
+  {
+   "@id": "urn:trip:TripReport",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:traveller",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:trip",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:trip:document",
+     "minCardinality": 0,
+     "maxCardinality": 50
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出張報告"
+   }
+  }
+ ]
+}

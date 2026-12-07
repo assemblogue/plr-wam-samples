@@ -1,0 +1,4 @@
+as urn:person:部外者
+start ONTOc1 ontoC urn:kobuy:設定.相談 onto0 部外の相談 as @ch
+list
+end

@@ -1,0 +1,1077 @@
+{
+ "_comment": "種 kobuy2_seed_data の、企業設定（setting.大学）の検収方式を 検収なし（NoAcceptance）にしたもの（kobuy2_no_acceptance の確かめ）",
+ "Person": [
+  {
+   "@id": "urn:person:山田",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:佐藤",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:鈴木",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:山本",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:小川",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:田中",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:中村",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:高橋",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:管理者",
+   "@type": "Person"
+  }
+ ],
+ "ONTOc1": [
+  {
+   "@id": "urn:channel:組織マスター",
+   "_flow": "urn:channel:組織マスター",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:kobuy2:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.kobuy2_graph_data"},
+   "memberGroup": {"@id": "urn:org:構成員のグループ"}
+  },
+  {
+   "@id": "urn:channel:注文",
+   "_flow": "urn:channel:注文",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:kobuy2:設定.注文"
+   },
+   "onto0": "注文",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.kobuy2_graph_data"}
+  },
+  {
+   "@id": "urn:channel:取引マスター",
+   "_flow": "urn:channel:取引マスター",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:kobuy2:設定.取引マスター"
+   },
+   "onto0": "取引マスター",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.kobuy2_graph_data"}
+  },
+  {
+   "@id": "urn:channel:備品の相談",
+   "_flow": "urn:channel:備品の相談",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:kobuy2:設定.相談"
+   },
+   "onto0": "備品の相談",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:管理者",
+     "channel": {
+      "@id": "urn:channel:備品の相談",
+      "onto0": "備品の相談"
+     },
+     "task": {
+      "@id": "urn:kobuy2:Consultation"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:管理者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:管理者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.kobuy2_graph_data"}
+  },
+  {
+   "@id": "urn:channel:経理への相談",
+   "_flow": "urn:channel:経理への相談",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:kobuy2:設定.相談"
+   },
+   "onto0": "経理への相談",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:管理者",
+     "channel": {
+      "@id": "urn:channel:経理への相談",
+      "onto0": "経理への相談"
+     },
+     "task": {
+      "@id": "urn:kobuy2:Consultation"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:グループ.経理担当"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:管理者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:管理者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.kobuy2_graph_data"}
+  },
+  {
+   "@id": "urn:channel:請求締め",
+   "_flow": "urn:channel:請求締め",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:kobuy2:設定.請求締め"
+   },
+   "onto0": "請求締め",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.kobuy2_graph_data"}
+  }
+ ],
+ "Post": [
+  {
+   "@id": "urn:org:役職.課長",
+   "_flow": "urn:org:役職.課長",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Post",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "課長",
+   "incumbent": [
+    {
+     "@id": "urn:person:佐藤"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {"@id": "urn:org:構成員のグループ"},
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:person:山田"
+    },
+    {
+     "@id": "urn:person:佐藤"
+    },
+    {
+     "@id": "urn:person:鈴木"
+    },
+    {
+     "@id": "urn:person:山本"
+    },
+    {
+     "@id": "urn:person:小川"
+    },
+    {
+     "@id": "urn:person:田中"
+    },
+    {
+     "@id": "urn:person:中村"
+    },
+    {
+     "@id": "urn:person:高橋"
+    },
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）"
+  },
+  {
+   "@id": "urn:org:グループ.発注者",
+   "_flow": "urn:org:グループ.発注者",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "発注者",
+   "hasMember": [
+    {
+     "@id": "urn:person:山田"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:org:グループ.部長",
+   "_flow": "urn:org:グループ.部長",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "部長",
+   "hasMember": [
+    {
+     "@id": "urn:person:鈴木"
+    },
+    {
+     "@id": "urn:person:山本"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:org:グループ.受注担当",
+   "_flow": "urn:org:グループ.受注担当",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "受注担当（サプライヤー）",
+   "hasMember": [
+    {
+     "@id": "urn:person:小川"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:org:グループ.検収者",
+   "_flow": "urn:org:グループ.検収者",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "検収者",
+   "hasMember": [
+    {
+     "@id": "urn:person:田中"
+    },
+    {
+     "@id": "urn:person:山田"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:org:グループ.検査担当",
+   "_flow": "urn:org:グループ.検査担当",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "検査担当",
+   "hasMember": [
+    {
+     "@id": "urn:person:中村"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:org:グループ.請求担当",
+   "_flow": "urn:org:グループ.請求担当",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "請求担当（管理会社）",
+   "hasMember": [
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:org:グループ.経理担当",
+   "_flow": "urn:org:グループ.経理担当",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "Group",
+   "taskUser": [{"@id": "urn:person:管理者"}, {"@id": "urn:org:構成員のグループ"}],
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "name": "経理担当",
+   "hasMember": [
+    {
+     "@id": "urn:person:高橋"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "urn:kobuy2:Department": [
+  {
+   "@id": "urn:kobuy2:dept.研究室A",
+   "@type": "urn:kobuy2:Department",
+   "urn:kobuy2:departmentId": "D001",
+   "urn:kobuy2:departmentName": "研究室A",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:dept.研究室B",
+   "@type": "urn:kobuy2:Department",
+   "urn:kobuy2:departmentId": "D002",
+   "urn:kobuy2:departmentName": "研究室B（例2：承認ルート設定を持つ部門）",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "urn:kobuy2:RouteSetting": [
+  {
+   "@id": "urn:kobuy2:routesetting.研究室B.K002",
+   "_flow": "urn:kobuy2:routesetting.研究室B.K002",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:RouteSetting",
+   "urn:kobuy2:routeScope": {
+    "@id": "urn:kobuy2:ScopeIndividual"
+   },
+   "urn:kobuy2:settingDepartment": {
+    "@id": "urn:kobuy2:dept.研究室B"
+   },
+   "urn:kobuy2:settingCode": {
+    "@id": "urn:kobuy2:code.K002"
+   },
+   "urn:kobuy2:settingRoute": {
+    "@id": "urn:kobuy2:RouteManagerOnly"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  },
+  {
+   "@id": "urn:kobuy2:routesetting.研究室B",
+   "_flow": "urn:kobuy2:routesetting.研究室B",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:RouteSetting",
+   "urn:kobuy2:routeScope": {
+    "@id": "urn:kobuy2:ScopeDepartment"
+   },
+   "urn:kobuy2:settingDepartment": {
+    "@id": "urn:kobuy2:dept.研究室B"
+   },
+   "urn:kobuy2:settingRoute": {
+    "@id": "urn:kobuy2:RouteBySupervisor"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:Company": [
+  {
+   "@id": "urn:kobuy2:co.大学",
+   "@type": "urn:kobuy2:Company",
+   "urn:kobuy2:companyId": "B001",
+   "urn:kobuy2:companyName": "某大学",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:co.商社",
+   "@type": "urn:kobuy2:Company",
+   "urn:kobuy2:companyId": "S001",
+   "urn:kobuy2:companyName": "某商社",
+   "urn:kobuy2:supplierTaxRate": 10,
+   "urn:kobuy2:supplierRounding": {
+    "@id": "_roundDown"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "urn:kobuy2:TradingRelation": [
+  {
+   "@id": "urn:kobuy2:trade.大学-商社",
+   "_flow": "urn:kobuy2:trade.大学-商社",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:TradingRelation",
+   "urn:kobuy2:tradingBuyer": {
+    "@id": "urn:kobuy2:co.大学"
+   },
+   "urn:kobuy2:tradingSupplier": {
+    "@id": "urn:kobuy2:co.商社"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:BillTo": [
+  {
+   "@id": "urn:kobuy2:billto.大学",
+   "_flow": "urn:kobuy2:billto.大学",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:BillTo",
+   "urn:kobuy2:billToCompany": {
+    "@id": "urn:kobuy2:co.大学"
+   },
+   "urn:kobuy2:closingDay": "---20",
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:BuyerSetting": [
+  {
+   "@id": "urn:kobuy2:setting.大学",
+   "_flow": "urn:kobuy2:setting.大学",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:BuyerSetting",
+   "urn:kobuy2:buyerCompany": {
+    "@id": "urn:kobuy2:co.大学"
+   },
+   "urn:kobuy2:acceptanceMethod": {
+    "@id": "urn:kobuy2:NoAcceptance"
+   },
+   "urn:kobuy2:ordererMayAccept": false,
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:OptionalCode": [
+  {
+   "@id": "urn:kobuy2:optcode.研究費コード",
+   "@type": "urn:kobuy2:OptionalCode",
+   "urn:kobuy2:optionalCodeName": "研究費コード",
+   "urn:kobuy2:optionalCodeInputType": {
+    "@id": "urn:kobuy2:Dropdown"
+   },
+   "urn:kobuy2:optionalCodeRequirement": {
+    "@id": "urn:kobuy2:CodeRequired"
+   },
+   "urn:kobuy2:optionalCodeValues": [
+    {
+     "@id": "urn:kobuy2:code.K001"
+    },
+    {
+     "@id": "urn:kobuy2:code.K002"
+    },
+    {
+     "@id": "urn:kobuy2:code.K003"
+    }
+   ],
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:optcode.プロジェクトコード",
+   "@type": "urn:kobuy2:OptionalCode",
+   "urn:kobuy2:optionalCodeName": "プロジェクトコード",
+   "urn:kobuy2:optionalCodeInputType": {
+    "@id": "urn:kobuy2:FreeInput"
+   },
+   "urn:kobuy2:optionalCodeRequirement": {
+    "@id": "urn:kobuy2:RequiredOnApproval"
+   },
+   "_comment": "承認時必須（マニュアル：注文では空でよく、承認で未入力ならエラー、否認・差戻しは可）。承認のタスクの完成の条件にする書き方は橋田さんに諮り中（欄の下限が判断・入力区分で決まる道が無い：11/20）",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "urn:kobuy2:OptionalCodeValue": [
+  {
+   "@id": "urn:kobuy2:code.K001",
+   "@type": "urn:kobuy2:OptionalCodeValue",
+   "urn:kobuy2:codeValue": "K001",
+   "urn:kobuy2:codeLabel": "科研費",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:code.K002",
+   "@type": "urn:kobuy2:OptionalCodeValue",
+   "urn:kobuy2:codeValue": "K002",
+   "urn:kobuy2:codeLabel": "運営費交付金",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:code.K003",
+   "@type": "urn:kobuy2:OptionalCodeValue",
+   "urn:kobuy2:codeValue": "K003",
+   "urn:kobuy2:codeLabel": "寄附金（例1：上司で分ける経路）",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "urn:kobuy2:RouteAssignment": [
+  {
+   "@id": "urn:kobuy2:route.K001",
+   "_flow": "urn:kobuy2:route.K001",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:RouteAssignment",
+   "urn:kobuy2:assignedCode": {
+    "@id": "urn:kobuy2:code.K001"
+   },
+   "urn:kobuy2:assignedRoute": {
+    "@id": "urn:kobuy2:RouteManagerAndDirectors"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  },
+  {
+   "@id": "urn:kobuy2:route.K003",
+   "_flow": "urn:kobuy2:route.K003",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:RouteAssignment",
+   "urn:kobuy2:assignedCode": {
+    "@id": "urn:kobuy2:code.K003"
+   },
+   "urn:kobuy2:assignedRoute": {
+    "@id": "urn:kobuy2:RouteBySupervisor"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:Supervisor": [
+  {
+   "@id": "urn:kobuy2:supervisor.山田",
+   "_flow": "urn:kobuy2:supervisor.山田",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:Supervisor",
+   "urn:kobuy2:supervisedMember": {
+    "@id": "urn:person:山田"
+   },
+   "urn:kobuy2:supervisorPerson": {
+    "@id": "urn:person:佐藤"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  },
+  {
+   "@id": "urn:kobuy2:supervisor.佐藤",
+   "_flow": "urn:kobuy2:supervisor.佐藤",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:Supervisor",
+   "urn:kobuy2:supervisedMember": {
+    "@id": "urn:person:佐藤"
+   },
+   "urn:kobuy2:supervisorPerson": {
+    "@id": "urn:person:鈴木"
+   },
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:Product": [
+  {
+   "@id": "urn:kobuy2:prod.試薬A",
+   "@type": "urn:kobuy2:Product",
+   "urn:kobuy2:productId": "P001",
+   "urn:kobuy2:productName": "試薬A",
+   "urn:kobuy2:listPrice": 1000,
+   "urn:kobuy2:productCategory": {
+    "@id": "urn:kobuy2:CatReagent"
+   },
+   "urn:kobuy2:supplier": {
+    "@id": "urn:kobuy2:co.商社"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:prod.文具B",
+   "@type": "urn:kobuy2:Product",
+   "urn:kobuy2:productId": "P002",
+   "urn:kobuy2:productName": "文具B",
+   "urn:kobuy2:listPrice": 500,
+   "urn:kobuy2:productCategory": {
+    "@id": "urn:kobuy2:CatStationery"
+   },
+   "urn:kobuy2:supplier": {
+    "@id": "urn:kobuy2:co.商社"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:prod.機器C",
+   "@type": "urn:kobuy2:Product",
+   "urn:kobuy2:productId": "P003",
+   "urn:kobuy2:productName": "機器C",
+   "urn:kobuy2:listPrice": 600000,
+   "urn:kobuy2:productCategory": {
+    "@id": "urn:kobuy2:CatEquipment"
+   },
+   "urn:kobuy2:supplier": {
+    "@id": "urn:kobuy2:co.商社"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:prod.消耗品D",
+   "@type": "urn:kobuy2:Product",
+   "urn:kobuy2:productId": "P004",
+   "urn:kobuy2:productName": "消耗品D",
+   "urn:kobuy2:listPrice": 300,
+   "urn:kobuy2:productCategory": {
+    "@id": "urn:kobuy2:CatStationery"
+   },
+   "urn:kobuy2:supplier": {
+    "@id": "urn:kobuy2:co.商社"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  },
+  {
+   "@id": "urn:kobuy2:prod.文具E",
+   "@type": "urn:kobuy2:Product",
+   "urn:kobuy2:productId": "P005",
+   "urn:kobuy2:productName": "文具E",
+   "urn:kobuy2:listPrice": 123,
+   "urn:kobuy2:productCategory": {
+    "@id": "urn:kobuy2:CatStationery"
+   },
+   "urn:kobuy2:supplier": {
+    "@id": "urn:kobuy2:co.商社"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ],
+ "urn:kobuy2:BuyerProductPrice": [
+  {
+   "@id": "urn:kobuy2:price.試薬A.大学",
+   "_flow": "urn:kobuy2:price.試薬A.大学",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:BuyerProductPrice",
+   "urn:kobuy2:pricedProduct": {
+    "@id": "urn:kobuy2:prod.試薬A"
+   },
+   "urn:kobuy2:pricedBuyer": {
+    "@id": "urn:kobuy2:co.大学"
+   },
+   "urn:kobuy2:specialPrice": 900,
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:ProductPrice": [
+  {
+   "@id": "urn:kobuy2:price.文具B",
+   "_flow": "urn:kobuy2:price.文具B",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:ProductPrice",
+   "urn:kobuy2:pricedProduct": {
+    "@id": "urn:kobuy2:prod.文具B"
+   },
+   "urn:kobuy2:commonPrice": 450,
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:CategoryRate": [
+  {
+   "@id": "urn:kobuy2:rate.機器",
+   "_flow": "urn:kobuy2:rate.機器",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:CategoryRate",
+   "urn:kobuy2:ratedCategory": {
+    "@id": "urn:kobuy2:CatEquipment"
+   },
+   "urn:kobuy2:ratePercent": 90,
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:Budget": [
+  {
+   "@id": "urn:kobuy2:budget.研究室A.2026",
+   "_flow": "urn:kobuy2:budget.研究室A.2026",
+   "_startWorkplace": "urn:wamtest:workplace.kobuy2_graph_data",
+   "@type": "urn:kobuy2:Budget",
+   "urn:kobuy2:budgetDepartment": {
+    "@id": "urn:kobuy2:dept.研究室A"
+   },
+   "urn:kobuy2:budgetYear": 2026,
+   "urn:kobuy2:budgetLimit": 5000,
+   "inChannel": {
+    "@id": "urn:channel:取引マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "taskUser": [
+    {
+     "@id": "urn:org:構成員のグループ"
+    }
+   ]
+  }
+ ],
+ "urn:kobuy2:DeliveryAddress": [
+  {
+   "@id": "urn:kobuy2:addr.本館",
+   "@type": "urn:kobuy2:DeliveryAddress",
+   "urn:kobuy2:addresseeDepartment": "研究室A",
+   "urn:kobuy2:building": "本館 3階",
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1"
+  }
+ ]
+}

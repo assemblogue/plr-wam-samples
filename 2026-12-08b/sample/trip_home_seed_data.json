@@ -1,0 +1,256 @@
+{
+ "_comment": "出張の申請・報告の例題の種のデータ：人・組織マスター（構成員のグループ）・チャネル（名前は作り物）",
+ "Person": [
+  {
+   "@id": "urn:person:山田",
+   "@type": "Person"
+  },
+  {
+   "@id": "urn:person:管理者",
+   "@type": "Person"
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員・役職・グループのレコードを書き、全員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:trip:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {
+    "@id": "urn:wamtest:workplace.trip_home_graph_data"
+   },
+   "memberGroup": {
+    "@id": "urn:org:構成員のグループ"
+   }
+  },
+  {
+   "_comment": "出張のチャネル（出張者が自分の出張の業務フローを起案する。R867）",
+   "@id": "urn:channel:出張",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:trip:設定.出張"
+   },
+   "onto0": "出張",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:管理者",
+     "channel": {
+      "@id": "urn:channel:出張",
+      "onto0": "出張"
+     },
+     "task": {
+      "@id": "urn:trip:TripFlow"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:管理者"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:管理者"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {
+    "@id": "urn:wamtest:workplace.trip_home_graph_data"
+   }
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {
+    "@id": "urn:org:構成員のグループ"
+   },
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1",
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:person:山田"
+    },
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）"
+  }
+ ],
+ "urn:trip:Office": [
+  {
+   "@id": "urn:org:勤務先.AITセンター",
+   "@type": "urn:trip:Office",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "urn:trip:name": "AITセンター",
+   "urn:trip:nearestStation": "大通",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1"
+  }
+ ],
+ "urn:trip:Affiliation": [
+  {
+   "@id": "urn:org:所属.山田",
+   "@type": "urn:trip:Affiliation",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "urn:trip:member": {
+    "@id": "urn:person:山田"
+   },
+   "urn:trip:office": {
+    "@id": "urn:org:勤務先.AITセンター"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1"
+  }
+ ],
+ "urn:trip:Home": [
+  {
+   "@id": "urn:org:自宅.山田.札幌",
+   "@type": "urn:trip:Home",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "urn:trip:name": "札幌の自宅",
+   "urn:trip:address": "北海道札幌市中央区架空町1-2-3",
+   "urn:trip:nearestStation": "架空町",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1"
+  },
+  {
+   "@id": "urn:org:自宅.山田.千葉",
+   "@type": "urn:trip:Home",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "urn:trip:name": "千葉の自宅",
+   "urn:trip:address": "千葉県架空市架空浜4-5-6",
+   "urn:trip:nearestStation": "架空浜",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1"
+  }
+ ],
+ "urn:trip:Residence": [
+  {
+   "@id": "urn:org:住まい.山田.札幌",
+   "@type": "urn:trip:Residence",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "urn:trip:member": {
+    "@id": "urn:person:山田"
+   },
+   "urn:trip:home": {
+    "@id": "urn:org:自宅.山田.札幌"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1"
+  },
+  {
+   "@id": "urn:org:住まい.山田.千葉",
+   "@type": "urn:trip:Residence",
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "urn:trip:member": {
+    "@id": "urn:person:山田"
+   },
+   "urn:trip:home": {
+    "@id": "urn:org:自宅.山田.千葉"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.trip_home_graph_data.1"
+  }
+ ]
+}

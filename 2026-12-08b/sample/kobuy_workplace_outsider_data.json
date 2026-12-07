@@ -1,0 +1,83 @@
+{
+ "_comment": "kobuy_workplace に、社外協力者（人とグループは kobuy_workplace_associates_data.json）が相談を書ける（TaskAccess の taskAgent に名指す）非定型業務のチャネルを1つ足すデータ（追記d110：構成員でない人の起動は、置くチャネルの設定を持つ組織のワークプレースの版で動く）。d112 の確かめのため、社外協力者のグループを member に持つ定型業務の設定 外注作業 のチャネルも足す。kobuy_workplace_associates_data.json と一緒に読む（kobuy_workplace_channel_outsider・kobuy_workplace_channel_member_one・kobuy_workplace_outsider_report）",
+ "ONTOc1": [
+  {
+   "_comment": "社外協力者と相談するトークのチャネル。相談の設定（非定型業務）のチャネルで、相談を書けるのは社外協力者（TaskAccess の taskAgent）。作ったのは総務部の太木",
+   "@id": "urn:channel:社外との相談",
+   "@type": "ONTOc1",
+   "inChannel": {
+    "@id": "urn:channel:チャネル"
+   },
+   "ontoC": {
+    "@id": "urn:kobuy:設定.相談"
+   },
+   "onto0": "社外との相談",
+   "agent": {
+    "@id": "urn:person:太木"
+   },
+   "initiator": {
+    "@id": "urn:person:太木"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:太木"
+   },
+   "TaskAccess": [
+    {
+     "_comment": "相談を書けるのは社外協力者（組織の構成員でない人を人で名指す）",
+     "@type": "TaskAccess",
+     "channel": {
+      "@id": "urn:channel:社外との相談",
+      "onto0": "社外との相談"
+     },
+     "task": {
+      "@id": "urn:kobuy:相談"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:person:社外協力者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:太木"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:太木"
+     },
+     "begin": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:太木"
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:太木",
+   "workplace": {
+    "@id": "urn:kobuy:workplace"
+   }
+  },
+  {
+   "_comment": "外注作業の報告のチャネル（定型業務の設定 外注作業 のチャネル。d112 の確かめ）。作ったのは総務部の太木",
+   "@id": "urn:channel:外注作業",
+   "@type": "ONTOc1",
+   "inChannel": {
+    "@id": "urn:channel:チャネル"
+   },
+   "ontoC": {
+    "@id": "urn:kobuy:設定.外注作業"
+   },
+   "onto0": "外注作業",
+   "agent": {
+    "@id": "urn:person:太木"
+   },
+   "initiator": {
+    "@id": "urn:person:太木"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:太木"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:太木",
+   "workplace": {
+    "@id": "urn:kobuy:workplace"
+   }
+  }
+ ]
+}

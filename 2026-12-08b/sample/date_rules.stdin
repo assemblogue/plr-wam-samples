@@ -1,0 +1,12 @@
+?
+set urn:node:発注 urn:ddt:deliveryDate 2026-03-30
+set urn:node:発注 urn:ddt:deliveryDate 2026-04-03
+ok urn:node:発注
+as urn:person:鈴木
+set urn:node:回答 urn:ddt:replyDate 2026-04-07
+set urn:node:回答 urn:ddt:replyDate 2026-04-06
+ok urn:node:回答
+set urn:node:検収 urn:ddt:inspectionDate 2026-04-02
+set urn:node:検収 urn:ddt:inspectionDate 2026-04-03
+ok urn:node:検収
+end

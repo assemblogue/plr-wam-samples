@@ -1,0 +1,5698 @@
+{
+ "_comment": "KOBUY2.0 のオントロジーの下書き（機械的な部分。make_kobuy2_ontology.py が書き出す）。3月の範囲。_source・_question は下書きの注で、本番では外す",
+ "@id": "urn:kobuy2:ontology",
+ "@type": "Ontology",
+ "agentProperty": "agent",
+ "channelProperty": "inChannel",
+ "defines": [
+  {
+   "@id": "urn:kobuy2:CompanyKind",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "企業種別"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:Buyer",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:CompanyKind"
+   ],
+   "label": {
+    "ja": "バイヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Supplier",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:CompanyKind"
+   ],
+   "label": {
+    "ja": "サプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Agency",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:CompanyKind"
+   ],
+   "label": {
+    "ja": "代理店"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Operator",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:CompanyKind"
+   ],
+   "label": {
+    "ja": "管理会社"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:SupplierKind",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "サプライヤー種別"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:LocalSupplier",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SupplierKind"
+   ],
+   "label": {
+    "ja": "ローカルサプライヤ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ExternalLocalSupplier",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SupplierKind"
+   ],
+   "label": {
+    "ja": "外だしローカルサプライヤ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:LinkedSupplier",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SupplierKind"
+   ],
+   "label": {
+    "ja": "外部連携サプライヤ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ServiceSite",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SupplierKind"
+   ],
+   "label": {
+    "ja": "サービスサイト"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:DepartmentAttribute",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "部門属性区分"
+   },
+   "_source": "§9.1（ほかの値は不明）"
+  },
+  {
+   "@id": "urn:kobuy2:ResaleAgency",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:DepartmentAttribute"
+   ],
+   "label": {
+    "ja": "代販"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:TaxCategory",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "課税区分"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:Taxable",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:TaxCategory"
+   ],
+   "label": {
+    "ja": "課税"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:NonTaxable",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:TaxCategory"
+   ],
+   "label": {
+    "ja": "非課税"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:UnitPriceTaxBasis",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "使用単価区分"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:TaxIncluded",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:UnitPriceTaxBasis"
+   ],
+   "label": {
+    "ja": "税込"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:TaxExcluded",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:UnitPriceTaxBasis"
+   ],
+   "label": {
+    "ja": "税抜"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:BudgetAlertKind",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "予算の知らせの種類"
+   },
+   "_source": "（kobuy2_examples 例10-2）"
+  },
+  {
+   "@id": "urn:kobuy2:BudgetOver",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:BudgetAlertKind"
+   ],
+   "label": {
+    "ja": "予算超過"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:BudgetMissing",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:BudgetAlertKind"
+   ],
+   "label": {
+    "ja": "予算未登録"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:TaxRounding",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "消費税端数処理区分"
+   },
+   "_source": "§9.1（KOBUY の値は不明。外部連携は 切捨て／四捨五入／切上げ）",
+   "_question": "値が資料に無い（空のまま）"
+  },
+  {
+   "@id": "urn:kobuy2:AcceptanceMethod",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "検収方式"
+   },
+   "_source": "No.43・10/26・Q13（企業設定。順序の違いは Then の向きの違う代替節：例6）"
+  },
+  {
+   "@id": "urn:kobuy2:AcceptOnly",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:AcceptanceMethod"
+   ],
+   "label": {
+    "ja": "検収のみ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:InspectThenAccept",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:AcceptanceMethod"
+   ],
+   "label": {
+    "ja": "検査後検収"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:AcceptThenInspect",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:AcceptanceMethod"
+   ],
+   "label": {
+    "ja": "検収後検査"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:NoAcceptance",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:AcceptanceMethod"
+   ],
+   "label": {
+    "ja": "検収なし"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ReceptionDecision",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "受付の判断"
+   },
+   "_source": "サプライヤー向けマニュアル p64〜67（3.2.1.5：キャンセルは受注受付のときに明細の行ごとにまるごと）"
+  },
+  {
+   "@id": "urn:kobuy2:ReceiveLine",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ReceptionDecision"
+   ],
+   "label": {
+    "ja": "受け付ける"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:CancelLine",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ReceptionDecision"
+   ],
+   "label": {
+    "ja": "この明細をキャンセルする"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ProductCategory",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "商品区分"
+   },
+   "_source": "（kobuy2_examples 例7 の区分の掛率・例2 の試薬区分。値は下書きの例）"
+  },
+  {
+   "@id": "urn:kobuy2:CatReagent",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ProductCategory"
+   ],
+   "label": {
+    "ja": "試薬"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:CatStationery",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ProductCategory"
+   ],
+   "label": {
+    "ja": "文具"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:CatEquipment",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ProductCategory"
+   ],
+   "label": {
+    "ja": "機器"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RouteScope",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "ルート設定の適用"
+   },
+   "_source": "（kobuy2_examples 例2。企業の既定は経路の決めの最後の代替節が持つ）"
+  },
+  {
+   "@id": "urn:kobuy2:ScopeIndividual",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RouteScope"
+   ],
+   "label": {
+    "ja": "個別（部門と任意コード）"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ScopeDepartment",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RouteScope"
+   ],
+   "label": {
+    "ja": "部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ApprovalRoute",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "承認経路の種類"
+   },
+   "_source": "J1（経路は節。どの経路かを頭部の定数で選ぶ。企業ごとに最大3パターン：§14.5。値は下書きの例）"
+  },
+  {
+   "@id": "urn:kobuy2:RouteByAmount",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalRoute"
+   ],
+   "label": {
+    "ja": "金額で分ける（既定）"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RouteManagerOnly",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalRoute"
+   ],
+   "label": {
+    "ja": "課長だけ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RouteManagerAndDirectors",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalRoute"
+   ],
+   "label": {
+    "ja": "課長と部長全員"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RouteBySupervisor",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalRoute"
+   ],
+   "label": {
+    "ja": "上司で分ける（例1）"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:OrderStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "注文状況"
+   },
+   "_source": "§14.2（プロトタイプ。コードは id の頭に）"
+  },
+  {
+   "@id": "urn:kobuy2:S00Unapproved",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "未承認"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S01NotShipped",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "未出荷"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S02SentBack",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "差し戻し・引き戻し"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S10Approved",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "承認済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S11PartlyApproved",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "一部承認"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S20Received",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "受注済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S21PartlyReceived",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "一部受注済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S30DeliveryAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "納期回答済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S31PartlyDeliveryAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "一部納期回答済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S40Shipped",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "出荷済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S41PartlyShipped",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "一部出荷済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S60Inspected",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "検査済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S61PartlyInspected",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "一部検査済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S97PartlyCancelled",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "一部キャンセル済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S98Cancelled",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "キャンセル済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:S99Rejected",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OrderStatus"
+   ],
+   "label": {
+    "ja": "否認"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:DeliveryStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "納品状況"
+   },
+   "_source": "§14.2"
+  },
+  {
+   "@id": "urn:kobuy2:DeliveryNotAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:DeliveryStatus"
+   ],
+   "label": {
+    "ja": "納期未回答"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:DeliveryAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:DeliveryStatus"
+   ],
+   "label": {
+    "ja": "納期回答済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Delivered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:DeliveryStatus"
+   ],
+   "label": {
+    "ja": "納品済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:DeliveryCancelled",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:DeliveryStatus"
+   ],
+   "label": {
+    "ja": "キャンセル済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ShipmentStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "出荷状態"
+   },
+   "_source": "§10.2・§14.2"
+  },
+  {
+   "@id": "urn:kobuy2:NotShipped",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ShipmentStatus"
+   ],
+   "label": {
+    "ja": "未出荷"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Shipped",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ShipmentStatus"
+   ],
+   "label": {
+    "ja": "出荷済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:AcceptanceStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "検収状況"
+   },
+   "_source": "§10.1・§14.2"
+  },
+  {
+   "@id": "urn:kobuy2:NotAccepted",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:AcceptanceStatus"
+   ],
+   "label": {
+    "ja": "未検収"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Accepted",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:AcceptanceStatus"
+   ],
+   "label": {
+    "ja": "検収済"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:InspectionStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "検査状況"
+   },
+   "_source": "§10.1・§14.2"
+  },
+  {
+   "@id": "urn:kobuy2:NotInspected",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:InspectionStatus"
+   ],
+   "label": {
+    "ja": "未検査"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Inspected",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:InspectionStatus"
+   ],
+   "label": {
+    "ja": "検査済"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:LineApprovalStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "明細の承認状態"
+   },
+   "_source": "§14.2（approved／pending／denied は案。部分承認は答え待ち）",
+   "_question": "値が資料に無い（空のまま）"
+  },
+  {
+   "@id": "urn:kobuy2:ReceptionStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "受注受付状況"
+   },
+   "_source": "§10.2"
+  },
+  {
+   "@id": "urn:kobuy2:NotReceived",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ReceptionStatus"
+   ],
+   "label": {
+    "ja": "未受付"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ReceivedStatus",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ReceptionStatus"
+   ],
+   "label": {
+    "ja": "受付済"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ApprovalDecision",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "承認の判断"
+   },
+   "_source": "§10.1・§16.3（否認と差し戻しを分ける）"
+  },
+  {
+   "@id": "urn:kobuy2:Approve",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalDecision"
+   ],
+   "label": {
+    "ja": "承認"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Reject",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalDecision"
+   ],
+   "label": {
+    "ja": "否認"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:SendBack",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:ApprovalDecision"
+   ],
+   "label": {
+    "ja": "差し戻し"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:OptionalCodeInputType",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "任意コードの入力タイプ"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:Dropdown",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OptionalCodeInputType"
+   ],
+   "label": {
+    "ja": "ドロップダウン"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:FreeInput",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OptionalCodeInputType"
+   ],
+   "label": {
+    "ja": "手入力"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:OptionalCodeRequirement",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "任意コードの入力区分"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:CodeOptional",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OptionalCodeRequirement"
+   ],
+   "label": {
+    "ja": "任意"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:CodeRequired",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OptionalCodeRequirement"
+   ],
+   "label": {
+    "ja": "必須"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RequiredOnApproval",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:OptionalCodeRequirement"
+   ],
+   "label": {
+    "ja": "承認時必須"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "見積依頼の状態"
+   },
+   "_source": "§14.3（2.0 の案。一部回答・全社辞退の名前は未決）"
+  },
+  {
+   "@id": "urn:kobuy2:RfqDraft",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "下書き"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqRequested",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "依頼中"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqPartlyAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "一部回答"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "回答済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqExpired",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "期限切れ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqOrderLinked",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "注文連携済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqAllDeclined",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqStatus"
+   ],
+   "label": {
+    "ja": "全社辞退"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RfqTargetStatus",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "依頼先ごとの回答状態"
+   },
+   "_source": "§14.3"
+  },
+  {
+   "@id": "urn:kobuy2:TargetUnanswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqTargetStatus"
+   ],
+   "label": {
+    "ja": "未回答"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:TargetAnswered",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqTargetStatus"
+   ],
+   "label": {
+    "ja": "回答済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:TargetDeclined",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqTargetStatus"
+   ],
+   "label": {
+    "ja": "辞退"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:TargetExpired",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:RfqTargetStatus"
+   ],
+   "label": {
+    "ja": "期限切れ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:SalesSlipKind",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "売上伝票種類区分"
+   },
+   "_source": "§7 E33（ほかの値は不明）。手動作成は例8 の手で作る黒伝票（kobuy_answers_2「手動で作成した売上伝票」）"
+  },
+  {
+   "@id": "urn:kobuy2:NormalSale",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SalesSlipKind"
+   ],
+   "label": {
+    "ja": "通常売上"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ReturnSale",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SalesSlipKind"
+   ],
+   "label": {
+    "ja": "返品"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ManualSale",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SalesSlipKind"
+   ],
+   "label": {
+    "ja": "手動作成"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:SlipSign",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "売上伝票種別区分"
+   },
+   "_source": "§7 E33"
+  },
+  {
+   "@id": "urn:kobuy2:BlackSlip",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SlipSign"
+   ],
+   "label": {
+    "ja": "黒"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:RedSlip",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SlipSign"
+   ],
+   "label": {
+    "ja": "赤"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:SlipUse",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "売上伝票用途区分"
+   },
+   "_source": "§7 E33（ほかの値は不明）"
+  },
+  {
+   "@id": "urn:kobuy2:NormalUse",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SlipUse"
+   ],
+   "label": {
+    "ja": "通常"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:BillingMethod",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "請求方法"
+   },
+   "_source": "§9.1"
+  },
+  {
+   "@id": "urn:kobuy2:Consolidated",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:BillingMethod"
+   ],
+   "label": {
+    "ja": "一括"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Individual",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:BillingMethod"
+   ],
+   "label": {
+    "ja": "個別"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Carrier",
+   "@type": "Class",
+   "subClassOf": [],
+   "label": {
+    "ja": "配送業者"
+   },
+   "_source": "§16.3"
+  },
+  {
+   "@id": "urn:kobuy2:Yamato",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:Carrier"
+   ],
+   "label": {
+    "ja": "ヤマト運輸"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Sagawa",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:Carrier"
+   ],
+   "label": {
+    "ja": "佐川急便"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Fukuyama",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:Carrier"
+   ],
+   "label": {
+    "ja": "福山通運"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Company",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:companyId",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:companyName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:companyKana",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:companyKinds",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplierKind",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:registrationNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:registeredBusinessName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:askulCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:agencyOf",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplierTaxRate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplierRounding",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "企業"
+   },
+   "_source": "§2 E1・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:Department",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:departmentId",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:departmentCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:departmentName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:departmentAttribute",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:company",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "部門"
+   },
+   "_source": "§2 E3・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:User",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:userId",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:userName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:department",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:company",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:person",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "利用者"
+   },
+   "_source": "§2 E4・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:DeliveryAddress",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:addresseeCompany",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:addresseeDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:addresseeName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:postalCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:prefecture",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:city",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:street",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:building",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:phone",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:fax",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "納入先"
+   },
+   "_source": "§5 E23・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:Product",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:productId",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:productName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:salesUnit",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:makerName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:makerPartNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:applicationNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:janCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:listPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxCategory",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxRate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:productCategory",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "商品"
+   },
+   "_source": "§3 E11・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:BuyerProductPrice",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:pricedProduct",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:pricedBuyer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:specialPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "商品・バイヤー・単価"
+   },
+   "_source": "（例7 ①：バイヤー専用の単価。マスターのレコード）"
+  },
+  {
+   "@id": "urn:kobuy2:ProductPrice",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:pricedProduct",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:commonPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "商品・単価"
+   },
+   "_source": "（例7 ②：商品の共通単価）"
+  },
+  {
+   "@id": "urn:kobuy2:CategoryRate",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:ratedCategory",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:ratePercent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "区分・掛率"
+   },
+   "_source": "（例7 ③：商品区分ごとの掛率。単価は 定価×掛率÷100）"
+  },
+  {
+   "@id": "urn:kobuy2:PriceChoice",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:pricedProduct",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:pricedBuyer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:listPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:productCategory",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:unitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "単価の決め"
+   },
+   "_source": "（例7：①バイヤー専用 ②商品の共通 ③区分の掛率 ④定価 の順。呼ぶ側が once）"
+  },
+  {
+   "@id": "urn:kobuy2:OptionalCode",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:optionalCodeName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:optionalCodeInputType",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:optionalCodeRequirement",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:optionalCodeValues",
+     "minCardinality": 0
+    }
+   ],
+   "label": {
+    "ja": "任意コード"
+   },
+   "_source": "§5 E22・§14.6"
+  },
+  {
+   "@id": "urn:kobuy2:OptionalCodeValue",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:codeValue",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:codeLabel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "任意コードの選択肢"
+   },
+   "_source": "§5 E22"
+  },
+  {
+   "@id": "urn:kobuy2:BuyerSetting",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:buyerCompany",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptanceMethod",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:ordererMayAccept",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "企業設定"
+   },
+   "_source": "例6（検収方式と発注者検収。計上日は検収のある企業では検収日、無い企業では出荷日：kobuy_answers_2「はじめに」）"
+  },
+  {
+   "@id": "urn:kobuy2:AcceptanceFlow",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptanceMethod",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:targetLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:ordererMayAccept",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shipDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shipQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:recordedDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:salesQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:returnedQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "検収の流れ"
+   },
+   "_source": "例6（検収と検査の順序。返すのは計上日・売上数量・返品数）"
+  },
+  {
+   "@id": "urn:kobuy2:ShipRound",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:targetLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:unitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receiver",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shippedTotal",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:toShipTotal",
+     "minCardinality": 0
+    }
+   ],
+   "label": {
+    "ja": "出荷の回"
+   },
+   "_source": "例5（分納：前の回の結果が次の回に効く列なので再帰。出荷済数と要出荷数が等しくなれば完了）"
+  },
+  {
+   "@id": "urn:kobuy2:AcceptorCondition",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:ordererMayAccept",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptor",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "検収者の条件"
+   },
+   "_source": "例6・Q4（発注者検収が不可なら Distinct で発注者を外す）"
+  },
+  {
+   "@id": "urn:kobuy2:RouteAssignment",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:assignedCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:assignedRoute",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "経路の割り当て"
+   },
+   "_source": "J1（コード → 経路の対応はデータ。注文の節が検索で引く）"
+  },
+  {
+   "@id": "urn:kobuy2:Supervisor",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supervisedMember",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supervisorPerson",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "上司"
+   },
+   "_source": "（例1：組織の上司の関係。マスターのレコードで、承認経路が ↗ で検索する。系のオントロジーには上司の関係が無いので下書きで宣言する）"
+  },
+  {
+   "@id": "urn:kobuy2:RouteChoice",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:fundingCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalRoute",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "経路の決め"
+   },
+   "_source": "J1（承認ルート設定の個別・部門、コードの割り当て、既定の順。once の代替節：例2）"
+  },
+  {
+   "@id": "urn:kobuy2:RouteSetting",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:routeScope",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:settingDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:settingCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:settingRoute",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認ルート設定"
+   },
+   "_source": "（例2：管理者が画面で書くルート設定のレコード。節は書かない。注文区分（試薬）は核の member の多値の set を待つ）"
+  },
+  {
+   "@id": "urn:kobuy2:Order",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:customerOrderNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:memo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:deliveryAddress",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderLines",
+     "minCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lastApprovedDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteRequest",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:optionalCodes",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:suppliers",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "注文"
+   },
+   "_source": "§6 E28・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:OrderLine",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:product",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quantity",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:unitPrice",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:feeUnitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxCategory",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:unitPriceTaxBasis",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxRounding",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxRate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplierDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:deliveryStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptanceStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:inspectionStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineApprovalStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:cancelled",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "注文明細"
+   },
+   "_source": "§6 E28・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:LineAfterReception",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receptionDecision",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:targetLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:unitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receiver",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "受付の後の明細"
+   },
+   "_source": "（受注受付の判断で分かれる：受け付ければ納期回答 → 出荷の回、キャンセルならその明細は終わる）"
+  },
+  {
+   "@id": "urn:kobuy2:Purchase",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:deliveryAddress",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderLines",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteAnswer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "購買の本体"
+   },
+   "_source": "（注文の入力 → 経路の決め → 承認経路 → 履行。人の注文と見積からの注文が同じ1本の道を通る：review 11/20）"
+  },
+  {
+   "@id": "urn:kobuy2:OrderFromQuote",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteAnswer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:deliveryAddress",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderLines",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "見積からの注文"
+   },
+   "_source": "（見積回答から入る注文。注文連携済みは印を持たず、その見積回答を指す完成した見積からの注文があるかで導く）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteSelection",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:selectedQuoteAnswer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "見積回答の選択"
+   },
+   "_source": "（見積からの注文の最初のタスク。見積回答が決まってから確かめと購買の本体に進む）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteLinesMatch",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderLines",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:unitPrice",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplier",
+     "minCardinality": 0
+    }
+   ],
+   "label": {
+    "ja": "見積回答と注文明細の一致"
+   },
+   "_source": "（見積からの注文の明細の単価・サプライヤーを、見積回答の値に限る。頭部のパターンで明細ごとに当てる）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteUnused",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteAnswer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:priorDrafts",
+     "minCardinality": 0
+    }
+   ],
+   "label": {
+    "ja": "見積回答の未使用の確かめ"
+   },
+   "_source": "バ p94–97（一度注文確定した見積は連携できない：前の注文の入力の数が 0。count。印のレコードは置かない：d62）"
+  },
+  {
+   "@id": "urn:kobuy2:OrderDraft",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:deliveryAddress",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderLines",
+     "minCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:customerOrderNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:memo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:optionalCodes",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteAnswer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:fundingCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "注文の入力"
+   },
+   "_source": "（注文者が注文の欄を入れるタスク。注文の根の欄と同じ変数）"
+  },
+  {
+   "@id": "urn:kobuy2:ApprovalFlow",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:sendbackTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalRoute",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalDecision",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:fiscalYear",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認経路"
+   },
+   "_source": "（承認経路1つが節1本。経路の選び方は代替節：橋田さんの決め 11/20）"
+  },
+  {
+   "@id": "urn:kobuy2:ParallelApproval",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approverGroup",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:sendbackTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "並列承認の段"
+   },
+   "_source": "（並列承認の段は自分の節を持つ：限定アトムの主要作用域は節の本体の残り全部なので、経路の節の中に置けない）"
+  },
+  {
+   "@id": "urn:kobuy2:Approved",
+   "@type": "Class",
+   "subClassOf": [
+    "#Constraint",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalDecision",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認された"
+   },
+   "_source": "（判断が承認であること。Then／Else の始点）"
+  },
+  {
+   "@id": "urn:kobuy2:RejectionCheck",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "否認の確認"
+   },
+   "_source": "（否認されたとき、注文者が確かめる。注文は終わる：§16.3）"
+  },
+  {
+   "@id": "urn:kobuy2:ResultApprove",
+   "@type": "Class",
+   "subClassOf": [
+    "#Constraint",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalDecision",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認とする"
+   },
+   "_source": "（承認経路の結果を承認にする事実。kobuy2_examples 例3・例4 の 承認とする）"
+  },
+  {
+   "@id": "urn:kobuy2:ResultReject",
+   "@type": "Class",
+   "subClassOf": [
+    "#Constraint",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalDecision",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "否認とする"
+   },
+   "_source": "（承認経路の結果を否認にする事実。kobuy2_examples 例3・例4 の 却下とする）"
+  },
+  {
+   "@id": "urn:kobuy2:Fulfilment",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:fulfilmentRows",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "履行"
+   },
+   "_source": "（承認の後、明細ごとに受注から検収まで。OK は無い）"
+  },
+  {
+   "@id": "urn:kobuy2:LineFulfilment",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:targetLine",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "明細の履行"
+   },
+   "_source": "（明細1つの受注受付 → 納期回答 → 出荷 → 検収。自分の節を持つ）"
+  },
+  {
+   "@id": "urn:kobuy2:Approval",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalDecision",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvalComment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approvedAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "承認"
+   },
+   "_source": "§4 E21"
+  },
+  {
+   "@id": "urn:kobuy2:OrderReception",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receptionStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receptionDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receivedLines",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:receptionDecision",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "受注受付"
+   },
+   "_source": "§6 E29"
+  },
+  {
+   "@id": "urn:kobuy2:DeliveryDateAnswer",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:plannedDeliveryDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:answeredLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "納期回答"
+   },
+   "_source": "§6 E29"
+  },
+  {
+   "@id": "urn:kobuy2:Shipment",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shipDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shipQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shippedLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:trackingNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:carrier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:returnedQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:cancelledQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "出荷"
+   },
+   "_source": "§6 E30・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:Acceptance",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptanceDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptanceRegisteredDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptedQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptanceUnitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:returnedQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:acceptedLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "検収"
+   },
+   "_source": "§6 E31・§8.9"
+  },
+  {
+   "@id": "urn:kobuy2:Inspection",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:inspectionDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:inspectedQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:inspectedLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "検査"
+   },
+   "_source": "§6 E31・§8.9（二段階検収）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteRequest",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteRequestTitle",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteRequestNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:supplierQuoteRequestNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:rfqStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:desiredAnswerDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteDeadline",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lastAnsweredAt",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:requestBody",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:requester",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteTargets",
+     "minCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteLines",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderLinked",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "見積依頼"
+   },
+   "_source": "§6 E32・§8.9・§14.3"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteDraft",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteRequestTitle",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:requestBody",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:desiredAnswerDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteTargets",
+     "minCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "見積依頼の入力"
+   },
+   "_source": "（依頼者が見積依頼の欄を入れるタスク。注文の入力と同じ形）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteCollection",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteRows",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "回答集め"
+   },
+   "_source": "§14.3（依頼先ごとの回答を立てる。履行と同じ形）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteTargetRow",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteTarget",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:requester",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "依頼先ごとの回答"
+   },
+   "_source": "§14.3（依頼先1社につき要素が1つでき、要素ごとに回答のタスクが立つ：多値の分配。履行の明細ごとと同じ形）"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteLine",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:itemName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:modelNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:itemQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:itemUnit",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:desiredDeliveryDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:productUrl",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "見積の品目明細"
+   },
+   "_source": "§14.3"
+  },
+  {
+   "@id": "urn:kobuy2:QuoteAnswer",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:answeredRequest",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:quoteTarget",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:targetStatus",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:answerUnitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:shippingFee",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:leadTimeDays",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:validUntil",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:paymentTerms",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:answerRemarks",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:declineReason",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "見積回答"
+   },
+   "_source": "§14.3"
+  },
+  {
+   "@id": "urn:kobuy2:TradingRelation",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:tradingBuyer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:tradingSupplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billingMethod",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "取引関係"
+   },
+   "_source": "§2 E6（取引可能関係。締め日は請求先が持つ：d62）"
+  },
+  {
+   "@id": "urn:kobuy2:BillTo",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billToCompany",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDay",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "請求先"
+   },
+   "_source": "R870・d62（締め日を持つ請求先）"
+  },
+  {
+   "@id": "urn:kobuy2:BillingGroup",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billingGroupName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:groupMembers",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:representative",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "請求グループ"
+   },
+   "_source": "§7 E34"
+  },
+  {
+   "@id": "urn:kobuy2:SenderSetting",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderCompanyName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderDepartmentName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderPersonName",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderPostalCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderAddress",
+     "minCardinality": 0,
+     "maxCardinality": 4
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderPhone",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:senderFax",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "差出人"
+   },
+   "_source": "§7 E35（振込先・帳票設定は請求書の発行の側：請求機構）"
+  },
+  {
+   "@id": "urn:kobuy2:SenderBinding",
+   "@type": "Class",
+   "subClassOf": [
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:bindingSupplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:bindingSender",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:bindingBuyer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "差出人紐づけ"
+   },
+   "_source": "§7 E35"
+  },
+  {
+   "@id": "urn:kobuy2:SalesSlip",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipNumber",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:recordedDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:baseDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipBillTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipKind",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipSign",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipUse",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:salesUnitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:salesQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:sourceLine",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipSupplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipBuyerDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipAcceptanceDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "売上伝票"
+   },
+   "_source": "§7 E33（検収の時点で計上：§16.3。黒・赤。消費税・手数料・請求書番号は答え待ち 1-3-1・1-3-2）"
+  },
+  {
+   "@id": "urn:kobuy2:ManualSalesSlip",
+   "@type": "Class",
+   "subClassOf": [
+    "urn:kobuy2:SalesSlip",
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "手で作る売上伝票"
+   },
+   "_source": "例8（請求担当が手で起票する黒伝票。売上伝票の下位：締めの帳票集約が売上伝票として集める。売上伝票の述語は検収・赤伝の本体から呼ばれるので、ゴールにする述語を分ける）"
+  },
+  {
+   "@id": "urn:kobuy2:BillingRun",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "請求締め"
+   },
+   "_source": "（請求締めの業務フローのレコード。管理会社が起案する）"
+  },
+  {
+   "@id": "urn:kobuy2:BillingClose",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "締め処理"
+   },
+   "_source": "§7 E37（管理会社が締日を入れる）"
+  },
+  {
+   "@id": "urn:kobuy2:BillingCloseDecision",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "締めの決め"
+   },
+   "_source": "d62（同じ締日・請求先の締めは1回だけ：既にある月次締めの検索 → 無ければまとめて月次締めを起こす。once の代替節）"
+  },
+  {
+   "@id": "urn:kobuy2:MonthlyClose",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closedSummaries",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "月次締め"
+   },
+   "_source": "d62（締めの記録。締めの決めの2つめの代替節が、まとめた後に起こす。請求済みは、これを検索で見つけて導く）"
+  },
+  {
+   "@id": "urn:kobuy2:RedSlipIssue",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:originSlip",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:redReason",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#inChannel",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "赤伝の起票"
+   },
+   "_source": "Q3・d62（締めた後の訂正。締日は作った日から：次の締めに載る）"
+  },
+  {
+   "@id": "urn:kobuy2:BillingSummary",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:closingDate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:billTo",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipSupplier",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:slipBuyerDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:summaryLines",
+     "minCardinality": 0
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:netAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxRate",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:taxAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:grossAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "請求のまとめ"
+   },
+   "_source": "（帳票集約が作る、請求機構へ渡す前のまとめの記録：11/20 の決め）"
+  },
+  {
+   "@id": "urn:kobuy2:BillingLine",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineSlip",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineQuantity",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineUnitPrice",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:lineAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "請求明細"
+   },
+   "_source": "（請求のまとめの明細。帳票集約が作るときに節を実行する：d98）"
+  },
+  {
+   "@id": "urn:kobuy2:Consultation",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:consultBody",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "相談"
+   },
+   "_source": "（例11。クラスは Task のまま：基幹業務型かトーク型かは本体に member があるかで決まる）"
+  },
+  {
+   "@id": "urn:kobuy2:OrderPlacement",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:placementDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:placementYear",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:placementAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderer",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "発注"
+   },
+   "_source": "（例10-2。承認の後に系が記録し、OK を持たない。予算確認の実績はこれを集める）"
+  },
+  {
+   "@id": "urn:kobuy2:BudgetWatch",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetYear",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:approver",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:placedOrders",
+     "minCardinality": 0
+    }
+   ],
+   "label": {
+    "ja": "予算確認"
+   },
+   "_source": "（例10-2。上限を超えても止めずに知らせる）"
+  },
+  {
+   "@id": "urn:kobuy2:BudgetAlert",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:alertKind",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetLimit",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:orderAmount",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "予算の知らせ"
+   },
+   "_source": "（例10-2。承認者に届く知らせ。OK を持たない）"
+  },
+  {
+   "@id": "urn:kobuy2:Budget",
+   "@type": "Class",
+   "subClassOf": [
+    "#Cancelable",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetDepartment",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetYear",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetLimit",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:kobuy2:budgetCode",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "#agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "予算"
+   },
+   "_source": "§16.2（議 11/9）"
+  },
+  {
+   "@id": "urn:kobuy2:companyId",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "企業ID"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:companyName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "企業名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:companyKana",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "企業名カナ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:companyKinds",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:CompanyKind",
+   "label": {
+    "ja": "企業種別"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supplierKind",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SupplierKind",
+   "label": {
+    "ja": "サプライヤー種別"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:registrationNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "登録番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:registeredBusinessName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "登録事業者名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:askulCode",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "アスクルコード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:agencyOf",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "取り扱うサプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supplierTaxRate",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "消費税率"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supplierRounding",
+   "@type": "ObjectProperty",
+   "range": "#RoundingMethod",
+   "label": {
+    "ja": "消費税端数処理"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:departmentId",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "部門ID"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:departmentCode",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "部門コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:departmentName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "部門名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:departmentAttribute",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:DepartmentAttribute",
+   "label": {
+    "ja": "部門属性区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:company",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "企業"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:userId",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "利用者ID"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:userName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "利用者名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:department",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:person",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "人"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:addresseeCompany",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "納入先企業名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:addresseeDepartment",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "納入先部門名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:addresseeName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "納入先担当者名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:postalCode",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "郵便番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:prefecture",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "都道府県"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:city",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "市区町村"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:street",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "番地"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:building",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "ビル名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:phone",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "電話番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:fax",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "FAX番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:productId",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "商品ID"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:productName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "商品名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:salesUnit",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "販売単位"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:makerName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "メーカー名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:makerPartNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "メーカー品番"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:applicationNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "申込番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:janCode",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "JANコード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:listPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "定価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supplier",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "サプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:taxCategory",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:TaxCategory",
+   "label": {
+    "ja": "課税区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:taxRate",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "消費税率"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:productCategory",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ProductCategory",
+   "label": {
+    "ja": "商品区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:pricedProduct",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Product",
+   "label": {
+    "ja": "商品"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:pricedBuyer",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "バイヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:specialPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:commonPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ratedCategory",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ProductCategory",
+   "label": {
+    "ja": "商品区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ratePercent",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "掛率（%）"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:unitPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "注文時単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:optionalCodeName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "任意コードの名称"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:optionalCodeInputType",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeInputType",
+   "label": {
+    "ja": "入力タイプ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:optionalCodeRequirement",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeRequirement",
+   "label": {
+    "ja": "入力区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:optionalCodeValues",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeValue",
+   "label": {
+    "ja": "選択肢"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:codeValue",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:codeLabel",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "名称"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:buyerCompany",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "企業"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptanceMethod",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:AcceptanceMethod",
+   "label": {
+    "ja": "検収方式"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:ordererMayAccept",
+   "@type": "DatatypeProperty",
+   "range": "boolean",
+   "label": {
+    "ja": "発注者検収"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:targetLine",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderer",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "注文者"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:shipDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "出荷日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:shipQuantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "出荷数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:recordedDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "売上計上日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:salesQuantity",
+   "@type": "DatatypeProperty",
+   "range": "integer",
+   "label": {
+    "ja": "売上数量"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:returnedQuantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "返品数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:receiver",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "受注担当"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:shippedTotal",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "出荷済数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:toShipTotal",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "要出荷数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptor",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "検収者"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:assignedCode",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeValue",
+   "label": {
+    "ja": "コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:assignedRoute",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ApprovalRoute",
+   "label": {
+    "ja": "経路"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supervisedMember",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "構成員"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supervisorPerson",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "上司"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:fundingCode",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeValue",
+   "label": {
+    "ja": "研究費コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderDepartment",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "注文部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:approvalRoute",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ApprovalRoute",
+   "label": {
+    "ja": "経路"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:routeScope",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:RouteScope",
+   "label": {
+    "ja": "適用"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:settingDepartment",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:settingCode",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeValue",
+   "label": {
+    "ja": "任意コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:settingRoute",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ApprovalRoute",
+   "label": {
+    "ja": "経路"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "注文番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "注文日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:customerOrderNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "お客様注文番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:memo",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "通信欄"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:deliveryAddress",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:DeliveryAddress",
+   "label": {
+    "ja": "納入先"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderLines",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "注文明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "注文金額"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderStatus",
+   "label": {
+    "ja": "注文状況"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lastApprovedDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "最終承認日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteRequest",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:QuoteRequest",
+   "label": {
+    "ja": "見積依頼"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:optionalCodes",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OptionalCodeValue",
+   "label": {
+    "ja": "任意コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:suppliers",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "サプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lineNumber",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "注文明細番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:product",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Product",
+   "label": {
+    "ja": "商品"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "注文数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lineAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "明細金額"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:feeUnitPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "注文時手数料単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:unitPriceTaxBasis",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:UnitPriceTaxBasis",
+   "label": {
+    "ja": "使用単価区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:taxRounding",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:TaxRounding",
+   "label": {
+    "ja": "消費税端数処理区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supplierDepartment",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "受注受付担当部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:deliveryStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:DeliveryStatus",
+   "label": {
+    "ja": "納品状況"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptanceStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:AcceptanceStatus",
+   "label": {
+    "ja": "検収状況"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:inspectionStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:InspectionStatus",
+   "label": {
+    "ja": "検査状況"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lineApprovalStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:LineApprovalStatus",
+   "label": {
+    "ja": "明細の承認状態"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:cancelled",
+   "@type": "DatatypeProperty",
+   "range": "boolean",
+   "label": {
+    "ja": "キャンセル"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:receptionDecision",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ReceptionDecision",
+   "label": {
+    "ja": "受付の判断"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteAnswer",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:QuoteAnswer",
+   "label": {
+    "ja": "見積回答"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:selectedQuoteAnswer",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:QuoteAnswer",
+   "label": {
+    "ja": "見積回答"
+   },
+   "subPropertyOf": "#retrieve"
+  },
+  {
+   "@id": "urn:kobuy2:priorDrafts",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderDraft",
+   "label": {
+    "ja": "前の注文の入力"
+   },
+   "subPropertyOf": "#retrieveAll"
+  },
+  {
+   "@id": "urn:kobuy2:sendbackTo",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderDraft",
+   "label": {
+    "ja": "差戻し先"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:approvalDecision",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ApprovalDecision",
+   "label": {
+    "ja": "判断"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:fiscalYear",
+   "@type": "DatatypeProperty",
+   "range": "gYear",
+   "label": {
+    "ja": "年度"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:approverGroup",
+   "@type": "ObjectProperty",
+   "range": "#Group",
+   "label": {
+    "ja": "承認するグループ"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:fulfilmentRows",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:LineFulfilment",
+   "label": {
+    "ja": "明細ごとの履行"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:approvalComment",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "コメント"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:approvedAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "注文金額"
+   },
+   "subPropertyOf": "#retrieve"
+  },
+  {
+   "@id": "urn:kobuy2:receptionStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:ReceptionStatus",
+   "label": {
+    "ja": "受注受付状況"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:receptionDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "受注受付日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:receivedLines",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "受付した明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:plannedDeliveryDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "納入予定日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:answeredLine",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "回答した明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:shippedLine",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "出荷した明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:trackingNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "伝票番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:carrier",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Carrier",
+   "label": {
+    "ja": "配送業者"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:cancelledQuantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "取消数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptanceDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "検収日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptanceRegisteredDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "検収登録日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptedQuantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "検収数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptanceUnitPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "検収単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:acceptedLine",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "検収した明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:inspectionDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "検査日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:inspectedQuantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "検査数"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:inspectedLine",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "検査した明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteRequestTitle",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "見積依頼タイトル"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteRequestNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "見積依頼番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:supplierQuoteRequestNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "サプライヤ見積依頼番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:rfqStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:RfqStatus",
+   "label": {
+    "ja": "見積依頼の状態"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:desiredAnswerDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "回答希望日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteDeadline",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "見積期限日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lastAnsweredAt",
+   "@type": "DatatypeProperty",
+   "range": "dateTime",
+   "label": {
+    "ja": "最終回答日時"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:requestBody",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "依頼内容"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:requester",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "依頼者"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteTargets",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "依頼先"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteLines",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:QuoteLine",
+   "label": {
+    "ja": "品目明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:orderLinked",
+   "@type": "DatatypeProperty",
+   "range": "boolean",
+   "label": {
+    "ja": "注文連携済み"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteRows",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:QuoteTargetRow",
+   "label": {
+    "ja": "依頼先ごとの回答"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:quoteTarget",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "依頼先"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:itemName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "品名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:modelNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "型番"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:itemQuantity",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "数量"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:itemUnit",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "単位"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:desiredDeliveryDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "希望納期"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:productUrl",
+   "@type": "DatatypeProperty",
+   "range": "anyURI",
+   "label": {
+    "ja": "商品URL"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:answeredRequest",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:QuoteRequest",
+   "label": {
+    "ja": "見積依頼"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:targetStatus",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:RfqTargetStatus",
+   "label": {
+    "ja": "回答状態"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:answerUnitPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:shippingFee",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "送料"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:leadTimeDays",
+   "@type": "DatatypeProperty",
+   "range": "nonNegativeInteger",
+   "label": {
+    "ja": "納期（日数）"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:validUntil",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "有効期限"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:paymentTerms",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "支払条件"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:answerRemarks",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "備考"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:declineReason",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "辞退の理由"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:tradingBuyer",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "バイヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:tradingSupplier",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "サプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:billingMethod",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:BillingMethod",
+   "label": {
+    "ja": "請求方法"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:billToCompany",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "企業"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:closingDay",
+   "@type": "DatatypeProperty",
+   "range": "gDay",
+   "label": {
+    "ja": "締め日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:billingGroupName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "グループ名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:groupMembers",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "メンバー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:representative",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "代表メンバー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderCompanyName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "会社名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderDepartmentName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "部門名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderPersonName",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "担当者名"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderPostalCode",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "郵便番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderAddress",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "住所"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderPhone",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "電話番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:senderFax",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "FAX番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:bindingSupplier",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "サプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:bindingSender",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SenderSetting",
+   "label": {
+    "ja": "差出人"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:bindingBuyer",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "バイヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipNumber",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "伝票番号"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:baseDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "締めの基準日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipBillTo",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:BillTo",
+   "label": {
+    "ja": "請求先"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipKind",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SalesSlipKind",
+   "label": {
+    "ja": "種類区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipSign",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SlipSign",
+   "label": {
+    "ja": "種別区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipUse",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SlipUse",
+   "label": {
+    "ja": "用途区分"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:salesUnitPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "売上単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:sourceLine",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderLine",
+   "label": {
+    "ja": "注文明細"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipSupplier",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Company",
+   "label": {
+    "ja": "サプライヤー"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipBuyerDepartment",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "バイヤー部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:slipAcceptanceDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "検収日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:closingDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "締日"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:billTo",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:BillTo",
+   "label": {
+    "ja": "請求先"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:closedSummaries",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:BillingSummary",
+   "label": {
+    "ja": "締めた請求のまとめ"
+   },
+   "subPropertyOf": "#retrieve"
+  },
+  {
+   "@id": "urn:kobuy2:originSlip",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SalesSlip",
+   "label": {
+    "ja": "元の伝票"
+   },
+   "subPropertyOf": "#retrieve"
+  },
+  {
+   "@id": "urn:kobuy2:redReason",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "理由"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:summaryLines",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:BillingLine",
+   "label": {
+    "ja": "請求明細"
+   },
+   "subPropertyOf": "#retrieve"
+  },
+  {
+   "@id": "urn:kobuy2:netAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "税抜金額"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:taxAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "消費税額"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:grossAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "税込金額"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lineSlip",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:SalesSlip",
+   "label": {
+    "ja": "売上伝票"
+   },
+   "subPropertyOf": "#retrieve"
+  },
+  {
+   "@id": "urn:kobuy2:lineQuantity",
+   "@type": "DatatypeProperty",
+   "range": "integer",
+   "label": {
+    "ja": "数量"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:lineUnitPrice",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "単価"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:consultBody",
+   "@type": "DatatypeProperty",
+   "range": "string",
+   "label": {
+    "ja": "本文"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:placementDepartment",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:placementYear",
+   "@type": "DatatypeProperty",
+   "range": "gYear",
+   "label": {
+    "ja": "年度"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:placementAmount",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "金額"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:budgetDepartment",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:Department",
+   "label": {
+    "ja": "部門"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:budgetYear",
+   "@type": "DatatypeProperty",
+   "range": "gYear",
+   "label": {
+    "ja": "年度"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:approver",
+   "@type": "ObjectProperty",
+   "range": "#Person",
+   "label": {
+    "ja": "承認者"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:placedOrders",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:OrderPlacement",
+   "label": {
+    "ja": "発注実績"
+   },
+   "subPropertyOf": "#retrieveAll"
+  },
+  {
+   "@id": "urn:kobuy2:alertKind",
+   "@type": "ObjectProperty",
+   "range": "urn:kobuy2:BudgetAlertKind",
+   "label": {
+    "ja": "種類"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:budgetLimit",
+   "@type": "DatatypeProperty",
+   "range": "decimal",
+   "label": {
+    "ja": "予算上限"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:budgetCode",
+   "@type": "DatatypeProperty",
+   "range": "token",
+   "label": {
+    "ja": "会計コード"
+   }
+  },
+  {
+   "@id": "urn:kobuy2:Count",
+   "@type": "Class",
+   "subClassOf": [
+    "#Constraint"
+   ],
+   "label": {
+    "ja": "count"
+   },
+   "#builtInFunction": "count"
+  },
+  {
+   "@id": "urn:kobuy2:AlwaysTrue",
+   "@type": "Class",
+   "subClassOf": [
+    "#Constraint"
+   ],
+   "label": {
+    "ja": "真"
+   },
+   "#builtInFunction": "alwaysTrue"
+  },
+  {
+   "@id": "#retrieveAll",
+   "@type": "ObjectProperty",
+   "subPropertyOf": [
+    "#retrieve",
+    "#retrieve"
+   ],
+   "label": "検索してすべて集める",
+   "_comment": "仮の宣言（R736・R910。系のオントロジーに入るまで）。当たるものをすべて集める検索の欄。新しい核だけが読む"
+  }
+ ]
+}
