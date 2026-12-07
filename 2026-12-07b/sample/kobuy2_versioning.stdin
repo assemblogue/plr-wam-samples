@@ -1,0 +1,59 @@
+as urn:person:管理者
+set urn:kobuy2:rule.RouteChoice.default urn:kobuy2:approvalRoute urn:kobuy2:RouteManagerOnly
+as urn:person:山田
+start urn:kobuy2:Order as @本番2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A in @本番2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @本番2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @本番2
+new urn:kobuy2:line-p2 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A urn:kobuy2:supplier urn:kobuy2:co.商社 into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @本番2
+ok urn:kobuy2:rule.Purchase#入力 in @本番2
+as urn:person:管理者
+trial urn:wamtest:workplace.kobuy2_graph_data urn:person:山田 urn:person:佐藤 urn:person:小川
+as urn:person:鈴木
+mode
+as urn:person:山田
+mode
+mode trial trial-7
+start urn:kobuy2:Order as @試用1
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A in @試用1
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @試用1
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @試用1
+new urn:kobuy2:line-t1 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A urn:kobuy2:supplier urn:kobuy2:co.商社 into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @試用1
+ok urn:kobuy2:rule.Purchase#入力 in @試用1
+set urn:kobuy2:setting.大学 urn:kobuy2:ordererMayAccept true in @試用1
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:memo 試用モードでも本番の業務フローの中は書ける in @注文
+as urn:person:佐藤
+mode trial trial-7
+set urn:kobuy2:rule.ApprovalFlow.managerOnly#承認1 urn:kobuy2:approvalDecision urn:kobuy2:Approve in @試用1
+ok urn:kobuy2:rule.ApprovalFlow.managerOnly#承認1 in @試用1
+mode production
+as urn:person:山田
+mode production
+as urn:person:管理者
+publish trial-7
+as urn:person:山田
+start urn:kobuy2:Order as @本番3
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A in @本番3
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @本番3
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @本番3
+new urn:kobuy2:line-p3 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A urn:kobuy2:supplier urn:kobuy2:co.商社 into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @本番3
+ok urn:kobuy2:rule.Purchase#入力 in @本番3
+as urn:person:管理者
+set urn:kobuy2:rule.RouteChoice.default urn:kobuy2:approvalRoute urn:kobuy2:RouteManagerAndDirectors
+trial urn:wamtest:workplace.kobuy2_graph_data urn:person:山田 urn:person:佐藤 urn:person:鈴木 urn:person:山本 urn:person:小川
+as urn:person:山田
+mode trial trial-9
+start urn:kobuy2:Order as @試用2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A in @試用2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @試用2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @試用2
+new urn:kobuy2:line-t2 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A urn:kobuy2:supplier urn:kobuy2:co.商社 into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @試用2
+ok urn:kobuy2:rule.Purchase#入力 in @試用2
+mode production
+as urn:person:管理者
+set urn:kobuy2:rule.RouteChoice.default urn:kobuy2:approvalRoute urn:kobuy2:RouteByAmount
+trial urn:wamtest:workplace.kobuy2_graph_data urn:person:山田
+publish trial-9
+publish trial-10
+list
+end

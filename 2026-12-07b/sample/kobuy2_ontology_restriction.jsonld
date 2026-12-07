@@ -1,0 +1,12 @@
+{
+ "_comment": "例題 kobuy2_ontology.jsonld のメニュー制限定義（budget_ontology_restriction.jsonld と同じ形）。注文時単価は単価の決め（kobuy2_examples 例7：優先順の代替節と once）が決める欄で、人が入れる欄ではないので h（入力させないが、系が埋めて見せる）。review の決め 11/23",
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "urn:kobuy2:ontology.restriction",
+  "defines": [
+   {
+    "urn:kobuy2:unitPrice": "h"
+   }
+  ]
+ }
+}

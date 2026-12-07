@@ -1,0 +1,14 @@
+terminal s
+as urn:person:管理者
+terminal t
+terminal s
+set urn:kobuy:workplace onto0 購買A
+terminal t
+set urn:kobuy:workplace onto0 購買B
+terminal s
+restart
+conflicts urn:kobuy:workplace
+choose urn:kobuy:workplace onto0 購買B
+conflicts urn:kobuy:workplace
+show urn:kobuy:workplace
+end

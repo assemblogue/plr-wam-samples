@@ -1,0 +1,5415 @@
+{
+ "_comment": "KOBUY2.0 の節の下書き（注文と承認。make_kobuy2_clauses.py）",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.kobuy2_graph_data",
+   "ontoER": [{"@id": "urn:kobuy2:ontology.restriction"}],
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.kobuy2_graph_data.1"
+   },
+   "onto0": "KOBUY2.0（下書き）",
+   "inChannel": {
+    "@id": "urn:channel:ワークプレース"
+   },
+   "workplaceMark": "urn:wamtest:mark.kobuy2_graph_data.1",
+   "onto7": [
+    {
+     "_comment": "注文明細(商品↗: 商品(node: Item, 定価: P0, 区分: Cat), 注文数: Q, 注文時単価: P, 明細金額: M) :- 単価の決め(商品: Item, バイヤー: 大学, 定価: P0, 区分: Cat, 単価: P, once), ×([P, Q], M).",
+     "@id": "urn:kobuy2:rule.OrderLine",
+     "@type": "urn:kobuy2:OrderLine",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#v.Q",
+       "@type": "nonNegativeInteger",
+       "variableName": "Q"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#v.M",
+       "@type": "decimal",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#v.Item",
+       "@type": "",
+       "variableName": "Item"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#v.P0",
+       "@type": "decimal",
+       "variableName": "P0"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#v.Cat",
+       "@type": "",
+       "variableName": "Cat"
+      }
+     ],
+     "urn:kobuy2:product": {
+      "@type": "urn:kobuy2:Product",
+      "node": {
+       "@id": "urn:kobuy2:rule.OrderLine#v.Item"
+      },
+      "urn:kobuy2:listPrice": {
+       "@id": "urn:kobuy2:rule.OrderLine#v.P0"
+      },
+      "urn:kobuy2:productCategory": {
+       "@id": "urn:kobuy2:rule.OrderLine#v.Cat"
+      }
+     },
+     "urn:kobuy2:quantity": {
+      "@id": "urn:kobuy2:rule.OrderLine#v.Q"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.OrderLine#v.P"
+     },
+     "urn:kobuy2:lineAmount": {
+      "@id": "urn:kobuy2:rule.OrderLine#v.M"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#単価",
+       "@type": "urn:kobuy2:PriceChoice",
+       "urn:kobuy2:pricedProduct": {
+        "@id": "urn:kobuy2:rule.OrderLine#v.Item"
+       },
+       "urn:kobuy2:pricedBuyer": {
+        "@id": "urn:kobuy2:co.大学"
+       },
+       "urn:kobuy2:listPrice": {
+        "@id": "urn:kobuy2:rule.OrderLine#v.P0"
+       },
+       "urn:kobuy2:productCategory": {
+        "@id": "urn:kobuy2:rule.OrderLine#v.Cat"
+       },
+       "urn:kobuy2:unitPrice": {
+        "@id": "urn:kobuy2:rule.OrderLine#v.P"
+       },
+       "once": true,
+       "_comment": "単価は優先順で引き、画面で入れさせない（kobuy2_examples 例7）。バイヤーは種の1社（注文から企業を引く道は次の段）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderLine#積",
+       "@type": "Times",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.OrderLine#v.P"
+        },
+        {
+         "@id": "urn:kobuy2:rule.OrderLine#v.Q"
+        }
+       ],
+       "operand2": {
+        "@id": "urn:kobuy2:rule.OrderLine#v.M"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "単価の決め(商品: Item, バイヤー: B, 単価: P) :- ↗商品・バイヤー・単価(商品: Item, バイヤー: B, 単価: P). ①",
+     "@id": "urn:kobuy2:rule.PriceChoice.buyer",
+     "@type": "urn:kobuy2:PriceChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.Item",
+       "@type": "",
+       "variableName": "Item"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.B",
+       "@type": "",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.P0",
+       "@type": "decimal",
+       "variableName": "P0"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.Cat",
+       "@type": "",
+       "variableName": "Cat"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      }
+     ],
+     "urn:kobuy2:pricedProduct": {
+      "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.Item"
+     },
+     "urn:kobuy2:pricedBuyer": {
+      "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.B"
+     },
+     "urn:kobuy2:listPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.P0"
+     },
+     "urn:kobuy2:productCategory": {
+      "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.Cat"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.P"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.buyer#専用",
+       "@type": "urn:kobuy2:BuyerProductPrice",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:pricedProduct": {
+        "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.Item"
+       },
+       "urn:kobuy2:pricedBuyer": {
+        "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.B"
+       },
+       "urn:kobuy2:specialPrice": {
+        "@id": "urn:kobuy2:rule.PriceChoice.buyer#v.P"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "単価の決め(商品: Item, 単価: P) :- ↗商品・単価(商品: Item, 単価: P). ②",
+     "@id": "urn:kobuy2:rule.PriceChoice.product",
+     "@type": "urn:kobuy2:PriceChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.product#v.Item",
+       "@type": "",
+       "variableName": "Item"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.product#v.B",
+       "@type": "",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.product#v.P0",
+       "@type": "decimal",
+       "variableName": "P0"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.product#v.Cat",
+       "@type": "",
+       "variableName": "Cat"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.product#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      }
+     ],
+     "urn:kobuy2:pricedProduct": {
+      "@id": "urn:kobuy2:rule.PriceChoice.product#v.Item"
+     },
+     "urn:kobuy2:pricedBuyer": {
+      "@id": "urn:kobuy2:rule.PriceChoice.product#v.B"
+     },
+     "urn:kobuy2:listPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.product#v.P0"
+     },
+     "urn:kobuy2:productCategory": {
+      "@id": "urn:kobuy2:rule.PriceChoice.product#v.Cat"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.product#v.P"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.product#共通",
+       "@type": "urn:kobuy2:ProductPrice",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:pricedProduct": {
+        "@id": "urn:kobuy2:rule.PriceChoice.product#v.Item"
+       },
+       "urn:kobuy2:commonPrice": {
+        "@id": "urn:kobuy2:rule.PriceChoice.product#v.P"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "単価の決め(定価: P0, 区分: Cat, 単価: P) :- ↗区分・掛率(区分: Cat, 掛率: R), ×([P0, R], X), ÷(X, 100, P). ③",
+     "@id": "urn:kobuy2:rule.PriceChoice.category",
+     "@type": "urn:kobuy2:PriceChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.Item",
+       "@type": "",
+       "variableName": "Item"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.B",
+       "@type": "",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.P0",
+       "@type": "decimal",
+       "variableName": "P0"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.Cat",
+       "@type": "",
+       "variableName": "Cat"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.R",
+       "@type": "nonNegativeInteger",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#v.X",
+       "@type": "",
+       "variableName": "X"
+      }
+     ],
+     "urn:kobuy2:pricedProduct": {
+      "@id": "urn:kobuy2:rule.PriceChoice.category#v.Item"
+     },
+     "urn:kobuy2:pricedBuyer": {
+      "@id": "urn:kobuy2:rule.PriceChoice.category#v.B"
+     },
+     "urn:kobuy2:listPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.category#v.P0"
+     },
+     "urn:kobuy2:productCategory": {
+      "@id": "urn:kobuy2:rule.PriceChoice.category#v.Cat"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.category#v.P"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#掛率",
+       "@type": "urn:kobuy2:CategoryRate",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:ratedCategory": {
+        "@id": "urn:kobuy2:rule.PriceChoice.category#v.Cat"
+       },
+       "urn:kobuy2:ratePercent": {
+        "@id": "urn:kobuy2:rule.PriceChoice.category#v.R"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#積",
+       "@type": "Times",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.PriceChoice.category#v.P0"
+        },
+        {
+         "@id": "urn:kobuy2:rule.PriceChoice.category#v.R"
+        }
+       ],
+       "operand2": {
+        "@id": "urn:kobuy2:rule.PriceChoice.category#v.X"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.category#商",
+       "@type": "Divide",
+       "dividend": {
+        "@id": "urn:kobuy2:rule.PriceChoice.category#v.X"
+       },
+       "divisor": 100,
+       "quotient": {
+        "@id": "urn:kobuy2:rule.PriceChoice.category#v.P"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "単価の決め(定価: P0, 単価: P0).（④ どれにも当たらなければ定価）",
+     "@id": "urn:kobuy2:rule.PriceChoice.list",
+     "@type": "urn:kobuy2:PriceChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.list#v.Item",
+       "@type": "",
+       "variableName": "Item"
+      },
+      {
+       "@id": "urn:kobuy2:rule.PriceChoice.list#v.P0",
+       "@type": "decimal",
+       "variableName": "P0"
+      }
+     ],
+     "urn:kobuy2:pricedProduct": {
+      "@id": "urn:kobuy2:rule.PriceChoice.list#v.Item"
+     },
+     "urn:kobuy2:listPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.list#v.P0"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.PriceChoice.list#v.P0"
+     }
+    },
+    {
+     "_comment": "注文の入力(注文明細: 注文明細(明細金額: M), 注文金額: A) :- ＝(A, M). M は明細金額の多値で、＝ がその和を入れる",
+     "@id": "urn:kobuy2:rule.OrderDraft",
+     "@type": "urn:kobuy2:OrderDraft",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.OrderDraft#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderDraft#v.M",
+       "@type": "decimal",
+       "variableName": "M"
+      }
+     ],
+     "urn:kobuy2:orderLines": {
+      "@type": "urn:kobuy2:OrderLine",
+      "urn:kobuy2:lineAmount": {
+       "@id": "urn:kobuy2:rule.OrderDraft#v.M"
+      }
+     },
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.OrderDraft#v.A"
+     },
+     "okButton": {
+      "@id": "_suspendingOk"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.OrderDraft#和",
+       "@type": "Equal",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.OrderDraft#v.A"
+       },
+       "operand2": {
+        "@id": "urn:kobuy2:rule.OrderDraft#v.M"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "承認された(判断: 承認).（事実）",
+     "@id": "urn:kobuy2:rule.Approved",
+     "@type": "urn:kobuy2:Approved",
+     "variables": [],
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:Approve"
+     }
+    },
+    {
+     "_comment": "承認とする(判断: 承認).（事実）",
+     "@id": "urn:kobuy2:rule.ResultApprove",
+     "@type": "urn:kobuy2:ResultApprove",
+     "variables": [],
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:Approve"
+     }
+    },
+    {
+     "_comment": "否認とする(判断: 否認).（事実）",
+     "@id": "urn:kobuy2:rule.ResultReject",
+     "@type": "urn:kobuy2:ResultReject",
+     "variables": [],
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:Reject"
+     }
+    },
+    {
+     "_comment": "承認経路(経路: 金額で分ける, 注文金額: A, 注文者: U, 差戻し先: R, 判断: J1) :- ≧(999999, A), member(課長, X, once), 承認(注文金額: A, 判断: J1, agent: X). 課長の判断がそのまま結果。予算確認(部門: Dp, 年度: Fy, 注文金額: A, 承認者: 最初の段の承認者, once) を並べる（例10-2）",
+     "@id": "urn:kobuy2:rule.ApprovalFlow.small",
+     "@type": "urn:kobuy2:ApprovalFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.X",
+       "@type": "",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.J1",
+       "@type": "",
+       "variableName": "J1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.Dp",
+       "@type": "",
+       "variableName": "Dp"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.Fy",
+       "@type": "gYear",
+       "variableName": "Fy"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.A"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.U"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.R"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteByAmount"
+     },
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.J1"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#小額",
+       "@type": "GreaterEqual",
+       "operand1": 999999,
+       "operand2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.A"
+       },
+       "_comment": "経路を選ぶ条件の例（注文金額が100万円未満）。条件の項目・比べ方は答え待ち（C4）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#課長",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:役職.課長"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.X"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#承認1",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.J1"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.X"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ApprovalFlow.small%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.small#予算",
+       "@type": "urn:kobuy2:BudgetWatch",
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.Dp"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.Fy"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.A"
+       },
+       "urn:kobuy2:approver": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.X"
+       },
+       "once": true,
+       "_comment": "予算確認（例10-2）：最初の段の承認と並べ、知らせはその承認者に"
+      }
+     ],
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.Dp"
+     },
+     "urn:kobuy2:fiscalYear": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.small#v.Fy"
+     }
+    },
+    {
+     "_comment": "承認経路(経路: …, 注文金額: A, 注文者: U, 差戻し先: R, 判断: Ro) :- ≧(A, 1000000), member(課長, X, once), 承認(注文金額: A, 判断: J1, agent: X) ─Then→ 承認された(J1) ├Then→ 並列承認の段(グループ: 部長, …) ├Then→ 承認とする(判断: Ro) └Else→ 否認とする(判断: Ro) └Else→ 否認とする(判断: Ro). 課長の否認も部長の1人の否認も、確かめの Else で結果を否認にする（kobuy2_examples 例3）。予算確認(部門: Dp, 年度: Fy, 注文金額: A, 承認者: 最初の段の承認者, once) を並べる（例10-2）",
+     "@id": "urn:kobuy2:rule.ApprovalFlow.large",
+     "@type": "urn:kobuy2:ApprovalFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.X",
+       "@type": "",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Ro",
+       "@type": "",
+       "variableName": "Ro"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.J1",
+       "@type": "",
+       "variableName": "J1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Dp",
+       "@type": "",
+       "variableName": "Dp"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Fy",
+       "@type": "gYear",
+       "variableName": "Fy"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.A"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.U"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.R"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteByAmount"
+     },
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Ro"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#高額",
+       "@type": "GreaterEqual",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.A"
+       },
+       "operand2": 1000000,
+       "_comment": "経路を選ぶ条件の例（注文金額が100万円以上）。条件の項目・比べ方は答え待ち（C4）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#課長",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:役職.課長"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.X"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#承認1",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.J1"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.X"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ApprovalFlow.large%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#可1",
+       "@type": "urn:kobuy2:Approved",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.J1"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#部長",
+       "@type": "urn:kobuy2:ParallelApproval",
+       "urn:kobuy2:approverGroup": {
+        "@id": "urn:org:グループ.部長"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.A"
+       },
+       "urn:kobuy2:sendbackTo": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.R"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#承認とする",
+       "@type": "urn:kobuy2:ResultApprove",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Ro"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#課長が否認",
+       "@type": "urn:kobuy2:ResultReject",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Ro"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#部長が否認",
+       "@type": "urn:kobuy2:ResultReject",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Ro"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#承認1"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#可1"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#可1"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#部長"
+       }
+      },
+      {
+       "@type": "Else",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#可1"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#課長が否認"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#部長"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#承認とする"
+       }
+      },
+      {
+       "@type": "Else",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#部長"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#部長が否認"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.large#予算",
+       "@type": "urn:kobuy2:BudgetWatch",
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Dp"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Fy"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.A"
+       },
+       "urn:kobuy2:approver": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.X"
+       },
+       "once": true,
+       "_comment": "予算確認（例10-2）：最初の段の承認と並べ、知らせはその承認者に"
+      }
+     ],
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Dp"
+     },
+     "urn:kobuy2:fiscalYear": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.large#v.Fy"
+     }
+    },
+    {
+     "_comment": "承認経路(経路: 課長だけ, 注文金額: A, 注文者: U, 差戻し先: R, 判断: J1) :- member(課長, X, once), 承認(注文金額: A, 判断: J1, agent: X). 課長の判断がそのまま結果。予算確認(部門: Dp, 年度: Fy, 注文金額: A, 承認者: 最初の段の承認者, once) を並べる（例10-2）",
+     "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly",
+     "@type": "urn:kobuy2:ApprovalFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.X",
+       "@type": "",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.J1",
+       "@type": "",
+       "variableName": "J1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.Dp",
+       "@type": "",
+       "variableName": "Dp"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.Fy",
+       "@type": "gYear",
+       "variableName": "Fy"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.A"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.U"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.R"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteManagerOnly"
+     },
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.J1"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#課長",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:役職.課長"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.X"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#承認1",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.J1"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.X"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ApprovalFlow.managerOnly%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#予算",
+       "@type": "urn:kobuy2:BudgetWatch",
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.Dp"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.Fy"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.A"
+       },
+       "urn:kobuy2:approver": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.X"
+       },
+       "once": true,
+       "_comment": "予算確認（例10-2）：最初の段の承認と並べ、知らせはその承認者に"
+      }
+     ],
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.Dp"
+     },
+     "urn:kobuy2:fiscalYear": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerOnly#v.Fy"
+     }
+    },
+    {
+     "_comment": "承認経路(経路: …, 注文金額: A, 注文者: U, 差戻し先: R, 判断: Ro) :- member(課長, X, once), 承認(注文金額: A, 判断: J1, agent: X) ─Then→ 承認された(J1) ├Then→ 並列承認の段(グループ: 部長, …) ├Then→ 承認とする(判断: Ro) └Else→ 否認とする(判断: Ro) └Else→ 否認とする(判断: Ro). 課長の否認も部長の1人の否認も、確かめの Else で結果を否認にする（kobuy2_examples 例3）。予算確認(部門: Dp, 年度: Fy, 注文金額: A, 承認者: 最初の段の承認者, once) を並べる（例10-2）",
+     "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors",
+     "@type": "urn:kobuy2:ApprovalFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.X",
+       "@type": "",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Ro",
+       "@type": "",
+       "variableName": "Ro"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.J1",
+       "@type": "",
+       "variableName": "J1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Dp",
+       "@type": "",
+       "variableName": "Dp"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Fy",
+       "@type": "gYear",
+       "variableName": "Fy"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.A"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.U"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.R"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteManagerAndDirectors"
+     },
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Ro"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#課長",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:役職.課長"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.X"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#承認1",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.J1"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.X"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ApprovalFlow.managerAndDirectors%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#可1",
+       "@type": "urn:kobuy2:Approved",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.J1"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#部長",
+       "@type": "urn:kobuy2:ParallelApproval",
+       "urn:kobuy2:approverGroup": {
+        "@id": "urn:org:グループ.部長"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.A"
+       },
+       "urn:kobuy2:sendbackTo": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.R"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#承認とする",
+       "@type": "urn:kobuy2:ResultApprove",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Ro"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#課長が否認",
+       "@type": "urn:kobuy2:ResultReject",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Ro"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#部長が否認",
+       "@type": "urn:kobuy2:ResultReject",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Ro"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#承認1"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#可1"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#可1"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#部長"
+       }
+      },
+      {
+       "@type": "Else",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#可1"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#課長が否認"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#部長"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#承認とする"
+       }
+      },
+      {
+       "@type": "Else",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#部長"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#部長が否認"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#予算",
+       "@type": "urn:kobuy2:BudgetWatch",
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Dp"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Fy"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.A"
+       },
+       "urn:kobuy2:approver": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.X"
+       },
+       "once": true,
+       "_comment": "予算確認（例10-2）：最初の段の承認と並べ、知らせはその承認者に"
+      }
+     ],
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Dp"
+     },
+     "urn:kobuy2:fiscalYear": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.managerAndDirectors#v.Fy"
+     }
+    },
+    {
+     "_comment": "承認経路(経路: 上司で分ける, 注文金額: A, 注文者: U, 差戻し先: R, 判断: J1) :- ≧(999999, A), ↗上司(構成員: U, 上司: K), 承認(注文金額: A, 判断: J1, agent: K). ① 100万円未満は直属の上司。予算確認(部門: Dp, 年度: Fy, 注文金額: A, 承認者: 最初の段の承認者, once) を並べる（例10-2）",
+     "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small",
+     "@type": "urn:kobuy2:ApprovalFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.K",
+       "@type": "",
+       "variableName": "K"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.K1",
+       "@type": "",
+       "variableName": "K1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.J1",
+       "@type": "",
+       "variableName": "J1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.Dp",
+       "@type": "",
+       "variableName": "Dp"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.Fy",
+       "@type": "gYear",
+       "variableName": "Fy"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.A"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.U"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.R"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteBySupervisor"
+     },
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.J1"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#小額",
+       "@type": "GreaterEqual",
+       "operand1": 999999,
+       "operand2": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.A"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#上司",
+       "@type": "urn:kobuy2:Supervisor",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:supervisedMember": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.U"
+       },
+       "urn:kobuy2:supervisorPerson": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.K"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#承認1",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.J1"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.K"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ApprovalFlow.supervisor.small%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#予算",
+       "@type": "urn:kobuy2:BudgetWatch",
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.Dp"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.Fy"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.A"
+       },
+       "urn:kobuy2:approver": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.K"
+       },
+       "once": true,
+       "_comment": "予算確認（例10-2）：最初の段の承認と並べ、知らせはその承認者に"
+      }
+     ],
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.Dp"
+     },
+     "urn:kobuy2:fiscalYear": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.small#v.Fy"
+     }
+    },
+    {
+     "_comment": "承認経路(経路: 上司で分ける, 注文金額: A, 注文者: U, 差戻し先: R, 判断: J1) :- ≧(A, 1000000), ↗上司(構成員: U, 上司: K1), ↗上司(構成員: K1, 上司: K), 承認(注文金額: A, 判断: J1, agent: K). ② 100万円以上は2つ上の上司。予算確認(部門: Dp, 年度: Fy, 注文金額: A, 承認者: 最初の段の承認者, once) を並べる（例10-2）",
+     "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large",
+     "@type": "urn:kobuy2:ApprovalFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K",
+       "@type": "",
+       "variableName": "K"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K1",
+       "@type": "",
+       "variableName": "K1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.J1",
+       "@type": "",
+       "variableName": "J1"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.Dp",
+       "@type": "",
+       "variableName": "Dp"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.Fy",
+       "@type": "gYear",
+       "variableName": "Fy"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.A"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.U"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.R"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteBySupervisor"
+     },
+     "urn:kobuy2:approvalDecision": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.J1"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#高額",
+       "@type": "GreaterEqual",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.A"
+       },
+       "operand2": 1000000
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#上司",
+       "@type": "urn:kobuy2:Supervisor",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:supervisedMember": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.U"
+       },
+       "urn:kobuy2:supervisorPerson": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K1"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#上司の上司",
+       "@type": "urn:kobuy2:Supervisor",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:supervisedMember": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K1"
+       },
+       "urn:kobuy2:supervisorPerson": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#承認1",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.J1"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ApprovalFlow.supervisor.large%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#予算",
+       "@type": "urn:kobuy2:BudgetWatch",
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.Dp"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.Fy"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.A"
+       },
+       "urn:kobuy2:approver": {
+        "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.K"
+       },
+       "once": true,
+       "_comment": "予算確認（例10-2）：最初の段の承認と並べ、知らせはその承認者に"
+      }
+     ],
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.Dp"
+     },
+     "urn:kobuy2:fiscalYear": {
+      "@id": "urn:kobuy2:rule.ApprovalFlow.supervisor.large#v.Fy"
+     }
+    },
+    {
+     "_comment": "経路の決め(研究費コード: C, 部門: D, 経路: Rt) :- ↗承認ルート設定(適用: 個別, 部門: D, 任意コード: C, 経路: Rt). ① 個別",
+     "@id": "urn:kobuy2:rule.RouteChoice.individual",
+     "@type": "urn:kobuy2:RouteChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.individual#v.C",
+       "@type": "",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.individual#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.individual#v.Rt",
+       "@type": "",
+       "variableName": "Rt"
+      }
+     ],
+     "urn:kobuy2:fundingCode": {
+      "@id": "urn:kobuy2:rule.RouteChoice.individual#v.C"
+     },
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.RouteChoice.individual#v.D"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:rule.RouteChoice.individual#v.Rt"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.individual#設定",
+       "@type": "urn:kobuy2:RouteSetting",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:routeScope": {
+        "@id": "urn:kobuy2:ScopeIndividual"
+       },
+       "urn:kobuy2:settingDepartment": {
+        "@id": "urn:kobuy2:rule.RouteChoice.individual#v.D"
+       },
+       "urn:kobuy2:settingCode": {
+        "@id": "urn:kobuy2:rule.RouteChoice.individual#v.C"
+       },
+       "urn:kobuy2:settingRoute": {
+        "@id": "urn:kobuy2:rule.RouteChoice.individual#v.Rt"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "経路の決め(研究費コード: C, 部門: D, 経路: Rt) :- ↗承認ルート設定(適用: 部門, 部門: D, 経路: Rt). ② 部門",
+     "@id": "urn:kobuy2:rule.RouteChoice.department",
+     "@type": "urn:kobuy2:RouteChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.department#v.C",
+       "@type": "",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.department#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.department#v.Rt",
+       "@type": "",
+       "variableName": "Rt"
+      }
+     ],
+     "urn:kobuy2:fundingCode": {
+      "@id": "urn:kobuy2:rule.RouteChoice.department#v.C"
+     },
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.RouteChoice.department#v.D"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:rule.RouteChoice.department#v.Rt"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.department#設定",
+       "@type": "urn:kobuy2:RouteSetting",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:routeScope": {
+        "@id": "urn:kobuy2:ScopeDepartment"
+       },
+       "urn:kobuy2:settingDepartment": {
+        "@id": "urn:kobuy2:rule.RouteChoice.department#v.D"
+       },
+       "urn:kobuy2:settingRoute": {
+        "@id": "urn:kobuy2:rule.RouteChoice.department#v.Rt"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "経路の決め(研究費コード: C, 経路: Rt) :- ↗経路の割り当て(コード: C, 経路: Rt).",
+     "@id": "urn:kobuy2:rule.RouteChoice.assigned",
+     "@type": "urn:kobuy2:RouteChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.assigned#v.C",
+       "@type": "",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.assigned#v.Rt",
+       "@type": "",
+       "variableName": "Rt"
+      }
+     ],
+     "urn:kobuy2:fundingCode": {
+      "@id": "urn:kobuy2:rule.RouteChoice.assigned#v.C"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:rule.RouteChoice.assigned#v.Rt"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.assigned#割当",
+       "@type": "urn:kobuy2:RouteAssignment",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:assignedCode": {
+        "@id": "urn:kobuy2:rule.RouteChoice.assigned#v.C"
+       },
+       "urn:kobuy2:assignedRoute": {
+        "@id": "urn:kobuy2:rule.RouteChoice.assigned#v.Rt"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "経路の決め(研究費コード: C, 経路: 金額で分ける).（割り当てが無いときの既定）",
+     "@id": "urn:kobuy2:rule.RouteChoice.default",
+     "@type": "urn:kobuy2:RouteChoice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RouteChoice.default#v.C",
+       "@type": "",
+       "variableName": "C"
+      }
+     ],
+     "urn:kobuy2:fundingCode": {
+      "@id": "urn:kobuy2:rule.RouteChoice.default#v.C"
+     },
+     "urn:kobuy2:approvalRoute": {
+      "@id": "urn:kobuy2:RouteByAmount"
+     }
+    },
+    {
+     "_comment": "並列承認の段(グループ: G, 注文金額: A, 差戻し先: R) :- member(G, Y, 量化: 全), 承認(注文金額: A, 判断: J, agent: Y) ─Then→ 承認された(J). 主要作用域（承認と確かめ）が構成員ごとに立つ",
+     "@id": "urn:kobuy2:rule.ParallelApproval",
+     "@type": "urn:kobuy2:ParallelApproval",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#v.G",
+       "@type": "",
+       "variableName": "G"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#v.R",
+       "@type": "",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#v.Y",
+       "@type": "",
+       "variableName": "Y"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#v.J",
+       "@type": "",
+       "variableName": "J"
+      }
+     ],
+     "urn:kobuy2:approverGroup": {
+      "@id": "urn:kobuy2:rule.ParallelApproval#v.G"
+     },
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.ParallelApproval#v.A"
+     },
+     "urn:kobuy2:sendbackTo": {
+      "@id": "urn:kobuy2:rule.ParallelApproval#v.R"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#v.G"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#v.Y"
+       },
+       "quantAll": {
+        "@id": "_true"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#承認",
+       "@type": "urn:kobuy2:Approval",
+       "urn:kobuy2:approvedAmount": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#v.A"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#v.J"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#v.Y"
+       },
+       "sendback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ParallelApproval%23v.R"
+       },
+       "remindAfter": "P3D",
+       "_comment": "未承認アラート（kobuy2_examples 例10-1。d100）：担当者の入力を待って止まってから3日たってもまだ待っていれば、核が承認者に督促を送り、その後は督促の間隔（既定値 P1D）ごとに送り直す。承認すれば待たないので送らない。節に書くのは期間だけ（クラスごとの既定値 d102 は核がまだ読まない）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ParallelApproval#可",
+       "@type": "urn:kobuy2:Approved",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#v.J"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#承認"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ParallelApproval#可"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "明細の履行(明細: Ln, 注文者: U) :- member(受注担当, Rc, once), 受注受付(明細: Ln, 判断: Dr, agent: Rc) ─Then→ 受付の後の明細(判断: Dr, 明細: Ln, …).",
+     "@id": "urn:kobuy2:rule.LineFulfilment",
+     "@type": "urn:kobuy2:LineFulfilment",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.Ln",
+       "@type": "",
+       "variableName": "Ln"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.Rc",
+       "@type": "",
+       "variableName": "Rc"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.Q",
+       "@type": "nonNegativeInteger",
+       "variableName": "Q"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.Dr",
+       "@type": "",
+       "variableName": "Dr"
+      }
+     ],
+     "urn:kobuy2:targetLine": {
+      "@type": "urn:kobuy2:OrderLine",
+      "node": {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.Ln"
+      },
+      "urn:kobuy2:unitPrice": {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.P"
+      },
+      "urn:kobuy2:supplier": {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.S"
+      },
+      "urn:kobuy2:quantity": {
+       "@id": "urn:kobuy2:rule.LineFulfilment#v.Q"
+      }
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.LineFulfilment#v.U"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#受注担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.受注担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Rc"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#受付",
+       "@type": "urn:kobuy2:OrderReception",
+       "agent": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Rc"
+       },
+       "urn:kobuy2:receivedLines": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Ln"
+       },
+       "urn:kobuy2:receptionDecision": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Dr"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineFulfilment#後",
+       "@type": "urn:kobuy2:LineAfterReception",
+       "urn:kobuy2:receptionDecision": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Dr"
+       },
+       "urn:kobuy2:targetLine": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Ln"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.U"
+       },
+       "urn:kobuy2:unitPrice": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.P"
+       },
+       "urn:kobuy2:supplier": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.S"
+       },
+       "urn:kobuy2:receiver": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Rc"
+       },
+       "urn:kobuy2:quantity": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#v.Q"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#受付"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.LineFulfilment#後"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "受付の後の明細(判断: 受け付ける, 明細: Ln, …) :- 納期回答(明細: Ln, 納入予定日: Dd, agent: Rc) ─Then→ 出荷の回(明細: Ln, 出荷済数*: 0, 要出荷数*: Q, …).",
+     "@id": "urn:kobuy2:rule.LineAfterReception.receive",
+     "@type": "urn:kobuy2:LineAfterReception",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Ln",
+       "@type": "",
+       "variableName": "Ln"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Rc",
+       "@type": "",
+       "variableName": "Rc"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Dd",
+       "@type": "date",
+       "variableName": "Dd"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Q",
+       "@type": "nonNegativeInteger",
+       "variableName": "Q"
+      }
+     ],
+     "urn:kobuy2:receptionDecision": {
+      "@id": "urn:kobuy2:ReceiveLine"
+     },
+     "urn:kobuy2:targetLine": {
+      "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Ln"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.U"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.P"
+     },
+     "urn:kobuy2:supplier": {
+      "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.S"
+     },
+     "urn:kobuy2:receiver": {
+      "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Rc"
+     },
+     "urn:kobuy2:quantity": {
+      "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Q"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#納期",
+       "@type": "urn:kobuy2:DeliveryDateAnswer",
+       "agent": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Rc"
+       },
+       "urn:kobuy2:answeredLine": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Ln"
+       },
+       "urn:kobuy2:plannedDeliveryDate": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Dd"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.LineAfterReception.receive#回",
+       "@type": "urn:kobuy2:ShipRound",
+       "urn:kobuy2:targetLine": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Ln"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.U"
+       },
+       "urn:kobuy2:unitPrice": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.P"
+       },
+       "urn:kobuy2:supplier": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.S"
+       },
+       "urn:kobuy2:receiver": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Rc"
+       },
+       "urn:kobuy2:shippedTotal": 0,
+       "urn:kobuy2:toShipTotal": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#v.Q"
+       },
+       "_comment": "出荷済数 0・要出荷数は注文数から始める（例5の起動）"
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#納期"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.LineAfterReception.receive#回"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "受付の後の明細(判断: この明細をキャンセルする).（その明細は終わる。3月に要るかは確認事項 1-2 次第）",
+     "@id": "urn:kobuy2:rule.LineAfterReception.cancel",
+     "@type": "urn:kobuy2:LineAfterReception",
+     "variables": [],
+     "urn:kobuy2:receptionDecision": {
+      "@id": "urn:kobuy2:CancelLine"
+     }
+    },
+    {
+     "_comment": "出荷の回(出荷済数*: Sh, 要出荷数*: T) :- ＝(Sh, T).（完了。核は ＝ の多値を和で読む）",
+     "@id": "urn:kobuy2:rule.ShipRound.done",
+     "@type": "urn:kobuy2:ShipRound",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.done#v.Sh",
+       "@type": "nonNegativeInteger",
+       "variableName": "Sh"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.done#v.T",
+       "@type": "nonNegativeInteger",
+       "variableName": "T"
+      }
+     ],
+     "urn:kobuy2:shippedTotal": {
+      "@id": "urn:kobuy2:rule.ShipRound.done#v.Sh"
+     },
+     "urn:kobuy2:toShipTotal": {
+      "@id": "urn:kobuy2:rule.ShipRound.done#v.T"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.done#済",
+       "@type": "Equal",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.ShipRound.done#v.Sh"
+       },
+       "operand2": {
+        "@id": "urn:kobuy2:rule.ShipRound.done#v.T"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "出荷の回(明細: Ln, …, 出荷済数*: Sh, 要出荷数*: T) :- 出荷(出荷数: Sq, 取消数: Cx, 出荷日: Ds, agent: Rc), ≧(T, [Sh, Sq, Cx]), ≧([Sq, Cx], 1) ─Then→ 検収の流れ(…, 計上日: Rd, 売上数量: Qa, 返品数: R) ├Then→ 売上伝票(数量: Qa, 計上日: Rd, …) └Then→ 出荷の回(…, 出荷済数*: [Sh, Sq, Cx], 要出荷数*: [T, R]). 返品は要出荷数に足す（出し直す）、取消は出荷済数に足す（例5）",
+     "@id": "urn:kobuy2:rule.ShipRound.next",
+     "@type": "urn:kobuy2:ShipRound",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Ln",
+       "@type": "",
+       "variableName": "Ln"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Rc",
+       "@type": "",
+       "variableName": "Rc"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Sh",
+       "@type": "nonNegativeInteger",
+       "variableName": "Sh"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.T",
+       "@type": "nonNegativeInteger",
+       "variableName": "T"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Sq",
+       "@type": "nonNegativeInteger",
+       "variableName": "Sq"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Ds",
+       "@type": "date",
+       "variableName": "Ds"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Pm",
+       "@type": "boolean",
+       "variableName": "Pm"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Rd",
+       "@type": "date",
+       "variableName": "Rd"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Qa",
+       "@type": "integer",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.R",
+       "@type": "nonNegativeInteger",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.C",
+       "@type": "gDay",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Cd",
+       "@type": "date",
+       "variableName": "Cd"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Bt",
+       "@type": "",
+       "variableName": "Bt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#v.Cx",
+       "@type": "nonNegativeInteger",
+       "variableName": "Cx"
+      }
+     ],
+     "urn:kobuy2:targetLine": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.Ln"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.U"
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.P"
+     },
+     "urn:kobuy2:supplier": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.S"
+     },
+     "urn:kobuy2:receiver": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.Rc"
+     },
+     "urn:kobuy2:shippedTotal": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.Sh"
+     },
+     "urn:kobuy2:toShipTotal": {
+      "@id": "urn:kobuy2:rule.ShipRound.next#v.T"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#出荷",
+       "@type": "urn:kobuy2:Shipment",
+       "agent": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rc"
+       },
+       "urn:kobuy2:shippedLine": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Ln"
+       },
+       "urn:kobuy2:shipQuantity": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Sq"
+       },
+       "urn:kobuy2:shipDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Ds"
+       },
+       "urn:kobuy2:cancelledQuantity": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Cx"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#残り",
+       "@type": "GreaterEqual",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.T"
+       },
+       "operand2": [
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Sh"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Sq"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Cx"
+        }
+       ],
+       "_comment": "残りを超えて出荷・取消しない（出荷画面の範囲になる）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#1以上",
+       "@type": "GreaterEqual",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Sq"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Cx"
+        }
+       ],
+       "operand2": 1,
+       "_comment": "1回の出荷と取消の和は1個以上（例5）。これが無いと何もしない回がいつでもありえて、残りが無くなっても次の回が失敗せず、完了の代替節に乗り換えない（11/20）。取消数は済んだ側（出荷済数）に足す（tut.md「順序の付いた列では『残り』を増やす向きで書く」。例5 の3回目）。明細の行ごとのキャンセルは受注受付（3.2.1.5）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#設定",
+       "@type": "urn:kobuy2:BuyerSetting",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:acceptanceMethod": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.M"
+       },
+       "urn:kobuy2:ordererMayAccept": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Pm"
+       },
+       "_comment": "バイヤーの企業設定を引く（例6）。どの企業の設定かを注文から引く道は次の段（いまは種のデータの1件）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#検収",
+       "@type": "urn:kobuy2:AcceptanceFlow",
+       "urn:kobuy2:acceptanceMethod": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.M"
+       },
+       "urn:kobuy2:targetLine": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Ln"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.U"
+       },
+       "urn:kobuy2:ordererMayAccept": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Pm"
+       },
+       "urn:kobuy2:shipDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Ds"
+       },
+       "urn:kobuy2:shipQuantity": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Sq"
+       },
+       "urn:kobuy2:recordedDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rd"
+       },
+       "urn:kobuy2:salesQuantity": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Qa"
+       },
+       "urn:kobuy2:returnedQuantity": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.R"
+       },
+       "_comment": "検収方式で節が選ばれる。返すのは計上日・売上数量・返品数"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#請求先",
+       "@type": "urn:kobuy2:BillTo",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "node": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Bt"
+       },
+       "urn:kobuy2:closingDay": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.C"
+       },
+       "_comment": "請求先の締め日を引く（R870・d62）。どの請求先かを注文から引く道は次の段（いまは種のデータの1件）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#期間",
+       "@type": "BillingPeriod",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rd"
+       },
+       "closingDay": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.C"
+       },
+       "closingDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Cd"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#売上",
+       "@type": "urn:kobuy2:SalesSlip",
+       "agent": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rc"
+       },
+       "_comment_agent": "計上は検収に伴う（OK を持たない）。担当者はサプライヤーの受注担当（売上はサプライヤーのもの）",
+       "urn:kobuy2:sourceLine": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Ln"
+       },
+       "urn:kobuy2:salesQuantity": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Qa"
+       },
+       "urn:kobuy2:salesUnitPrice": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.P"
+       },
+       "urn:kobuy2:slipSupplier": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.S"
+       },
+       "urn:kobuy2:closingDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Cd"
+       },
+       "urn:kobuy2:recordedDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rd"
+       },
+       "urn:kobuy2:baseDate": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rd"
+       },
+       "urn:kobuy2:slipBillTo": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Bt"
+       },
+       "urn:kobuy2:slipSign": {
+        "@id": "urn:kobuy2:BlackSlip"
+       },
+       "urn:kobuy2:slipKind": {
+        "@id": "urn:kobuy2:NormalSale"
+       },
+       "urn:kobuy2:slipUse": {
+        "@id": "urn:kobuy2:NormalUse"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.ShipRound.next#次",
+       "@type": "urn:kobuy2:ShipRound",
+       "urn:kobuy2:targetLine": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Ln"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.U"
+       },
+       "urn:kobuy2:unitPrice": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.P"
+       },
+       "urn:kobuy2:supplier": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.S"
+       },
+       "urn:kobuy2:receiver": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#v.Rc"
+       },
+       "urn:kobuy2:shippedTotal": [
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Sh"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Sq"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.Cx"
+        }
+       ],
+       "urn:kobuy2:toShipTotal": [
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.T"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ShipRound.next#v.R"
+        }
+       ]
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#出荷"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#検収"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#検収"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#売上"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#検収"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.ShipRound.next#次"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "検収の流れ(方式: AcceptOnly, 明細: Ln, 注文者: U, 計上日: Da, 売上数量: Qa) :- 検収者の条件(発注者検収: Pm, 注文者: U, 検収者: K), 検収(…, agent: K). 計上日は検収日",
+     "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly",
+     "@type": "urn:kobuy2:AcceptanceFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Ln",
+       "@type": "",
+       "variableName": "Ln"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Pm",
+       "@type": "boolean",
+       "variableName": "Pm"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Ds",
+       "@type": "date",
+       "variableName": "Ds"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qs",
+       "@type": "nonNegativeInteger",
+       "variableName": "Qs"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Da",
+       "@type": "date",
+       "variableName": "Da"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qa",
+       "@type": "integer",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.K",
+       "@type": "",
+       "variableName": "K"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.I",
+       "@type": "",
+       "variableName": "I"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Di",
+       "@type": "",
+       "variableName": "Di"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qi",
+       "@type": "",
+       "variableName": "Qi"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.R",
+       "@type": "nonNegativeInteger",
+       "variableName": "R"
+      }
+     ],
+     "urn:kobuy2:acceptanceMethod": {
+      "@id": "urn:kobuy2:AcceptOnly"
+     },
+     "urn:kobuy2:targetLine": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Ln"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.U"
+     },
+     "urn:kobuy2:ordererMayAccept": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Pm"
+     },
+     "urn:kobuy2:shipDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Ds"
+     },
+     "urn:kobuy2:shipQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qs"
+     },
+     "urn:kobuy2:recordedDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Da"
+     },
+     "urn:kobuy2:salesQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qa"
+     },
+     "urn:kobuy2:returnedQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.R"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#検収者",
+       "@type": "urn:kobuy2:AcceptorCondition",
+       "urn:kobuy2:ordererMayAccept": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Pm"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.U"
+       },
+       "urn:kobuy2:acceptor": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.K"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#検収",
+       "@type": "urn:kobuy2:Acceptance",
+       "agent": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.K"
+       },
+       "urn:kobuy2:acceptedLine": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Ln"
+       },
+       "urn:kobuy2:acceptedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qa"
+       },
+       "urn:kobuy2:acceptanceDate": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Da"
+       },
+       "urn:kobuy2:returnedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.R"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#内訳",
+       "@type": "Equal",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qs"
+       },
+       "operand2": [
+        {
+         "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.Qa"
+        },
+        {
+         "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptOnly#v.R"
+        }
+       ],
+       "_comment": "出荷数＝検収数＋返品数（例5の 検収(納入数: S, 返品数: R)）"
+      }
+     ]
+    },
+    {
+     "_comment": "検収の流れ(方式: InspectThenAccept, 明細: Ln, 注文者: U, 計上日: Da, 売上数量: Qa) :- 検収者の条件(発注者検収: Pm, 注文者: U, 検収者: K), 検査(…, agent: I) ─Then→ 検収(…, agent: K). 計上日は検収日",
+     "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept",
+     "@type": "urn:kobuy2:AcceptanceFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Ln",
+       "@type": "",
+       "variableName": "Ln"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Pm",
+       "@type": "boolean",
+       "variableName": "Pm"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Ds",
+       "@type": "date",
+       "variableName": "Ds"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qs",
+       "@type": "nonNegativeInteger",
+       "variableName": "Qs"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Da",
+       "@type": "date",
+       "variableName": "Da"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qa",
+       "@type": "integer",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.K",
+       "@type": "",
+       "variableName": "K"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.I",
+       "@type": "",
+       "variableName": "I"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Di",
+       "@type": "date",
+       "variableName": "Di"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qi",
+       "@type": "nonNegativeInteger",
+       "variableName": "Qi"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.R",
+       "@type": "nonNegativeInteger",
+       "variableName": "R"
+      }
+     ],
+     "urn:kobuy2:acceptanceMethod": {
+      "@id": "urn:kobuy2:InspectThenAccept"
+     },
+     "urn:kobuy2:targetLine": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Ln"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.U"
+     },
+     "urn:kobuy2:ordererMayAccept": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Pm"
+     },
+     "urn:kobuy2:shipDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Ds"
+     },
+     "urn:kobuy2:shipQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qs"
+     },
+     "urn:kobuy2:recordedDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Da"
+     },
+     "urn:kobuy2:salesQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qa"
+     },
+     "urn:kobuy2:returnedQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.R"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収者",
+       "@type": "urn:kobuy2:AcceptorCondition",
+       "urn:kobuy2:ordererMayAccept": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Pm"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.U"
+       },
+       "urn:kobuy2:acceptor": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.K"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収",
+       "@type": "urn:kobuy2:Acceptance",
+       "agent": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.K"
+       },
+       "urn:kobuy2:acceptedLine": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Ln"
+       },
+       "urn:kobuy2:acceptedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qa"
+       },
+       "urn:kobuy2:acceptanceDate": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Da"
+       },
+       "urn:kobuy2:returnedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.R"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#内訳",
+       "@type": "Equal",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qs"
+       },
+       "operand2": [
+        {
+         "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qa"
+        },
+        {
+         "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.R"
+        }
+       ],
+       "_comment": "出荷数＝検収数＋返品数（例5の 検収(納入数: S, 返品数: R)）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検査担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.検査担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.I"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検査",
+       "@type": "urn:kobuy2:Inspection",
+       "agent": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.I"
+       },
+       "urn:kobuy2:inspectedLine": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Ln"
+       },
+       "urn:kobuy2:inspectedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Qi"
+       },
+       "urn:kobuy2:inspectionDate": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#v.Di"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検査"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.inspectThenAccept#検収"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "検収の流れ(方式: AcceptThenInspect, 明細: Ln, 注文者: U, 計上日: Da, 売上数量: Qa) :- 検収者の条件(発注者検収: Pm, 注文者: U, 検収者: K), 検収(…, agent: K) ─Then→ 検査(…, agent: I). 計上日は検収日",
+     "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect",
+     "@type": "urn:kobuy2:AcceptanceFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Ln",
+       "@type": "",
+       "variableName": "Ln"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Pm",
+       "@type": "boolean",
+       "variableName": "Pm"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Ds",
+       "@type": "date",
+       "variableName": "Ds"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qs",
+       "@type": "nonNegativeInteger",
+       "variableName": "Qs"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Da",
+       "@type": "date",
+       "variableName": "Da"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qa",
+       "@type": "integer",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.K",
+       "@type": "",
+       "variableName": "K"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.I",
+       "@type": "",
+       "variableName": "I"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Di",
+       "@type": "date",
+       "variableName": "Di"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qi",
+       "@type": "nonNegativeInteger",
+       "variableName": "Qi"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.R",
+       "@type": "nonNegativeInteger",
+       "variableName": "R"
+      }
+     ],
+     "urn:kobuy2:acceptanceMethod": {
+      "@id": "urn:kobuy2:AcceptThenInspect"
+     },
+     "urn:kobuy2:targetLine": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Ln"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.U"
+     },
+     "urn:kobuy2:ordererMayAccept": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Pm"
+     },
+     "urn:kobuy2:shipDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Ds"
+     },
+     "urn:kobuy2:shipQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qs"
+     },
+     "urn:kobuy2:recordedDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Da"
+     },
+     "urn:kobuy2:salesQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qa"
+     },
+     "urn:kobuy2:returnedQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.R"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#検収者",
+       "@type": "urn:kobuy2:AcceptorCondition",
+       "urn:kobuy2:ordererMayAccept": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Pm"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.U"
+       },
+       "urn:kobuy2:acceptor": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.K"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#検収",
+       "@type": "urn:kobuy2:Acceptance",
+       "agent": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.K"
+       },
+       "urn:kobuy2:acceptedLine": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Ln"
+       },
+       "urn:kobuy2:acceptedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qa"
+       },
+       "urn:kobuy2:acceptanceDate": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Da"
+       },
+       "urn:kobuy2:returnedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.R"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#内訳",
+       "@type": "Equal",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qs"
+       },
+       "operand2": [
+        {
+         "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qa"
+        },
+        {
+         "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.R"
+        }
+       ],
+       "_comment": "出荷数＝検収数＋返品数（例5の 検収(納入数: S, 返品数: R)）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#検査担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.検査担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.I"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#検査",
+       "@type": "urn:kobuy2:Inspection",
+       "agent": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.I"
+       },
+       "urn:kobuy2:inspectedLine": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Ln"
+       },
+       "urn:kobuy2:inspectedQuantity": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Qi"
+       },
+       "urn:kobuy2:inspectionDate": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#v.Di"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#検収"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.AcceptanceFlow.acceptThenInspect#検査"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "検収の流れ(方式: 検収なし, 出荷日: Ds, 出荷数: Qs, 計上日: Ds, 売上数量: Qs).（検収の無い企業：出荷日に計上。Q13）",
+     "@id": "urn:kobuy2:rule.AcceptanceFlow.none",
+     "@type": "urn:kobuy2:AcceptanceFlow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.none#v.Ds",
+       "@type": "date",
+       "variableName": "Ds"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptanceFlow.none#v.Qs",
+       "@type": "nonNegativeInteger",
+       "variableName": "Qs"
+      }
+     ],
+     "urn:kobuy2:acceptanceMethod": {
+      "@id": "urn:kobuy2:NoAcceptance"
+     },
+     "urn:kobuy2:shipDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.none#v.Ds"
+     },
+     "urn:kobuy2:shipQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.none#v.Qs"
+     },
+     "urn:kobuy2:recordedDate": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.none#v.Ds"
+     },
+     "urn:kobuy2:salesQuantity": {
+      "@id": "urn:kobuy2:rule.AcceptanceFlow.none#v.Qs"
+     },
+     "urn:kobuy2:returnedQuantity": 0
+    },
+    {
+     "_comment": "検収者の条件(発注者検収: 真, 検収者: W) :- member(検収者, W, once).",
+     "@id": "urn:kobuy2:rule.AcceptorCondition.allowed",
+     "@type": "urn:kobuy2:AcceptorCondition",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptorCondition.allowed#v.W",
+       "@type": "",
+       "variableName": "W"
+      }
+     ],
+     "urn:kobuy2:ordererMayAccept": true,
+     "urn:kobuy2:acceptor": {
+      "@id": "urn:kobuy2:rule.AcceptorCondition.allowed#v.W"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptorCondition.allowed#検収者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.検収者"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.AcceptorCondition.allowed#v.W"
+       },
+       "once": true
+      }
+     ]
+    },
+    {
+     "_comment": "検収者の条件(発注者検収: 偽, 注文者: U, 検収者: W) :- member(検収者, W), Distinct(U, W).",
+     "@id": "urn:kobuy2:rule.AcceptorCondition.excluded",
+     "@type": "urn:kobuy2:AcceptorCondition",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.W",
+       "@type": "",
+       "variableName": "W"
+      }
+     ],
+     "urn:kobuy2:ordererMayAccept": false,
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.U"
+     },
+     "urn:kobuy2:acceptor": {
+      "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.W"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#検収者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.検収者"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.W"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#別人",
+       "@type": "Distinct",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.U"
+       },
+       "operand2": {
+        "@id": "urn:kobuy2:rule.AcceptorCondition.excluded#v.W"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "履行(明細ごとの履行: 明細の履行()). 要素ごとの仕事は 明細の履行 の節にある",
+     "@id": "urn:kobuy2:rule.Fulfilment",
+     "@type": "urn:kobuy2:Fulfilment",
+     "variables": [],
+     "urn:kobuy2:fulfilmentRows": {
+      "@type": "urn:kobuy2:LineFulfilment"
+     },
+     "okButton": {
+      "@id": "_noOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.Approval",
+     "@type": "urn:kobuy2:Approval",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.RejectionCheck",
+     "@type": "urn:kobuy2:RejectionCheck",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.OrderReception",
+     "@type": "urn:kobuy2:OrderReception",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.DeliveryDateAnswer",
+     "@type": "urn:kobuy2:DeliveryDateAnswer",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.Shipment",
+     "@type": "urn:kobuy2:Shipment",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.Acceptance",
+     "@type": "urn:kobuy2:Acceptance",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.Inspection",
+     "@type": "urn:kobuy2:Inspection",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.QuoteDraft",
+     "@type": "urn:kobuy2:QuoteDraft",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.QuoteAnswer",
+     "@type": "urn:kobuy2:QuoteAnswer",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.QuoteSelection",
+     "@type": "urn:kobuy2:QuoteSelection",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.BillingClose",
+     "@type": "urn:kobuy2:BillingClose",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.SalesSlip",
+     "@type": "urn:kobuy2:SalesSlip",
+     "okButton": {
+      "@id": "_noOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.OrderPlacement",
+     "@type": "urn:kobuy2:OrderPlacement",
+     "okButton": {
+      "@id": "_noOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.BudgetAlert",
+     "@type": "urn:kobuy2:BudgetAlert",
+     "okButton": {
+      "@id": "_noOk"
+     }
+    },
+    {
+     "@id": "urn:kobuy2:rule.MonthlyClose",
+     "@type": "urn:kobuy2:MonthlyClose",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "_comment": "締めの決め(締日: D, 請求先: B) :- ↗月次締め(締日: D, 請求先: B). 既にある締め：まとめ直さない",
+     "@id": "urn:kobuy2:rule.BillingCloseDecision.existing",
+     "@type": "urn:kobuy2:BillingCloseDecision",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#v.D",
+       "@type": "date",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#v.B",
+       "@type": "",
+       "variableName": "B"
+      }
+     ],
+     "urn:kobuy2:closingDate": {
+      "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#v.D"
+     },
+     "urn:kobuy2:billTo": {
+      "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#v.B"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#既存",
+       "@type": "urn:kobuy2:MonthlyClose",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:closingDate": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#v.D"
+       },
+       "urn:kobuy2:billTo": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.existing#v.B"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "締めの決め(締日: D, 請求先: B, agent: M) :- 帳票集約(共通: 売上伝票(締日: D, 請求先: B, サプライヤー: S), 個別: 売上伝票(node: Sl, 数量: Q, 単価: P), 統合: 請求のまとめ(node: Sm, 締日: D, 請求先: B, サプライヤー: S, 請求明細: 請求明細(売上伝票: Sl, 数量: Q, 単価: P))) ─Then→ 月次締め(締日: D, 請求先: B, 締めた請求のまとめ: Sm, agent: M).",
+     "@id": "urn:kobuy2:rule.BillingCloseDecision.new",
+     "@type": "urn:kobuy2:BillingCloseDecision",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.D",
+       "@type": "date",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.B",
+       "@type": "",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Sl",
+       "@type": "",
+       "variableName": "Sl"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Sm",
+       "@type": "",
+       "variableName": "Sm"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Q",
+       "@type": "integer",
+       "variableName": "Q"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      }
+     ],
+     "urn:kobuy2:closingDate": {
+      "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.D"
+     },
+     "urn:kobuy2:billTo": {
+      "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.B"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.M"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#集約",
+       "@type": "FormAggregation",
+       "faCommon": {
+        "@type": "urn:kobuy2:SalesSlip",
+        "urn:kobuy2:closingDate": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.D"
+        },
+        "urn:kobuy2:slipBillTo": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.B"
+        },
+        "urn:kobuy2:slipSupplier": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.S"
+        }
+       },
+       "faIndividual": {
+        "@type": "urn:kobuy2:SalesSlip",
+        "node": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Sl"
+        },
+        "urn:kobuy2:salesQuantity": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Q"
+        },
+        "urn:kobuy2:salesUnitPrice": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.P"
+        }
+       },
+       "faAggregation": {
+        "@type": "urn:kobuy2:BillingSummary",
+        "node": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Sm"
+        },
+        "urn:kobuy2:closingDate": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.D"
+        },
+        "urn:kobuy2:billTo": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.B"
+        },
+        "urn:kobuy2:slipSupplier": {
+         "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.S"
+        },
+        "urn:kobuy2:summaryLines": {
+         "@type": "urn:kobuy2:BillingLine",
+         "urn:kobuy2:lineSlip": {
+          "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Sl"
+         },
+         "urn:kobuy2:lineQuantity": {
+          "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Q"
+         },
+         "urn:kobuy2:lineUnitPrice": {
+          "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.P"
+         }
+        }
+       },
+       "_comment": "共通：締日・請求先（締めで決まる）とサプライヤー（まとめの単位）。個別：売上伝票1件。統合：請求のまとめ1件で、伝票は明細のパターンで1件ずつ並べる（統合の根に素の Sl を書くと、伝票ごとにまとめが分かれる：core 11/23）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingCloseDecision.new#月次",
+       "@type": "urn:kobuy2:MonthlyClose",
+       "agent": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.M"
+       },
+       "urn:kobuy2:closingDate": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.D"
+       },
+       "urn:kobuy2:billTo": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.B"
+       },
+       "urn:kobuy2:closedSummaries": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.new#v.Sm"
+       },
+       "_comment": "月次締めの OK が締め確定。締めた請求のまとめ（帳票集約が作ったもの：統合の node の Sm）を指すので、その OK の後はまとめた伝票を引き戻せない・消せない（R1027 を d139 の形で：凍結させたいかは節を書く人が指すかで選ぶ）。同じ締日・請求先の締めを同時に起案すると、両方がまとめうる——エンジンでは防がない（d43 の取り消し、橋田さんの決め 11/20：ほかの業務フローは閉世界で読み、後の完成で照らし直さない）。締め確定の前に作られた請求のまとめが見えるので、人が気づいて差し戻す"
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.new#集約"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.BillingCloseDecision.new#月次"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "請求明細(数量: Q, 単価: P, 金額: A) :- ×([P, Q], A).",
+     "@id": "urn:kobuy2:rule.BillingLine",
+     "@type": "urn:kobuy2:BillingLine",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BillingLine#v.Q",
+       "@type": "integer",
+       "variableName": "Q"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingLine#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingLine#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:lineQuantity": {
+      "@id": "urn:kobuy2:rule.BillingLine#v.Q"
+     },
+     "urn:kobuy2:lineUnitPrice": {
+      "@id": "urn:kobuy2:rule.BillingLine#v.P"
+     },
+     "urn:kobuy2:lineAmount": {
+      "@id": "urn:kobuy2:rule.BillingLine#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BillingLine#積",
+       "@type": "Times",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.BillingLine#v.P"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BillingLine#v.Q"
+        }
+       ],
+       "operand2": {
+        "@id": "urn:kobuy2:rule.BillingLine#v.A"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "請求のまとめ(請求明細*: 請求明細(金額: A), サプライヤー↗: 企業(消費税率: R, 消費税端数処理: M), 税抜金額: Net, 消費税率: R, 消費税額: Tax, 税込金額: G) :- +(A, Net), ×([Net, R], X), ÷(X, 100, Raw), 端数処理(M, Raw, Tax), +([Net, Tax], G).",
+     "@id": "urn:kobuy2:rule.BillingSummary",
+     "@type": "urn:kobuy2:BillingSummary",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.Net",
+       "@type": "decimal",
+       "variableName": "Net"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.R",
+       "@type": "decimal",
+       "variableName": "R"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.X",
+       "@type": "",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.Raw",
+       "@type": "decimal",
+       "variableName": "Raw"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.Tax",
+       "@type": "decimal",
+       "variableName": "Tax"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.G",
+       "@type": "decimal",
+       "variableName": "G"
+      }
+     ],
+     "urn:kobuy2:summaryLines": {
+      "@type": "urn:kobuy2:BillingLine",
+      "urn:kobuy2:lineAmount": {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.A"
+      }
+     },
+     "urn:kobuy2:slipSupplier": {
+      "@type": "urn:kobuy2:Company",
+      "urn:kobuy2:supplierTaxRate": {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.R"
+      },
+      "urn:kobuy2:supplierRounding": {
+       "@id": "urn:kobuy2:rule.BillingSummary#v.M"
+      }
+     },
+     "urn:kobuy2:netAmount": {
+      "@id": "urn:kobuy2:rule.BillingSummary#v.Net"
+     },
+     "urn:kobuy2:taxRate": {
+      "@id": "urn:kobuy2:rule.BillingSummary#v.R"
+     },
+     "urn:kobuy2:taxAmount": {
+      "@id": "urn:kobuy2:rule.BillingSummary#v.Tax"
+     },
+     "urn:kobuy2:grossAmount": {
+      "@id": "urn:kobuy2:rule.BillingSummary#v.G"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#和",
+       "@type": "Plus",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.A"
+       },
+       "operand2": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.Net"
+       },
+       "_comment": "A は全明細の金額の多値（使う所で単独なので集める）。和が税抜金額"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#積",
+       "@type": "Times",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.BillingSummary#v.Net"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BillingSummary#v.R"
+        }
+       ],
+       "operand2": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.X"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#商",
+       "@type": "Divide",
+       "dividend": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.X"
+       },
+       "divisor": 100,
+       "quotient": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.Raw"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#丸め",
+       "@type": "Round",
+       "method": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.M"
+       },
+       "value": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.Raw"
+       },
+       "rounded": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.Tax"
+       },
+       "_comment": "サプライヤーの端数処理（系の RoundingMethod）。負の金額（赤伝）は絶対値を丸めて符号を付ける"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingSummary#税込",
+       "@type": "Plus",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.BillingSummary#v.Net"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BillingSummary#v.Tax"
+        }
+       ],
+       "operand2": {
+        "@id": "urn:kobuy2:rule.BillingSummary#v.G"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "回答集め(依頼先ごとの回答: 依頼先ごとの回答()). 要素ごとの仕事は 依頼先ごとの回答 の節にある",
+     "@id": "urn:kobuy2:rule.QuoteCollection",
+     "@type": "urn:kobuy2:QuoteCollection",
+     "variables": [],
+     "urn:kobuy2:quoteRows": {
+      "@type": "urn:kobuy2:QuoteTargetRow"
+     },
+     "okButton": {
+      "@id": "_noOk"
+     }
+    },
+    {
+     "_comment": "依頼先ごとの回答(依頼先: Co, 依頼者: U) :- member(受注担当, A, once), 見積回答(依頼先: Co, agent: A).",
+     "@id": "urn:kobuy2:rule.QuoteTargetRow",
+     "@type": "urn:kobuy2:QuoteTargetRow",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteTargetRow#v.Co",
+       "@type": "",
+       "variableName": "Co"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteTargetRow#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteTargetRow#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:quoteTarget": {
+      "@id": "urn:kobuy2:rule.QuoteTargetRow#v.Co"
+     },
+     "urn:kobuy2:requester": {
+      "@id": "urn:kobuy2:rule.QuoteTargetRow#v.U"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteTargetRow#受注担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.受注担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.QuoteTargetRow#v.A"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteTargetRow#回答",
+       "@type": "urn:kobuy2:QuoteAnswer",
+       "agent": {
+        "@id": "urn:kobuy2:rule.QuoteTargetRow#v.A"
+       },
+       "urn:kobuy2:quoteTarget": {
+        "@id": "urn:kobuy2:rule.QuoteTargetRow#v.Co"
+       },
+       "_comment": "回答する人は、依頼先の企業の受注担当に限るのが本来（企業ごとの受注担当を引く道は次の段。いまは受注担当グループ）"
+      }
+     ]
+    },
+    {
+     "_comment": "購買の本体(注文者: U, 注文部門: D, 納入先: AD, 注文明細: L, 注文金額: A) :- 注文の入力(注文部門: D, 納入先: AD, 注文明細: L, 注文金額: A, 研究費コード: Fc, agent: U) ─Then→ 経路の決め(研究費コード: Fc, 部門: D, 経路: Rt, once) ─Then→ 承認経路(経路: Rt, 注文金額: A, 注文者: U, 差戻し先: 入力, 判断: Ro) ─Then→ 承認された(判断: Ro) ├Then→ 発注(部門: D, 年度: Y, 金額: A) ─Then→ 履行(…) └Else→ 否認の確認(agent: U). 年度 Y は Today と FiscalYear（4月始まり）。 否認なら履行へ進まず、注文者が確かめて注文が終わる（例4）",
+     "@id": "urn:kobuy2:rule.Purchase",
+     "@type": "urn:kobuy2:Purchase",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.AD",
+       "@type": "",
+       "variableName": "AD"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.L",
+       "@type": "",
+       "variableName": "L"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.Fc",
+       "@type": "",
+       "variableName": "Fc"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.Rt",
+       "@type": "",
+       "variableName": "Rt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.Qa",
+       "@type": "",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.Dt",
+       "@type": "date",
+       "variableName": "Dt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.Y",
+       "@type": "gYear",
+       "variableName": "Y"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#v.Ro",
+       "@type": "",
+       "variableName": "Ro"
+      }
+     ],
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.Purchase#v.U"
+     },
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.Purchase#v.D"
+     },
+     "urn:kobuy2:deliveryAddress": {
+      "@id": "urn:kobuy2:rule.Purchase#v.AD"
+     },
+     "urn:kobuy2:orderLines": {
+      "@id": "urn:kobuy2:rule.Purchase#v.L"
+     },
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.Purchase#v.A"
+     },
+     "urn:kobuy2:quoteAnswer": {
+      "@id": "urn:kobuy2:rule.Purchase#v.Qa"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.Purchase#入力",
+       "@type": "urn:kobuy2:OrderDraft",
+       "agent": {
+        "@id": "urn:kobuy2:rule.Purchase#v.U"
+       },
+       "urn:kobuy2:orderDepartment": {
+        "@id": "urn:kobuy2:rule.Purchase#v.D"
+       },
+       "urn:kobuy2:deliveryAddress": {
+        "@id": "urn:kobuy2:rule.Purchase#v.AD"
+       },
+       "urn:kobuy2:orderLines": {
+        "@id": "urn:kobuy2:rule.Purchase#v.L"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.Purchase#v.A"
+       },
+       "urn:kobuy2:fundingCode": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Fc"
+       },
+       "urn:kobuy2:quoteAnswer": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Qa"
+       },
+       "pullback": {
+        "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.Purchase%23%E5%85%A5%E5%8A%9B"
+       },
+       "_comment": "注文者は、承認の前なら自分の注文の入力を引き戻せる（kobuy2_examples 例4。pullback で自分の完成の印を指す：spec_exec「引き戻し」）。承認の後の承認取消は認めない（Q11）ので、承認のタスクには pullback を付けない"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#経路",
+       "@type": "urn:kobuy2:RouteChoice",
+       "urn:kobuy2:fundingCode": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Fc"
+       },
+       "urn:kobuy2:orderDepartment": {
+        "@id": "urn:kobuy2:rule.Purchase#v.D"
+       },
+       "urn:kobuy2:approvalRoute": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Rt"
+       },
+       "once": true,
+       "_comment": "研究費コードから経路を引く（J1）。経路の切り替えに使うのは入力区分が必須のコード（研究費コード）だけ、という仮の形——承認時必須・任意のコードが入る前の段をどう決めるかは確認事項 2-2 の答えで直す。注文の入力の Then の後に置く：値の無い変数は検索の条件にならず、見つかったノードの属性を指す名前になる（spec_kg「検索式の中の変数は、値があれば条件、空なら…」）。前に置くと、コードが空のうちに検索がどの割り当てにも当たり、once で確定した（11/20）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#今日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Dt"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#年度",
+       "@type": "FiscalYear",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Dt"
+       },
+       "startMonth": "--04",
+       "fiscalYear": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Y"
+       },
+       "_comment": "4月始まりの年度（例10-2。開始月は組織ごとの設定にする段は後）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#承認",
+       "@type": "urn:kobuy2:ApprovalFlow",
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.Purchase#v.A"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.Purchase#v.U"
+       },
+       "urn:kobuy2:sendbackTo": {
+        "@id": "urn:kobuy2:rule.Purchase#入力"
+       },
+       "urn:kobuy2:approvalRoute": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Rt"
+       },
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Ro"
+       },
+       "urn:kobuy2:orderDepartment": {
+        "@id": "urn:kobuy2:rule.Purchase#v.D"
+       },
+       "urn:kobuy2:fiscalYear": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Y"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#承認可",
+       "@type": "urn:kobuy2:Approved",
+       "urn:kobuy2:approvalDecision": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Ro"
+       },
+       "_comment": "承認経路の結果が承認か（kobuy2_examples 例4 の 承認可）。偽なら Else で否認の確認"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#発注",
+       "@type": "urn:kobuy2:OrderPlacement",
+       "agent": {
+        "@id": "urn:kobuy2:rule.Purchase#v.U"
+       },
+       "urn:kobuy2:placementDepartment": {
+        "@id": "urn:kobuy2:rule.Purchase#v.D"
+       },
+       "urn:kobuy2:placementYear": {
+        "@id": "urn:kobuy2:rule.Purchase#v.Y"
+       },
+       "urn:kobuy2:placementAmount": {
+        "@id": "urn:kobuy2:rule.Purchase#v.A"
+       },
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.Purchase#v.U"
+       },
+       "okButton": {
+        "@id": "_noOk"
+       },
+       "_comment": "発注実績（例10-2）：承認された注文を系が記録する。欄はみな節が入れ、OK を持たないので、起きた時点で完成し、ほかの業務フローの予算確認の検索に当たる"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#履行",
+       "@type": "urn:kobuy2:Fulfilment",
+       "agent": {
+        "@id": "urn:kobuy2:rule.Purchase#v.U"
+       },
+       "urn:kobuy2:fulfilmentRows": {
+        "@type": "urn:kobuy2:LineFulfilment",
+        "urn:kobuy2:targetLine": {
+         "@id": "urn:kobuy2:rule.Purchase#v.L"
+        },
+        "urn:kobuy2:orderer": {
+         "@id": "urn:kobuy2:rule.Purchase#v.U"
+        }
+       },
+       "_comment": "明細の1行ごとに要素ができ、要素ごとに明細の履行の節が走る"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Purchase#否認",
+       "@type": "urn:kobuy2:RejectionCheck",
+       "agent": {
+        "@id": "urn:kobuy2:rule.Purchase#v.U"
+       },
+       "_comment": "否認（承認経路が偽）なら、注文者が否認を確かめて注文を終える。履行へは進まない（kobuy2_examples 例4。否認は注文の終了、買い直しは新しい注文）"
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.Purchase#入力"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.Purchase#経路"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.Purchase#経路"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.Purchase#承認"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.Purchase#承認"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.Purchase#承認可"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.Purchase#承認可"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.Purchase#発注"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.Purchase#発注"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.Purchase#履行"
+       }
+      },
+      {
+       "@type": "Else",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.Purchase#承認可"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.Purchase#否認"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "見積回答と注文明細の一致(注文明細: 注文明細(単価: P, サプライヤー: S), 単価: P, サプライヤー: S).（明細ごとに当たる）",
+     "@id": "urn:kobuy2:rule.QuoteLinesMatch",
+     "@type": "urn:kobuy2:QuoteLinesMatch",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteLinesMatch#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteLinesMatch#v.S",
+       "@type": "",
+       "variableName": "S"
+      }
+     ],
+     "urn:kobuy2:orderLines": {
+      "@type": "urn:kobuy2:OrderLine",
+      "urn:kobuy2:unitPrice": {
+       "@id": "urn:kobuy2:rule.QuoteLinesMatch#v.P"
+      },
+      "urn:kobuy2:supplier": {
+       "@id": "urn:kobuy2:rule.QuoteLinesMatch#v.S"
+      }
+     },
+     "urn:kobuy2:unitPrice": {
+      "@id": "urn:kobuy2:rule.QuoteLinesMatch#v.P"
+     },
+     "urn:kobuy2:supplier": {
+      "@id": "urn:kobuy2:rule.QuoteLinesMatch#v.S"
+     }
+    },
+    {
+     "_comment": "見積回答の未使用の確かめ(見積回答: Qa, 前の注文の入力*↗: 注文の入力(node: Ou, 見積回答: Qa)) :- count(arg: Ou, val: 0).",
+     "@id": "urn:kobuy2:rule.QuoteUnused",
+     "@type": "urn:kobuy2:QuoteUnused",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteUnused#v.Qa",
+       "@type": "",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteUnused#v.Ou",
+       "@type": "",
+       "variableName": "Ou"
+      }
+     ],
+     "urn:kobuy2:quoteAnswer": {
+      "@id": "urn:kobuy2:rule.QuoteUnused#v.Qa"
+     },
+     "urn:kobuy2:priorDrafts": {
+      "@type": "urn:kobuy2:OrderDraft",
+      "node": {
+       "@id": "urn:kobuy2:rule.QuoteUnused#v.Ou"
+      },
+      "urn:kobuy2:quoteAnswer": {
+       "@id": "urn:kobuy2:rule.QuoteUnused#v.Qa"
+      }
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteUnused#数",
+       "@type": "urn:kobuy2:Count",
+       "arg": {
+        "@id": "urn:kobuy2:rule.QuoteUnused#v.Ou"
+       },
+       "val": 0,
+       "_comment": "その見積回答を指す、ほかの完成した注文の入力が 0 個（spec_builtin「count」。追記の (a)：自分を外して 0 個）。この確かめは見積回答の選択の後に起動する。その時点では自分の注文の入力はまだ保管先に無いので、当たり（H）にも完成を待つ候補（W）にもならず、数える元は自分を除いたものになる（retrieveAll は起動した時点の当たりを集める）。Then の鎖で本体の前に置くと、本体が確かめを待ち、確かめが自分の入力の完成を待って輪になった（11/23）ので、本体は確かめを待たず、選択の後に並べて起動する。priorDrafts は retrieveAll の下位（retrieveAll は系にまだ無いので、下書きのオントロジーで仮に宣言する）"
+      }
+     ]
+    },
+    {
+     "_comment": "予算確認(部門: D, 年度: Y, 注文金額: X, 承認者: K, 発注実績*↗: 発注(部門: D, 年度: Y, 金額: Z)) :- ↗予算(部門: D, 年度: Y, 上限: L), ≧(L, [X, Z]) ├Then→ 真 └Else→ 予算の知らせ(種類: 予算超過, agent: K).",
+     "@id": "urn:kobuy2:rule.BudgetWatch.registered",
+     "@type": "urn:kobuy2:BudgetWatch",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Y",
+       "@type": "gYear",
+       "variableName": "Y"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.X",
+       "@type": "decimal",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.K",
+       "@type": "",
+       "variableName": "K"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Z",
+       "@type": "decimal",
+       "variableName": "Z"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.L",
+       "@type": "decimal",
+       "variableName": "L"
+      }
+     ],
+     "urn:kobuy2:budgetDepartment": {
+      "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.D"
+     },
+     "urn:kobuy2:budgetYear": {
+      "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Y"
+     },
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.X"
+     },
+     "urn:kobuy2:approver": {
+      "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.K"
+     },
+     "urn:kobuy2:placedOrders": {
+      "@type": "urn:kobuy2:OrderPlacement",
+      "urn:kobuy2:placementDepartment": {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.D"
+      },
+      "urn:kobuy2:placementYear": {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Y"
+      },
+      "urn:kobuy2:placementAmount": {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Z"
+      }
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#予算",
+       "@type": "urn:kobuy2:Budget",
+       "retrieved": {
+        "@id": "_true"
+       },
+       "urn:kobuy2:budgetDepartment": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.D"
+       },
+       "urn:kobuy2:budgetYear": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Y"
+       },
+       "urn:kobuy2:budgetLimit": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.L"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#上限",
+       "@type": "GreaterEqual",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.L"
+       },
+       "operand2": [
+        {
+         "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.X"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.Z"
+        }
+       ]
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#内",
+       "@type": "urn:kobuy2:AlwaysTrue"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.registered#超過",
+       "@type": "urn:kobuy2:BudgetAlert",
+       "agent": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.K"
+       },
+       "urn:kobuy2:alertKind": {
+        "@id": "urn:kobuy2:BudgetOver"
+       },
+       "urn:kobuy2:budgetLimit": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.L"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#v.X"
+       },
+       "okButton": {
+        "@id": "_noOk"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#上限"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#内"
+       }
+      },
+      {
+       "@type": "Else",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#上限"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.registered#超過"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "予算確認(注文金額: X, 承認者: K) :- 予算の知らせ(種類: 予算未登録, agent: K).（予算の無い部門・年度。呼ぶ側の once で後に試す）",
+     "@id": "urn:kobuy2:rule.BudgetWatch.missing",
+     "@type": "urn:kobuy2:BudgetWatch",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.missing#v.X",
+       "@type": "decimal",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.missing#v.K",
+       "@type": "",
+       "variableName": "K"
+      }
+     ],
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.BudgetWatch.missing#v.X"
+     },
+     "urn:kobuy2:approver": {
+      "@id": "urn:kobuy2:rule.BudgetWatch.missing#v.K"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BudgetWatch.missing#未登録",
+       "@type": "urn:kobuy2:BudgetAlert",
+       "agent": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.missing#v.K"
+       },
+       "urn:kobuy2:alertKind": {
+        "@id": "urn:kobuy2:BudgetMissing"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.BudgetWatch.missing#v.X"
+       },
+       "okButton": {
+        "@id": "_noOk"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "注文(注文者: U, 注文部門: D, 納入先: AD, 注文明細: L, 注文金額: A, 注文日: Od, agent: U) :- member(発注者, U, once), Today(baseDate: Od), 購買の本体(注文者: U, 注文部門: D, 納入先: AD, 注文明細: L, 注文金額: A). 一覧の項目は頭部に出す",
+     "@id": "urn:kobuy2:rule.Order",
+     "@type": "urn:kobuy2:Order",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.Order#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#v.AD",
+       "@type": "",
+       "variableName": "AD"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#v.L",
+       "@type": "",
+       "variableName": "L"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#v.Od",
+       "@type": "date",
+       "variableName": "Od"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kobuy2:rule.Order#v.U"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.Order#v.U"
+     },
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.Order#v.D"
+     },
+     "urn:kobuy2:deliveryAddress": {
+      "@id": "urn:kobuy2:rule.Order#v.AD"
+     },
+     "urn:kobuy2:orderLines": {
+      "@id": "urn:kobuy2:rule.Order#v.L"
+     },
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.Order#v.A"
+     },
+     "urn:kobuy2:orderDate": {
+      "@id": "urn:kobuy2:rule.Order#v.Od"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.Order#発注者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.発注者"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.Order#v.U"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#注文日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.Order#v.Od"
+       },
+       "_comment": "注文日は起案した日（Today。注文番号の採番は DB アクセス型の組込述語 R1039 を待つ）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Order#本体",
+       "@type": "urn:kobuy2:Purchase",
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.Order#v.U"
+       },
+       "urn:kobuy2:orderDepartment": {
+        "@id": "urn:kobuy2:rule.Order#v.D"
+       },
+       "urn:kobuy2:deliveryAddress": {
+        "@id": "urn:kobuy2:rule.Order#v.AD"
+       },
+       "urn:kobuy2:orderLines": {
+        "@id": "urn:kobuy2:rule.Order#v.L"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.Order#v.A"
+       }
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "見積依頼(依頼者: U, 依頼内容: B, 回答希望日: Dw, 依頼先*: Co, agent: U) :- member(発注者, U, once), Today(baseDate: Dq), 見積依頼の入力(依頼内容: B, 回答希望日: Dw, 依頼先*: Co, agent: U) ─Then→ 回答集め(依頼先ごとの回答: 依頼先ごとの回答(依頼先: Co)).",
+     "@id": "urn:kobuy2:rule.QuoteRequest",
+     "@type": "urn:kobuy2:QuoteRequest",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#v.B",
+       "@type": "string",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#v.Dw",
+       "@type": "date",
+       "variableName": "Dw"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#v.Co",
+       "@type": "",
+       "variableName": "Co"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#v.T",
+       "@type": "string",
+       "variableName": "T"
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#v.Dq",
+       "@type": "date",
+       "variableName": "Dq"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kobuy2:rule.QuoteRequest#v.U"
+     },
+     "urn:kobuy2:requester": {
+      "@id": "urn:kobuy2:rule.QuoteRequest#v.U"
+     },
+     "urn:kobuy2:requestBody": {
+      "@id": "urn:kobuy2:rule.QuoteRequest#v.B"
+     },
+     "urn:kobuy2:desiredAnswerDate": {
+      "@id": "urn:kobuy2:rule.QuoteRequest#v.Dw"
+     },
+     "urn:kobuy2:quoteTargets": {
+      "@id": "urn:kobuy2:rule.QuoteRequest#v.Co"
+     },
+     "urn:kobuy2:quoteRequestTitle": {
+      "@id": "urn:kobuy2:rule.QuoteRequest#v.T"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#発注者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.発注者"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.U"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#依頼日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.Dq"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#入力",
+       "@type": "urn:kobuy2:QuoteDraft",
+       "agent": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.U"
+       },
+       "urn:kobuy2:requestBody": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.B"
+       },
+       "urn:kobuy2:desiredAnswerDate": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.Dw"
+       },
+       "urn:kobuy2:quoteTargets": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.Co"
+       },
+       "urn:kobuy2:quoteRequestTitle": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.T"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.QuoteRequest#集め",
+       "@type": "urn:kobuy2:QuoteCollection",
+       "agent": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#v.U"
+       },
+       "urn:kobuy2:quoteRows": {
+        "@type": "urn:kobuy2:QuoteTargetRow",
+        "urn:kobuy2:quoteTarget": {
+         "@id": "urn:kobuy2:rule.QuoteRequest#v.Co"
+        },
+        "urn:kobuy2:requester": {
+         "@id": "urn:kobuy2:rule.QuoteRequest#v.U"
+        }
+       },
+       "_comment": "依頼先の1社ごとに要素ができ、要素ごとに依頼先ごとの回答の節が走る（履行の明細ごとと同じ形）"
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#入力"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.QuoteRequest#集め"
+       }
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "見積からの注文(見積回答↗: 見積回答(node: Qa, 単価: P, 依頼先: S, 有効期限: Dv), 注文者: U, …) :- member(発注者, U, once), Today(baseDate: Od), 見積回答の選択(見積回答↗: …) ─Then→ 購買の本体(注文者: U, 注文明細: 注文明細(node: L, 単価: P, サプライヤー: S), 見積回答: Qa, …), 見積回答の選択 ─Then→ 見積回答の未使用の確かめ(見積回答: Qa), DateOnOrAfter(Dv, Od). 本体と未使用の確かめは、どちらも選択の後に並べて起動する。本体を確かめの Then の後に置くと、本体が確かめを待ち、確かめが自分の注文の入力の完成を待って輪になる。確かめを選択の前に起動すると、見積回答 Qa に値が無いうちに検索がすべての注文の入力に当たる（11/23）。同じ見積回答を2つの業務フローが同時に使うこと（どちらの注文の入力もまだ完成していないうち）は、ほかの業務フローの未完成の注文の入力が閉世界で外れるので防げない——請求締めの同時の起案（kobuy2_billing_concurrent）と同じく、エンジンでは防がず人が差し戻す",
+     "@id": "urn:kobuy2:rule.OrderFromQuote",
+     "@type": "urn:kobuy2:OrderFromQuote",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.U",
+       "@type": "",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.AD",
+       "@type": "",
+       "variableName": "AD"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.L",
+       "@type": "",
+       "variableName": "L"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.A",
+       "@type": "decimal",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.Od",
+       "@type": "date",
+       "variableName": "Od"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.Dv",
+       "@type": "date",
+       "variableName": "Dv"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.Qa",
+       "@type": "",
+       "variableName": "Qa"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#v.Ou",
+       "@type": "",
+       "variableName": "Ou"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.U"
+     },
+     "urn:kobuy2:orderer": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.U"
+     },
+     "urn:kobuy2:orderDepartment": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.D"
+     },
+     "urn:kobuy2:deliveryAddress": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.AD"
+     },
+     "urn:kobuy2:orderLines": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.L"
+     },
+     "urn:kobuy2:orderAmount": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.A"
+     },
+     "urn:kobuy2:orderDate": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.Od"
+     },
+     "urn:kobuy2:quoteAnswer": {
+      "@id": "urn:kobuy2:rule.OrderFromQuote#v.Qa"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#発注者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.発注者"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.U"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#注文日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.Od"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#選択",
+       "@type": "urn:kobuy2:QuoteSelection",
+       "agent": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.U"
+       },
+       "urn:kobuy2:selectedQuoteAnswer": {
+        "@type": "urn:kobuy2:QuoteAnswer",
+        "node": {
+         "@id": "urn:kobuy2:rule.OrderFromQuote#v.Qa"
+        },
+        "urn:kobuy2:answerUnitPrice": {
+         "@id": "urn:kobuy2:rule.OrderFromQuote#v.P"
+        },
+        "urn:kobuy2:quoteTarget": {
+         "@id": "urn:kobuy2:rule.OrderFromQuote#v.S"
+        },
+        "urn:kobuy2:validUntil": {
+         "@id": "urn:kobuy2:rule.OrderFromQuote#v.Dv"
+        }
+       },
+       "_comment": "見積回答を選ぶタスク。確かめ（未使用・期限内）はこの Then の後——前に置くと、見積回答が空のうちに検索がどの注文の入力にも当たり、count が偽になった（11/20。値の無い変数は検索の条件にならない：spec_kg）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#期限内",
+       "@type": "DateOnOrAfter",
+       "operand1": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.Dv"
+       },
+       "operand2": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.Od"
+       },
+       "_comment": "カート連携は見積期限内だけ（バ p94–97）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#未使用",
+       "@type": "urn:kobuy2:QuoteUnused",
+       "urn:kobuy2:quoteAnswer": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.Qa"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#本体",
+       "@type": "urn:kobuy2:Purchase",
+       "urn:kobuy2:orderer": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.U"
+       },
+       "urn:kobuy2:orderDepartment": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.D"
+       },
+       "urn:kobuy2:deliveryAddress": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.AD"
+       },
+       "urn:kobuy2:orderLines": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.L"
+       },
+       "urn:kobuy2:orderAmount": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.A"
+       },
+       "urn:kobuy2:quoteAnswer": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.Qa"
+       },
+       "_comment": "見積回答を注文の入力に渡す。明細は変数のまま渡す——呼ぶ所に明細のパターンを書くと、エンジンがその明細を1つ作った（11/20：注文明細が注文者の1件と空の1件の2件になり、注文金額が決まらなかった）"
+      },
+      {
+       "@id": "urn:kobuy2:rule.OrderFromQuote#一致",
+       "@type": "urn:kobuy2:QuoteLinesMatch",
+       "urn:kobuy2:orderLines": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.L"
+       },
+       "urn:kobuy2:unitPrice": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.P"
+       },
+       "urn:kobuy2:supplier": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#v.S"
+       },
+       "_comment": "明細の単価・サプライヤーを見積回答の値に限る（節の頭部のパターンで明細ごとに当てる）"
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#選択"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#未使用"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#選択"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.OrderFromQuote#本体"
+       }
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "取引関係(バイヤー: B, サプライヤー: S, agent: A) :- member(請求担当, A, once). 取引関係を登録するのは管理会社",
+     "@id": "urn:kobuy2:rule.TradingRelation",
+     "@type": "urn:kobuy2:TradingRelation",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.TradingRelation#v.B",
+       "@type": "",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.TradingRelation#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.TradingRelation#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:tradingBuyer": {
+      "@id": "urn:kobuy2:rule.TradingRelation#v.B"
+     },
+     "urn:kobuy2:tradingSupplier": {
+      "@id": "urn:kobuy2:rule.TradingRelation#v.S"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.TradingRelation#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.TradingRelation#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.TradingRelation#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "請求先(企業: Co, 締め日: C, agent: A) :- member(請求担当, A, once). 請求先を登録するのは管理会社",
+     "@id": "urn:kobuy2:rule.BillTo",
+     "@type": "urn:kobuy2:BillTo",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BillTo#v.Co",
+       "@type": "",
+       "variableName": "Co"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillTo#v.C",
+       "@type": "gDay",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillTo#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:billToCompany": {
+      "@id": "urn:kobuy2:rule.BillTo#v.Co"
+     },
+     "urn:kobuy2:closingDay": {
+      "@id": "urn:kobuy2:rule.BillTo#v.C"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.BillTo#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BillTo#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.BillTo#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "経路の割り当て(コード: C, 経路: Rt, agent: A) :- member(請求担当, A, once). 割り当てを登録するのは管理会社",
+     "@id": "urn:kobuy2:rule.RouteAssignment",
+     "@type": "urn:kobuy2:RouteAssignment",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RouteAssignment#v.C",
+       "@type": "",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteAssignment#v.Rt",
+       "@type": "",
+       "variableName": "Rt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteAssignment#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:assignedCode": {
+      "@id": "urn:kobuy2:rule.RouteAssignment#v.C"
+     },
+     "urn:kobuy2:assignedRoute": {
+      "@id": "urn:kobuy2:rule.RouteAssignment#v.Rt"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.RouteAssignment#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.RouteAssignment#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.RouteAssignment#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "企業設定(企業: Co, 検収方式: M, 発注者検収: P, agent: A) :- member(請求担当, A, once).",
+     "@id": "urn:kobuy2:rule.BuyerSetting",
+     "@type": "urn:kobuy2:BuyerSetting",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BuyerSetting#v.Co",
+       "@type": "",
+       "variableName": "Co"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BuyerSetting#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BuyerSetting#v.P",
+       "@type": "boolean",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BuyerSetting#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:buyerCompany": {
+      "@id": "urn:kobuy2:rule.BuyerSetting#v.Co"
+     },
+     "urn:kobuy2:acceptanceMethod": {
+      "@id": "urn:kobuy2:rule.BuyerSetting#v.M"
+     },
+     "urn:kobuy2:ordererMayAccept": {
+      "@id": "urn:kobuy2:rule.BuyerSetting#v.P"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.BuyerSetting#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BuyerSetting#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.BuyerSetting#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "上司(構成員: M, 上司: B, agent: A) :- member(請求担当, A, once). 上司の関係を登録するのは管理者（例1。置き場は仮に取引マスター）",
+     "@id": "urn:kobuy2:rule.Supervisor",
+     "@type": "urn:kobuy2:Supervisor",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.Supervisor#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Supervisor#v.B",
+       "@type": "",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Supervisor#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:supervisedMember": {
+      "@id": "urn:kobuy2:rule.Supervisor#v.M"
+     },
+     "urn:kobuy2:supervisorPerson": {
+      "@id": "urn:kobuy2:rule.Supervisor#v.B"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.Supervisor#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.Supervisor#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.Supervisor#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "承認ルート設定(適用: Sc, 部門: D, 任意コード: C, 経路: Rt, agent: A) :- member(請求担当, A, once). 管理者が画面で書く（例2）",
+     "@id": "urn:kobuy2:rule.RouteSetting",
+     "@type": "urn:kobuy2:RouteSetting",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RouteSetting#v.Sc",
+       "@type": "",
+       "variableName": "Sc"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteSetting#v.D",
+       "@type": "",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteSetting#v.C",
+       "@type": "",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteSetting#v.Rt",
+       "@type": "",
+       "variableName": "Rt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RouteSetting#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:routeScope": {
+      "@id": "urn:kobuy2:rule.RouteSetting#v.Sc"
+     },
+     "urn:kobuy2:settingDepartment": {
+      "@id": "urn:kobuy2:rule.RouteSetting#v.D"
+     },
+     "urn:kobuy2:settingCode": {
+      "@id": "urn:kobuy2:rule.RouteSetting#v.C"
+     },
+     "urn:kobuy2:settingRoute": {
+      "@id": "urn:kobuy2:rule.RouteSetting#v.Rt"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.RouteSetting#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.RouteSetting#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.RouteSetting#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "商品・バイヤー・単価の登録（例7 ①）",
+     "@id": "urn:kobuy2:rule.BuyerProductPrice",
+     "@type": "urn:kobuy2:BuyerProductPrice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BuyerProductPrice#v.pricedProduct",
+       "@type": "",
+       "variableName": "pricedProduct"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BuyerProductPrice#v.pricedBuyer",
+       "@type": "",
+       "variableName": "pricedBuyer"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BuyerProductPrice#v.specialPrice",
+       "@type": "decimal",
+       "variableName": "specialPrice"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BuyerProductPrice#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:pricedProduct": {
+      "@id": "urn:kobuy2:rule.BuyerProductPrice#v.pricedProduct"
+     },
+     "urn:kobuy2:pricedBuyer": {
+      "@id": "urn:kobuy2:rule.BuyerProductPrice#v.pricedBuyer"
+     },
+     "urn:kobuy2:specialPrice": {
+      "@id": "urn:kobuy2:rule.BuyerProductPrice#v.specialPrice"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.BuyerProductPrice#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BuyerProductPrice#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.BuyerProductPrice#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "商品・単価の登録（例7 ②）",
+     "@id": "urn:kobuy2:rule.ProductPrice",
+     "@type": "urn:kobuy2:ProductPrice",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ProductPrice#v.pricedProduct",
+       "@type": "",
+       "variableName": "pricedProduct"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ProductPrice#v.commonPrice",
+       "@type": "decimal",
+       "variableName": "commonPrice"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ProductPrice#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:pricedProduct": {
+      "@id": "urn:kobuy2:rule.ProductPrice#v.pricedProduct"
+     },
+     "urn:kobuy2:commonPrice": {
+      "@id": "urn:kobuy2:rule.ProductPrice#v.commonPrice"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.ProductPrice#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ProductPrice#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ProductPrice#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "区分・掛率の登録（例7 ③）",
+     "@id": "urn:kobuy2:rule.CategoryRate",
+     "@type": "urn:kobuy2:CategoryRate",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.CategoryRate#v.ratedCategory",
+       "@type": "",
+       "variableName": "ratedCategory"
+      },
+      {
+       "@id": "urn:kobuy2:rule.CategoryRate#v.ratePercent",
+       "@type": "nonNegativeInteger",
+       "variableName": "ratePercent"
+      },
+      {
+       "@id": "urn:kobuy2:rule.CategoryRate#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:ratedCategory": {
+      "@id": "urn:kobuy2:rule.CategoryRate#v.ratedCategory"
+     },
+     "urn:kobuy2:ratePercent": {
+      "@id": "urn:kobuy2:rule.CategoryRate#v.ratePercent"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.CategoryRate#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.CategoryRate#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.CategoryRate#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "予算の登録（例10-2）",
+     "@id": "urn:kobuy2:rule.Budget",
+     "@type": "urn:kobuy2:Budget",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.Budget#v.budgetDepartment",
+       "@type": "",
+       "variableName": "budgetDepartment"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Budget#v.budgetYear",
+       "@type": "gYear",
+       "variableName": "budgetYear"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Budget#v.budgetLimit",
+       "@type": "decimal",
+       "variableName": "budgetLimit"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Budget#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:budgetDepartment": {
+      "@id": "urn:kobuy2:rule.Budget#v.budgetDepartment"
+     },
+     "urn:kobuy2:budgetYear": {
+      "@id": "urn:kobuy2:rule.Budget#v.budgetYear"
+     },
+     "urn:kobuy2:budgetLimit": {
+      "@id": "urn:kobuy2:rule.Budget#v.budgetLimit"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.Budget#v.A"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.Budget#管理者",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.Budget#v.A"
+       },
+       "once": true
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "相談(本文: Bd, agent: A).（本体に member を書かない：トーク型）",
+     "@id": "urn:kobuy2:rule.Consultation",
+     "@type": "urn:kobuy2:Consultation",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.Consultation#v.Bd",
+       "@type": "string",
+       "variableName": "Bd"
+      },
+      {
+       "@id": "urn:kobuy2:rule.Consultation#v.A",
+       "@type": "",
+       "variableName": "A"
+      }
+     ],
+     "urn:kobuy2:consultBody": {
+      "@id": "urn:kobuy2:rule.Consultation#v.Bd"
+     },
+     "agent": {
+      "@id": "urn:kobuy2:rule.Consultation#v.A"
+     }
+    },
+    {
+     "_comment": "請求締め(締日: D, 請求先: B, agent: M) :- member(請求担当, M, once), 締め処理(締日: D, 請求先: B, agent: M) ─Then→ 締めの決め(締日: D, 請求先: B, once).",
+     "@id": "urn:kobuy2:rule.BillingRun",
+     "@type": "urn:kobuy2:BillingRun",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.BillingRun#v.D",
+       "@type": "date",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingRun#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingRun#v.B",
+       "@type": "",
+       "variableName": "B"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kobuy2:rule.BillingRun#v.M"
+     },
+     "urn:kobuy2:closingDate": {
+      "@id": "urn:kobuy2:rule.BillingRun#v.D"
+     },
+     "urn:kobuy2:billTo": {
+      "@id": "urn:kobuy2:rule.BillingRun#v.B"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.BillingRun#請求担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.M"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingRun#締め",
+       "@type": "urn:kobuy2:BillingClose",
+       "agent": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.M"
+       },
+       "urn:kobuy2:closingDate": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.D"
+       },
+       "urn:kobuy2:billTo": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.B"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.BillingRun#決め",
+       "@type": "urn:kobuy2:BillingCloseDecision",
+       "urn:kobuy2:closingDate": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.D"
+       },
+       "urn:kobuy2:billTo": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.B"
+       },
+       "agent": {
+        "@id": "urn:kobuy2:rule.BillingRun#v.M"
+       },
+       "once": true,
+       "_comment": "代替節を順に試し、最初に当たった方に確定する（既にある締め → 無ければまとめる）"
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kobuy2:rule.BillingRun#締め"
+       },
+       "arg2": {
+        "@id": "urn:kobuy2:rule.BillingRun#決め"
+       }
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "赤伝の起票(元の伝票↗: 売上伝票(数量: Q, 単価: P, 計上日: D0, サプライヤー: S, 請求先: 請求先(node: Bt, 締め日: C)), 理由: R, agent: M) :- member(請求担当, M, once), Today(baseDate: Dc), ×([Q, -1], NQ), BillingPeriod(Dc, C, Cd), 売上伝票(数量: NQ, 単価: P, 計上日: D0, 基準日: Dc, 締日: Cd, 赤, agent: M).",
+     "@id": "urn:kobuy2:rule.RedSlipIssue",
+     "@type": "urn:kobuy2:RedSlipIssue",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.Q",
+       "@type": "integer",
+       "variableName": "Q"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.D0",
+       "@type": "date",
+       "variableName": "D0"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.Bt",
+       "@type": "",
+       "variableName": "Bt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.Dc",
+       "@type": "date",
+       "variableName": "Dc"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.NQ",
+       "@type": "",
+       "variableName": "NQ"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.C",
+       "@type": "gDay",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.Cd",
+       "@type": "date",
+       "variableName": "Cd"
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.R",
+       "@type": "string",
+       "variableName": "R"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kobuy2:rule.RedSlipIssue#v.M"
+     },
+     "urn:kobuy2:redReason": {
+      "@id": "urn:kobuy2:rule.RedSlipIssue#v.R"
+     },
+     "urn:kobuy2:originSlip": {
+      "@type": "urn:kobuy2:SalesSlip",
+      "urn:kobuy2:salesQuantity": {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.Q"
+      },
+      "urn:kobuy2:salesUnitPrice": {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.P"
+      },
+      "urn:kobuy2:recordedDate": {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.D0"
+      },
+      "urn:kobuy2:slipSupplier": {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#v.S"
+      },
+      "urn:kobuy2:slipBillTo": {
+       "@type": "urn:kobuy2:BillTo",
+       "node": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Bt"
+       },
+       "urn:kobuy2:closingDay": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.C"
+       }
+      }
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#請求担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.M"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#今日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Dc"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#負",
+       "@type": "Times",
+       "operand1": [
+        {
+         "@id": "urn:kobuy2:rule.RedSlipIssue#v.Q"
+        },
+        -1
+       ],
+       "operand2": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.NQ"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#期間",
+       "@type": "BillingPeriod",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Dc"
+       },
+       "closingDay": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.C"
+       },
+       "closingDate": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Cd"
+       }
+      },
+      {
+       "@id": "urn:kobuy2:rule.RedSlipIssue#赤",
+       "@type": "urn:kobuy2:SalesSlip",
+       "agent": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.M"
+       },
+       "urn:kobuy2:salesQuantity": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.NQ"
+       },
+       "urn:kobuy2:salesUnitPrice": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.P"
+       },
+       "urn:kobuy2:slipSupplier": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.S"
+       },
+       "urn:kobuy2:slipBillTo": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Bt"
+       },
+       "urn:kobuy2:recordedDate": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.D0"
+       },
+       "urn:kobuy2:baseDate": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Dc"
+       },
+       "urn:kobuy2:closingDate": {
+        "@id": "urn:kobuy2:rule.RedSlipIssue#v.Cd"
+       },
+       "urn:kobuy2:slipSign": {
+        "@id": "urn:kobuy2:RedSlip"
+       },
+       "urn:kobuy2:slipKind": {
+        "@id": "urn:kobuy2:ReturnSale"
+       },
+       "urn:kobuy2:slipUse": {
+        "@id": "urn:kobuy2:NormalUse"
+       }
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    },
+    {
+     "_comment": "手で作る売上伝票(数量: Q, 単価: P, サプライヤー: S, 請求先↗: 請求先(node: Bt, 締め日: C), 計上日: D, 基準日: D, 締日: Cd, 黒, 手動作成, agent: M, pullback: <自分の OK の欄>) :- member(請求担当, M, once), BillingPeriod(D, C, Cd). 手で作る黒伝票（例8）。締め確定の前なら「削除」で捨てる（OK の後は引き戻せるときだけ）。仮：作れる人は KOBUY に確かめる",
+     "@id": "urn:kobuy2:rule.ManualSalesSlip",
+     "@type": "urn:kobuy2:ManualSalesSlip",
+     "variables": [
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.M",
+       "@type": "",
+       "variableName": "M"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Q",
+       "@type": "integer",
+       "variableName": "Q"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.P",
+       "@type": "decimal",
+       "variableName": "P"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.S",
+       "@type": "",
+       "variableName": "S"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Bt",
+       "@type": "",
+       "variableName": "Bt"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.D",
+       "@type": "date",
+       "variableName": "D"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.C",
+       "@type": "gDay",
+       "variableName": "C"
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Cd",
+       "@type": "date",
+       "variableName": "Cd"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.M"
+     },
+     "urn:kobuy2:salesQuantity": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Q"
+     },
+     "urn:kobuy2:salesUnitPrice": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.P"
+     },
+     "urn:kobuy2:slipSupplier": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.S"
+     },
+     "urn:kobuy2:slipBillTo": {
+      "@type": "urn:kobuy2:BillTo",
+      "node": {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Bt"
+      },
+      "urn:kobuy2:closingDay": {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#v.C"
+      }
+     },
+     "urn:kobuy2:recordedDate": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.D"
+     },
+     "urn:kobuy2:baseDate": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.D"
+     },
+     "urn:kobuy2:closingDate": {
+      "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Cd"
+     },
+     "urn:kobuy2:slipSign": {
+      "@id": "urn:kobuy2:BlackSlip"
+     },
+     "urn:kobuy2:slipKind": {
+      "@id": "urn:kobuy2:ManualSale"
+     },
+     "urn:kobuy2:slipUse": {
+      "@id": "urn:kobuy2:NormalUse"
+     },
+     "pullback": {
+      "@id": "plrfield:isComplete?node=urn%3Akobuy2%3Arule.ManualSalesSlip"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#請求担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.請求担当"
+       },
+       "element": {
+        "@id": "urn:kobuy2:rule.ManualSalesSlip#v.M"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kobuy2:rule.ManualSalesSlip#期間",
+       "@type": "BillingPeriod",
+       "baseDate": {
+        "@id": "urn:kobuy2:rule.ManualSalesSlip#v.D"
+       },
+       "closingDay": {
+        "@id": "urn:kobuy2:rule.ManualSalesSlip#v.C"
+       },
+       "closingDate": {
+        "@id": "urn:kobuy2:rule.ManualSalesSlip#v.Cd"
+       }
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:org:構成員のグループ"
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:kobuy2:設定.注文",
+     "@type": "ONTOcF",
+     "onto0": "注文",
+     "ontoCs": [
+      {
+       "@id": "urn:kobuy2:設定.注文.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:kobuy2:rule.Order"
+        },
+        {
+         "@id": "urn:kobuy2:rule.QuoteRequest"
+        },
+        {
+         "@id": "urn:kobuy2:rule.OrderFromQuote"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "取引マスターのチャネル設定（取引関係と、締め日を持つ請求先：R870・d62）。登録するのは管理者",
+     "@id": "urn:kobuy2:設定.取引マスター",
+     "@type": "ONTOcF",
+     "onto0": "取引マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:kobuy2:設定.取引マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:kobuy2:rule.TradingRelation"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BillTo"
+        },
+        {
+         "@id": "urn:kobuy2:rule.RouteAssignment"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BuyerSetting"
+        },
+        {
+         "@id": "urn:kobuy2:rule.Supervisor"
+        },
+        {
+         "@id": "urn:kobuy2:rule.RouteSetting"
+        },
+        {
+         "@id": "urn:kobuy2:rule.BuyerProductPrice"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ProductPrice"
+        },
+        {
+         "@id": "urn:kobuy2:rule.CategoryRate"
+        },
+        {
+         "@id": "urn:kobuy2:rule.Budget"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "トーク型の設定（例11）。どのゴール節にも member を書かないので、チャネルはいくつでも作れ、投稿できる人・読める人はチャネルの所有者が TaskAccess で決める（追記d90）",
+     "@id": "urn:kobuy2:設定.相談",
+     "@type": "ONTOcN",
+     "onto0": "相談",
+     "ontoCs": [
+      {
+       "@id": "urn:kobuy2:設定.相談.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:kobuy2:rule.Consultation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@id": "urn:kobuy2:設定.請求締め",
+     "@type": "ONTOcF",
+     "onto0": "請求締め",
+     "ontoCs": [
+      {
+       "@id": "urn:kobuy2:設定.請求締め.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:kobuy2:rule.BillingRun"
+        },
+        {
+         "@id": "urn:kobuy2:rule.RedSlipIssue"
+        },
+        {
+         "@id": "urn:kobuy2:rule.ManualSalesSlip"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "@id": "urn:kobuy2:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:kobuy2:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.役職"
+        },
+        {
+         "@id": "urn:system:rule.グループ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

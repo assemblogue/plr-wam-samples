@@ -1,0 +1,7 @@
+as urn:person:山田
+start ONTOc1 ontoC urn:kobuy:設定.外注作業 onto0 外注作業 as @ch1
+ok @ch1
+as urn:person:管理者
+start ONTOc1 ontoC urn:kobuy:設定.外注作業 onto0 外注作業 as @ch2
+ok @ch2
+end
