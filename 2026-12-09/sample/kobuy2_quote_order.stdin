@@ -1,0 +1,30 @@
+as urn:person:山田
+start urn:kobuy2:QuoteRequest as @見積
+set urn:kobuy2:rule.QuoteRequest#入力 urn:kobuy2:requestBody 試薬Aの見積をお願いします
+set urn:kobuy2:rule.QuoteRequest#入力 urn:kobuy2:desiredAnswerDate 2026-11-30
+add urn:kobuy2:rule.QuoteRequest#入力 urn:kobuy2:quoteTargets urn:kobuy2:co.商社
+ok urn:kobuy2:rule.QuoteRequest#入力
+as urn:person:小川
+set urn:kobuy2:rule.QuoteTargetRow#回答 urn:kobuy2:answerUnitPrice 900
+set urn:kobuy2:rule.QuoteTargetRow#回答 urn:kobuy2:leadTimeDays 5
+set urn:kobuy2:rule.QuoteTargetRow#回答 urn:kobuy2:validUntil 2026-12-31
+ok urn:kobuy2:rule.QuoteTargetRow#回答
+as urn:person:山田
+ok @見積
+start urn:kobuy2:OrderFromQuote as @見積注文
+set urn:kobuy2:rule.OrderFromQuote#選択 urn:kobuy2:selectedQuoteAnswer urn:kernel:wamtest-山田-urn:flow:wamtest-山田-2:4 in @見積注文
+ok urn:kobuy2:rule.OrderFromQuote#選択 in @見積注文
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A in @見積注文
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @見積注文
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @見積注文
+new urn:kobuy2:qline-1 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A urn:kobuy2:supplier urn:kobuy2:co.商社 into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @見積注文
+ok urn:kobuy2:rule.Purchase#入力 in @見積注文
+as urn:person:佐藤
+set urn:kobuy2:rule.ApprovalFlow.small#承認1 urn:kobuy2:approvalDecision urn:kobuy2:Approve in @見積注文
+ok urn:kobuy2:rule.ApprovalFlow.small#承認1 in @見積注文
+as urn:person:山田
+start urn:kobuy2:OrderFromQuote as @見積注文2
+set urn:kobuy2:rule.OrderFromQuote#選択 urn:kobuy2:selectedQuoteAnswer urn:kernel:wamtest-山田-urn:flow:wamtest-山田-2:4 in @見積注文2
+ok urn:kobuy2:rule.OrderFromQuote#選択 in @見積注文2
+list
+end

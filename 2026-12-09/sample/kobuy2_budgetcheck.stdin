@@ -1,0 +1,25 @@
+as urn:person:山田
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002
+new urn:kobuy2:line-1 urn:kobuy2:OrderLine urn:kobuy2:quantity 2 urn:kobuy2:product urn:kobuy2:prod.試薬A into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines
+ok urn:kobuy2:rule.Purchase#入力
+as urn:person:佐藤
+set urn:kobuy2:rule.ApprovalFlow.small#承認1 urn:kobuy2:approvalDecision urn:kobuy2:Approve
+ok urn:kobuy2:rule.ApprovalFlow.small#承認1
+as urn:person:山田
+start urn:kobuy2:Order as @注文2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室A in @注文2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @注文2
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @注文2
+new urn:kobuy2:line-2 urn:kobuy2:OrderLine urn:kobuy2:quantity 4 urn:kobuy2:product urn:kobuy2:prod.試薬A into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @注文2
+ok urn:kobuy2:rule.Purchase#入力 in @注文2
+start urn:kobuy2:Order as @注文3
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderDepartment urn:kobuy2:dept.研究室B in @注文3
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:deliveryAddress urn:kobuy2:addr.本館 in @注文3
+set urn:kobuy2:rule.Purchase#入力 urn:kobuy2:fundingCode urn:kobuy2:code.K002 in @注文3
+new urn:kobuy2:line-3 urn:kobuy2:OrderLine urn:kobuy2:quantity 1 urn:kobuy2:product urn:kobuy2:prod.試薬A into urn:kobuy2:rule.Purchase#入力 urn:kobuy2:orderLines in @注文3
+ok urn:kobuy2:rule.Purchase#入力 in @注文3
+as urn:person:佐藤
+list
+end

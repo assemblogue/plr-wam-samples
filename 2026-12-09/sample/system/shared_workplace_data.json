@@ -1,0 +1,25 @@
+{
+ "_comment": "共有のワークプレース（橋田さんの決め、2026-11-14：DiscourseGraph は共有のオントロジーとして配り、それを使うワークプレースが onto で参照するときだけ読む。spec_ops「ワークプレースは参照先を onto で参照し、参照先を先に読む」）。ここのノードは、例題のワークプレースが onto で（参照の参照も含めて）指したときだけ、ハーネスが読み込み、系の2つのワークプレースの後に最初の版を置く（_sharedWorkplacesReferencedBy・_distributeSystemWorkplaces）。参照しない例題には何も足さない。_ontologyFiles は、ワークプレースごとの部品にするオントロジーの文書（このディレクトリのファイル。tool/make_discourse_graph_ontology.sh が作る）",
+ "ONTO2": [
+  {
+   "@id": "urn:system:workplace.DiscourseGraph",
+   "ontoER": [{"@id": "restriction:DG"}],
+   "@type": "ONTO2",
+   "onto0": "DiscourseGraph",
+   "complete": true,
+   "inChannel": {
+    "@id": "urn:system:チャネル.系"
+   },
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "onto7": []
+  }
+ ],
+ "_ontologyFiles": {
+  "urn:system:workplace.DiscourseGraph": [
+   "DiscourseGraph.jsonld",
+   "DiscourseGraph_restriction.jsonld"
+  ]
+ }
+}

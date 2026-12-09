@@ -1,0 +1,123 @@
+{
+ "_comment": "避難所の質問紙の例題のオントロジー（tool/make_shelter_survey.py が書き出す）。避難した本人が自分で業務フローを起案し、生活状況票と健康状態票を記入して終わる（橋田さんの決め 11/24：使う人は本人1人）。選択肢は値域のクラスの下位クラス",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.shelter_survey_graph_data",
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {
+    "@id": "urn:channel:ワークプレース"
+   },
+   "workplaceMark": "urn:wamtest:mark.shelter_survey_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.shelter_survey_graph_data.1"
+   },
+   "onto0": "避難所",
+   "onto7": [
+    {
+     "@id": "urn:sh:rule.LivingForm",
+     "@type": "urn:sh:LivingForm",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:sh:rule.HealthForm",
+     "@type": "urn:sh:HealthForm",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "_comment": "避難者支援(避難者: P, agent: P) :- 生活状況票C(避難者: P, agent: P) ├Then→ 健康状態票C(避難者: P, agent: P). 避難した本人 P が起案し、2つの票を自分で記入する（橋田さんの決め 11/24：使う人は本人1人。受付・保健師確認・支援の手配・差し戻し・記入補助は外した）",
+     "@id": "urn:sh:rule.避難者支援",
+     "@type": "urn:sh:ShelterSupport",
+     "variables": [
+      {
+       "@id": "urn:sh:rule.避難者支援#v.P",
+       "@type": "",
+       "variableName": "P"
+      }
+     ],
+     "urn:sh:evacuee": {
+      "@id": "urn:sh:rule.避難者支援#v.P"
+     },
+     "agent": {
+      "@id": "urn:sh:rule.避難者支援#v.P"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:sh:rule.避難者支援#生活状況票",
+       "@type": "urn:sh:LivingForm",
+       "urn:sh:evacuee": {
+        "@id": "urn:sh:rule.避難者支援#v.P"
+       },
+       "agent": {
+        "@id": "urn:sh:rule.避難者支援#v.P"
+       }
+      },
+      {
+       "@id": "urn:sh:rule.避難者支援#健康状態票",
+       "@type": "urn:sh:HealthForm",
+       "urn:sh:evacuee": {
+        "@id": "urn:sh:rule.避難者支援#v.P"
+       },
+       "agent": {
+        "@id": "urn:sh:rule.避難者支援#v.P"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:sh:rule.避難者支援#生活状況票"
+       },
+       "arg2": {
+        "@id": "urn:sh:rule.避難者支援#健康状態票"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:sh:設定.避難者支援",
+     "@type": "ONTOcF",
+     "onto0": "避難者支援",
+     "ontoCs": [
+      {
+       "@id": "urn:sh:設定.避難者支援.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:sh:rule.避難者支援"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系のものを参照で持つ）",
+     "@id": "urn:sh:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:sh:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.役職"
+        },
+        {
+         "@id": "urn:system:rule.グループ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
