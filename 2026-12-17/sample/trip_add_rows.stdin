@@ -1,0 +1,6 @@
+as urn:person:山田
+new urn:trip:trip-1 urn:trip:MultiDayTrip urn:trip:traveller urn:person:山田 urn:trip:budget 個人研究費 into @山田 urn:trip:trip
+new urn:trip:day-1 urn:trip:WorkTravelDay urn:trip:date 2026-12-08 into urn:trip:trip-1 urn:trip:middleDay
+new urn:trip:sec-1 urn:trip:Section ; urn:trip:sec-2 urn:trip:Section ; urn:trip:sec-3 urn:trip:Nope into urn:trip:day-1 urn:trip:section
+show urn:trip:day-1
+end

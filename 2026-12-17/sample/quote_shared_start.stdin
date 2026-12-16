@@ -1,0 +1,7 @@
+as urn:entity:buyer
+start urn:quote:QuoteRecord as @見積
+new urn:entity:line-1 urn:quote:QuoteLine urn:quote:lineProduct urn:entity:pencil-2b into @見積 urn:quote:lineItem
+new urn:entity:dest-1 urn:quote:Destination urn:quote:address 東京都千代田区1-1 into urn:entity:line-1 urn:quote:lineDestination
+new urn:entity:line-2 urn:quote:QuoteLine urn:quote:lineProduct urn:entity:notebook urn:quote:lineQuantity 10 into @見積 urn:quote:lineItem
+set urn:entity:line-2 urn:quote:lineDestination urn:entity:dest-1
+as -

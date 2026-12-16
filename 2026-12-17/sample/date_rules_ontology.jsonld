@@ -1,0 +1,332 @@
+{
+ "_comment": "日付と別人の組込述語の例題（kobuy2_extensions の A-1・A-2・A-3 を小さくしたもの。d10）。発注者が発注し、別の人が検収する。発注日は今日（Today）、年度は FiscalYear（4月始まり）、納品予定日と検収日の下限は DateOnOrAfter、検収者が発注者と別であることは Distinct で書く。組込述語は系のオントロジーの宣言を使い、ここでは宣言しない",
+ "@id": "urn:ddt:ontology",
+ "@type": "Ontology",
+ "agentProperty": "urn:ddt:agent",
+ "defines": [
+  {
+   "@id": "urn:ddt:Template",
+   "@type": "Class",
+   "subClassOf": [
+    "#Atom",
+    {
+     "@type": "Restriction",
+     "onProperty": "#isComplete",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ],
+   "label": {
+    "ja": "テンプレート",
+    "en": "Template"
+   }
+  },
+  {
+   "@id": "urn:ddt:Atom",
+   "@type": "Class",
+   "subClassOf": [
+    "#Atom",
+    "urn:ddt:Template"
+   ],
+   "label": {
+    "ja": "アトムノード",
+    "en": "Atom"
+   }
+  },
+  {
+   "@id": "urn:ddt:Task",
+   "@type": "Class",
+   "subClassOf": [
+    "#Task",
+    "urn:ddt:Atom"
+   ],
+   "label": {
+    "ja": "タスクノード",
+    "en": "Task"
+   }
+  },
+  {
+   "@id": "urn:ddt:OtherAtom",
+   "@type": "Class",
+   "subClassOf": [
+    "#OtherAtom",
+    "urn:ddt:Atom"
+   ],
+   "label": {
+    "ja": "その他のアトムノード",
+    "en": "Other atom"
+   }
+  },
+  {
+   "@id": "urn:ddt:Person",
+   "@type": "Class",
+   "subClassOf": [
+    "#Person"
+   ],
+   "label": {
+    "ja": "人",
+    "en": "Person"
+   }
+  },
+  {
+   "@id": "urn:ddt:agent",
+   "@type": "ObjectProperty",
+   "range": "urn:ddt:Person",
+   "subPropertyOf": [
+    "#agent"
+   ],
+   "label": {
+    "ja": "担当者",
+    "en": "Agent"
+   }
+  },
+  {
+   "@id": "urn:ddt:Then",
+   "@type": "Class",
+   "subClassOf": [
+    "#Then"
+   ],
+   "label": {
+    "ja": "Then",
+    "en": "Then"
+   }
+  },
+  {
+   "@id": "urn:ddt:Else",
+   "@type": "Class",
+   "subClassOf": [
+    "#Else"
+   ],
+   "label": {
+    "ja": "Else",
+    "en": "Else"
+   }
+  },
+  {
+   "@id": "#真",
+   "@type": "Class",
+   "subClassOf": ["#Constraint"],
+   "#builtInFunction": "alwaysTrue",
+   "label": "真",
+   "_comment": "引数を持たず、真偽値は常に T の組込の制約述語。まだ系のオントロジーに無いので、kobuy_workplace と同じく例題で宣言する（spec_builtin「組込制約述語 真」）。比較が偽のあいだ何もせずに進む枝を、Else の後続に置いて表す"
+  },
+  {
+   "@id": "arg1",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "第1引数",
+    "en": "Arg 1"
+   }
+  },
+  {
+   "@id": "arg2",
+   "@type": "ObjectProperty",
+   "label": {
+    "ja": "第2引数",
+    "en": "Arg 2"
+   }
+  },
+  {
+   "@id": "urn:ddt:orderDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "発注日",
+    "en": "Order Date"
+   }
+  },
+  {
+   "@id": "urn:ddt:deliveryDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "納品予定日",
+    "en": "Delivery Date"
+   }
+  },
+  {
+   "@id": "urn:ddt:fiscalYear",
+   "@type": "DatatypeProperty",
+   "range": "gYear",
+   "label": {
+    "ja": "年度",
+    "en": "Fiscal Year"
+   }
+  },
+  {
+   "@id": "urn:ddt:inspectionDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "検収日",
+    "en": "Inspection Date"
+   }
+  },
+  {
+   "@id": "urn:ddt:replyDeadline",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "回答期限",
+    "en": "Reply Deadline"
+   }
+  },
+  {
+   "@id": "urn:ddt:replyDate",
+   "@type": "DatatypeProperty",
+   "range": "date",
+   "label": {
+    "ja": "回答日",
+    "en": "Reply Date"
+   }
+  },
+  {
+   "@id": "urn:ddt:orderer",
+   "@type": "ObjectProperty",
+   "range": "urn:ddt:Person",
+   "label": {
+    "ja": "発注者",
+    "en": "Orderer"
+   }
+  },
+  {
+   "@id": "urn:ddt:inspector",
+   "@type": "ObjectProperty",
+   "range": "urn:ddt:Person",
+   "label": {
+    "ja": "検収者",
+    "en": "Inspector"
+   }
+  },
+  {
+   "@id": "urn:ddt:Order",
+   "@type": "Class",
+   "label": {
+    "ja": "発注",
+    "en": "Order"
+   },
+   "_comment": "発注者が納品予定日を入れる（発注日と年度はエンジンが入れる）",
+   "subClassOf": [
+    "urn:ddt:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:orderDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:deliveryDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:fiscalYear",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:replyDeadline",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ]
+  },
+  {
+   "@id": "urn:ddt:Reply",
+   "@type": "Class",
+   "label": {
+    "ja": "回答",
+    "en": "Reply"
+   },
+   "_comment": "受け手が回答日を入れる（回答期限まで）",
+   "subClassOf": [
+    "urn:ddt:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:replyDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ]
+  },
+  {
+   "@id": "urn:ddt:Inspection",
+   "@type": "Class",
+   "label": {
+    "ja": "検収",
+    "en": "Inspection"
+   },
+   "_comment": "検収者が検収日を入れる",
+   "subClassOf": [
+    "urn:ddt:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:inspectionDate",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ]
+  },
+  {
+   "@id": "urn:ddt:OrderInspection",
+   "@type": "Class",
+   "label": {
+    "ja": "発注検収",
+    "en": "Order and Inspection"
+   },
+   "subClassOf": [
+    "urn:ddt:OtherAtom",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:orderer",
+     "minCardinality": 1,
+     "maxCardinality": 1
+    },
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:inspector",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ]
+  },
+  {
+   "@id": "urn:ddt:DateRulesGoal",
+   "@type": "Class",
+   "label": {
+    "ja": "発注と検収",
+    "en": "Date Rules Goal"
+   },
+   "subClassOf": [
+    "urn:ddt:Task",
+    {
+     "@type": "Restriction",
+     "onProperty": "urn:ddt:agent",
+     "minCardinality": 0,
+     "maxCardinality": 1
+    }
+   ]
+  }
+ ]
+}

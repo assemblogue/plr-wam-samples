@@ -1,0 +1,19 @@
+{
+ "_comment": "壊れたオントロジーの例（broken_ontology.jsonld）のワークプレース。オントロジーのクラスを使う節を1つだけ持つ（読み込みが、例題のオントロジーを版の部品に分ける所を通るように）",
+ "ONTO2": [
+  {
+   "@id": "urn:brk:workplace",
+   "@type": "ONTO2",
+   "onto0": "壊れたオントロジー",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "onto7": [
+    {
+     "@id": "urn:brk:rule.Request",
+     "@type": "urn:brk:Request"
+    }
+   ]
+  }
+ ]
+}

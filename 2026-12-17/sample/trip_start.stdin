@@ -1,0 +1,2 @@
+as urn:person:山田
+start urn:trip:TripFlow urn:trip:traveller urn:person:山田 as @山田

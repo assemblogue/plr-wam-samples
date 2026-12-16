@@ -1,0 +1,20 @@
+as urn:person:大野
+set urn:sh:rule.避難者支援#生活状況票 urn:sh:familyCount 1
+set urn:sh:rule.避難者支援#生活状況票 urn:sh:housingDamage urn:sh:HalfLoss
+add urn:sh:rule.避難者支援#生活状況票 urn:sh:careNeed urn:sh:Over75
+add urn:sh:rule.避難者支援#生活状況票 urn:sh:dietRestriction urn:sh:FoodAllergy
+set urn:sh:rule.避難者支援#生活状況票 urn:sh:dietDetail 卵
+set urn:sh:rule.避難者支援#生活状況票 urn:sh:sleep urn:sh:SleepSometimes
+set urn:sh:rule.避難者支援#生活状況票 urn:sh:withPet false
+ok urn:sh:rule.避難者支援#生活状況票
+set urn:sh:rule.避難者支援#健康状態票 urn:sh:temperature 36.8
+add urn:sh:rule.避難者支援#健康状態票 urn:sh:symptom urn:sh:SymptomOther
+set urn:sh:rule.避難者支援#健康状態票 urn:sh:symptomDetail だるさ
+set urn:sh:rule.避難者支援#健康状態票 urn:sh:injury urn:sh:NoInjury
+add urn:sh:rule.避難者支援#健康状態票 urn:sh:chronicIllness urn:sh:Hypertension
+set urn:sh:rule.避難者支援#健康状態票 urn:sh:medicineShort true
+set urn:sh:rule.避難者支援#健康状態票 urn:sh:mentalState urn:sh:Anxious
+ok urn:sh:rule.避難者支援#健康状態票
+ok @大野
+list
+end

@@ -1,0 +1,526 @@
+{
+ "_comment": "ホーン節（追記207 の新形式）。ホーン節は「ノード1つ ＋ その内部グラフ」である。",
+ "ONTO2": [
+  {
+   "_comment": "ワークプレース。ホーン節はその onto7 の値である（実際の系と同じ形。追記R474・K439）",
+   "@id": "urn:wamtest:workplace.quote_task_graph_data",
+   "@type": "ONTO2",
+   "onto0": "見積のタスク",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.quote_task_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.quote_task_graph_data.1"
+   },
+   "onto7": [
+    {
+     "_comment": "商品を選ぶタスクの、頭部だけの節。本体の無いタスクも節を持つ（追記R474）",
+     "@id": "urn:node:PickItem.head-only",
+     "@type": "urn:quote:PickItem",
+     "variables": [],
+     "okButton": {"@id": "_suspendingOk"}
+    },
+    {
+     "_comment": "明細のタスクの、頭部だけの節。本体の無いタスクも節を持つ（追記R474）",
+     "@id": "urn:node:LineItem.head-only",
+     "@type": "urn:quote:LineItem",
+     "variables": [],
+     "okButton": {"@id": "_suspendingOk"}
+    },
+    {
+     "@id": "urn:node:CreateQuote.head",
+     "@type": "urn:quote:CreateQuote",
+     "okButton": {"@id": "_noOk"},
+     "urn:quote:agent": {
+      "@id": "#起案者"
+     },
+     "urn:quote:total": {
+      "@id": "#T"
+     },
+     "variables": [
+      {
+       "@id": "#A1",
+       "variableName": "A1"
+      },
+      {
+       "@id": "#A2",
+       "variableName": "A2"
+      },
+      {
+       "@id": "#N1",
+       "variableName": "N1"
+      },
+      {
+       "@id": "#N2",
+       "variableName": "N2"
+      },
+      {
+       "@id": "#Q1",
+       "variableName": "Q1"
+      },
+      {
+       "@id": "#Q2",
+       "variableName": "Q2"
+      },
+      {
+       "@id": "#T",
+       "variableName": "T"
+      },
+      {
+       "@id": "#TL1",
+       "variableName": "TL1"
+      },
+      {
+       "@id": "#TL2",
+       "variableName": "TL2"
+      },
+      {
+       "@id": "#TP1",
+       "variableName": "TP1"
+      },
+      {
+       "@id": "#TP2",
+       "variableName": "TP2"
+      },
+      {
+       "@id": "#U1",
+       "variableName": "U1"
+      },
+      {
+       "@id": "#U2",
+       "variableName": "U2"
+      },
+      {
+       "@id": "#起案者",
+       "variableName": "起案者"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:CreateQuote.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#起案者"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "@id": "urn:node:pick1",
+       "@type": "urn:quote:PickItem",
+       "urn:quote:itemName": {
+        "@id": "#N1"
+       },
+       "urn:quote:agent": {
+        "@id": "#起案者"
+       },
+       "truthValue": {
+        "@id": "#TP1"
+       },
+       "okButton": {"@id": "_suspendingOk"}
+      },
+      {
+       "@id": "urn:node:lookup1",
+       "@type": "urn:quote:Product",
+       "urn:quote:productName": {
+        "@id": "#N1"
+       },
+       "urn:quote:productPrice": {
+        "@id": "#U1"
+       },
+       "retrieved": {"@id": "_true"},
+       "_comment": "**existing**——マスターのレコードなので、登録の業務フローを走らせず、既にあるレコードを検索する（追記R528。R1055 でマスターのチャネルに入れたとき足した）"
+      },
+      {
+       "@id": "urn:node:line1",
+       "@type": "urn:quote:LineItem",
+       "urn:quote:lineName": {
+        "@id": "#N1"
+       },
+       "urn:quote:quantity": {
+        "@id": "#Q1"
+       },
+       "urn:quote:amount": {
+        "@id": "#A1"
+       },
+       "urn:quote:agent": {
+        "@id": "#起案者"
+       },
+       "truthValue": {
+        "@id": "#TL1"
+       },
+       "okButton": {"@id": "_suspendingOk"}
+      },
+      {
+       "@id": "urn:node:amount1",
+       "@type": "urn:quote:Times",
+       "operand1": [
+        {
+         "@id": "#U1"
+        },
+        {
+         "@id": "#Q1"
+        }
+       ],
+       "operand2": {
+        "@id": "#A1"
+       }
+      },
+      {
+       "@id": "urn:node:pick2",
+       "@type": "urn:quote:PickItem",
+       "urn:quote:itemName": {
+        "@id": "#N2"
+       },
+       "urn:quote:agent": {
+        "@id": "#起案者"
+       },
+       "truthValue": {
+        "@id": "#TP2"
+       },
+       "okButton": {"@id": "_suspendingOk"}
+      },
+      {
+       "@id": "urn:node:lookup2",
+       "@type": "urn:quote:Product",
+       "urn:quote:productName": {
+        "@id": "#N2"
+       },
+       "urn:quote:productPrice": {
+        "@id": "#U2"
+       },
+       "retrieved": {"@id": "_true"},
+       "_comment": "**existing**——マスターのレコードなので、登録の業務フローを走らせず、既にあるレコードを検索する（追記R528。R1055 でマスターのチャネルに入れたとき足した）"
+      },
+      {
+       "@id": "urn:node:line2",
+       "@type": "urn:quote:LineItem",
+       "urn:quote:lineName": {
+        "@id": "#N2"
+       },
+       "urn:quote:quantity": {
+        "@id": "#Q2"
+       },
+       "urn:quote:amount": {
+        "@id": "#A2"
+       },
+       "urn:quote:agent": {
+        "@id": "#起案者"
+       },
+       "truthValue": {
+        "@id": "#TL2"
+       },
+       "okButton": {"@id": "_suspendingOk"}
+      },
+      {
+       "@id": "urn:node:amount2",
+       "@type": "urn:quote:Times",
+       "operand1": [
+        {
+         "@id": "#U2"
+        },
+        {
+         "@id": "#Q2"
+        }
+       ],
+       "operand2": {
+        "@id": "#A2"
+       }
+      },
+      {
+       "@id": "urn:node:total",
+       "@type": "urn:quote:Equals",
+       "operand1": {
+        "@id": "#T"
+       },
+       "operand2": [
+        {
+         "@id": "#A1"
+        },
+        {
+         "@id": "#A2"
+        }
+       ]
+      },
+      {
+       "@id": "urn:node:CreateQuote.head#link1",
+       "@type": "urn:wamtest:Then",
+       "arg1": {
+        "@id": "urn:node:pick1"
+       },
+       "arg2": {
+        "@id": "urn:node:lookup1"
+       }
+      },
+      {
+       "@id": "urn:node:CreateQuote.head#link2",
+       "@type": "urn:wamtest:Then",
+       "arg1": {
+        "@id": "urn:node:pick2"
+       },
+       "arg2": {
+        "@id": "urn:node:lookup2"
+       }
+      }
+     ],
+     "_comment": "見積書作成。商品マスターDBから単価を引き、人が数量を入れると 明細金額が × で定まり、総額が明細金額の和として定まる。"
+    },
+    {
+     "_comment": "Product の登録",
+     "@id": "urn:node:Product.登録",
+     "@type": "urn:quote:Product",
+     "taskUser": [
+      {"@id": "urn:org:構成員のグループ"}
+     ],
+     "urn:quote:productName": {
+      "@id": "#V0"
+     },
+     "urn:quote:productPrice": {
+      "@id": "#V1"
+     },
+     "urn:quote:agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#V1",
+       "variableName": "V1"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:Product.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "_comment": "チャネル設定。ゴール節はその ontoG の値である（追記R488）",
+     "@id": "urn:wamtest:設定.quote_task_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "見積書作成",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.quote_task_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:CreateQuote.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:wamtest:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "マスターのチャネル設定。マスターのレコードは、この登録の節（頭部だけのゴール節）で作る（R488。R1055 で足した）",
+     "@id": "urn:wamtest:設定.マスター",
+     "@type": "ONTOcF",
+     "onto0": "マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:Product.登録"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "見積のチャネル（buyerが作った。R867・R860：業務フローは設定の名前付きのチャネルに置く）",
+   "@id": "urn:channel:見積",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.quote_task_graph_data"
+   },
+   "onto0": "見積",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:buyer",
+     "channel": {
+      "@id": "urn:channel:見積",
+      "onto0": "見積"
+     },
+     "task": {
+      "@id": "urn:quote:CreateQuote"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:buyer"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:buyer"
+     }
+    }
+   ],
+   "workplace": {"@id": "urn:wamtest:workplace.quote_task_graph_data"}
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplace": {"@id": "urn:wamtest:workplace.quote_task_graph_data"},
+   "memberGroup": {"@id": "urn:org:構成員のグループ"}
+  },
+  {
+   "_comment": "マスターのチャネル（管理者がマスターのレコードを書き、構成員が読む。組織マスターと同じ考え）",
+   "@id": "urn:channel:マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.マスター"
+   },
+   "onto0": "マスター",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:buyer",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:quote:Product"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:buyer"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:buyer"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplace": {"@id": "urn:wamtest:workplace.quote_task_graph_data"}
+  }
+ ],
+ "urn:quote:Person": [
+  {
+   "@id": "urn:entity:buyer",
+   "@type": "urn:quote:Person"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {"@id": "urn:org:構成員のグループ"},
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_task_graph_data.1",
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:entity:buyer"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）"
+  }
+ ]
+}

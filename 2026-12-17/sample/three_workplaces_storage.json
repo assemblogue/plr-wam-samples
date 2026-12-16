@@ -1,0 +1,10 @@
+{
+ "_comment": "保管層の権限（グラフのデータの外。本番はファイルの canEdit）——ワークプレースのファイルを書ける人。山田は5つのワークプレースの試用の印を付けて公開し（three_workplaces_start.stdin）、管理者.バイヤー はバイヤーのワークプレースの部品を替える（three_workplaces_versioning.stdin）。ここに無いファイルは、口の無いときと同じつなぎで答える",
+ "writers": {
+  "urn:tw:wp.管理会社": ["urn:person:山田"],
+  "urn:tw:wp.サプライヤー": ["urn:person:山田"],
+  "urn:tw:wp.佐藤商店": ["urn:person:山田"],
+  "urn:tw:wp.伊藤商店": ["urn:person:山田"],
+  "urn:tw:wp.バイヤー": ["urn:person:山田", "urn:person:管理者.バイヤー"]
+ }
+}

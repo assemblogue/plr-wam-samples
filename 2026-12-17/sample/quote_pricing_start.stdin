@@ -1,0 +1,10 @@
+as urn:entity:利用者
+start urn:qp:Quote as @見積
+new urn:entity:line-1 urn:qp:Line urn:qp:product urn:entity:pencil-4b urn:qp:buyer urn:entity:tanaka urn:qp:quantity 10 into @見積 urn:qp:lineList
+new urn:entity:line-2 urn:qp:Line urn:qp:product urn:entity:notebook urn:qp:buyer urn:entity:tanaka urn:qp:quantity 5 into @見積 urn:qp:lineList
+new urn:entity:line-3 urn:qp:Line urn:qp:product urn:entity:pen-red urn:qp:buyer urn:entity:tanaka urn:qp:quantity 4 into @見積 urn:qp:lineList
+new urn:entity:line-4 urn:qp:Line urn:qp:product urn:entity:eraser urn:qp:buyer urn:entity:tanaka urn:qp:quantity 10 into @見積 urn:qp:lineList
+new urn:entity:line-5 urn:qp:Line urn:qp:product urn:entity:sticky urn:qp:buyer urn:entity:sato urn:qp:quantity 2 into @見積 urn:qp:lineList
+new urn:entity:line-6 urn:qp:Line urn:qp:product urn:entity:mech-pencil urn:qp:buyer urn:entity:tanaka urn:qp:quantity 3 into @見積 urn:qp:lineList
+new urn:entity:line-7 urn:qp:Line urn:qp:product urn:entity:eraser urn:qp:buyer urn:entity:sato urn:qp:quantity 5 into @見積 urn:qp:lineList
+as -

@@ -1,0 +1,4 @@
+as urn:person:田中
+start ONTOc1 ontoC urn:ma:設定.稟議 onto0 稟議3 as @稟議
+list
+end

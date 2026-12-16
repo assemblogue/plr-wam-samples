@@ -1,0 +1,19 @@
+{
+ "_source": {
+  "path": "/mnt/c/home/doc/PLR/dist/schemata/Ontology.xlsx",
+  "sha256": "595823a89d71aec9d2684f5cfe67139bc40c1971446e9094d6d7a096fcb514dd"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "ONTO.restriction",
+  "defines": [
+   {
+    "#ontoID": "h"
+   }
+  ],
+  "label": {
+   "": "Ontology",
+   "ja": "オントロジー"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+set urn:node:起案 urn:aal:subject 備品の購入
+ok urn:node:起案
+today 2026-11-03
+list
+today 2026-11-04
+list
+today 2026-11-04T15:00:00+09:00
+as urn:person:鈴木
+list
+end

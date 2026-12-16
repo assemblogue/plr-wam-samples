@@ -1,0 +1,35 @@
+{
+  "@id": "urn:brk:ontology",
+  "@type": "Ontology",
+  "defines": [
+    {
+      "@id": "urn:brk:Task",
+      "@type": "Class",
+      "subClassOf": [
+        "#Task"
+      ],
+      "label": {
+        "ja": "タスク",
+        "en": "Task"
+      }
+    },
+    {
+      "@id": "urn:brk:Request",
+      "@type": "Class",
+      "subClassOf": [
+        "urn:brk:Task"
+      ],
+      "label": {
+        "ja": "申請",
+        "en": "Request"
+      }
+    },
+    {
+      "@id": "urn:brk:Request",
+      "@type": "Class",
+      "label": {
+        "ja": "起票"
+      }
+    }
+  ]
+}

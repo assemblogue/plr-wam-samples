@@ -1,0 +1,6 @@
+as urn:entity:利用者
+start urn:uv:Order as @発注
+new urn:entity:line-1 urn:uv:Line urn:uv:item urn:entity:pencil urn:uv:inCharge urn:entity:yamada urn:uv:quantity 24 urn:uv:price 50 into @発注 urn:uv:lineList
+new urn:entity:line-2 urn:uv:Line urn:uv:item urn:entity:sticky urn:uv:inCharge urn:entity:sato-shoji urn:uv:quantity 25 urn:uv:price 80 into @発注 urn:uv:lineList
+new urn:entity:line-3 urn:uv:Line urn:uv:item urn:entity:senbei urn:uv:inCharge urn:entity:suzuki urn:uv:quantity 40 urn:uv:price 30 into @発注 urn:uv:lineList
+as -

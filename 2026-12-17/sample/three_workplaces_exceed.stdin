@@ -1,0 +1,57 @@
+as urn:person:田中
+ok urn:tw:rule.調達#起案 in @調達
+start urn:tw:Procurement urn:tw:subject 会議用のボールペン urn:tw:budget 予算-1 as @調達2
+new urn:entity:line-4 urn:tw:Line urn:tw:product urn:item:ボールペン urn:tw:quantity 1000 into urn:tw:rule.調達#起案 urn:tw:lines in @調達2
+ok urn:tw:rule.調達#起案 in @調達2
+start urn:tw:Procurement urn:tw:subject 研修用のボールペン urn:tw:budget 予算-1 as @調達3
+new urn:entity:line-5 urn:tw:Line urn:tw:product urn:item:ボールペン urn:tw:quantity 1000 into urn:tw:rule.調達#起案 urn:tw:lines in @調達3
+ok urn:tw:rule.調達#起案 in @調達3
+as urn:person:山田
+set urn:tw:rule.調達#承認 urn:tw:decision urn:tw:Approve in @調達
+ok urn:tw:rule.調達#承認 in @調達
+as urn:person:太木
+set urn:tw:rule.明細処理#発注#1 urn:tw:orderDate 2026-10-22 in @調達
+ok urn:tw:rule.明細処理#発注#1 in @調達
+set urn:tw:rule.明細処理#発注#1 urn:tw:orderDate 2026-10-22 in @調達
+ok urn:tw:rule.明細処理#発注#1 in @調達
+set urn:tw:rule.明細処理#発注#1 urn:tw:orderDate 2026-10-22 in @調達
+ok urn:tw:rule.明細処理#発注#1 in @調達
+as urn:person:佐藤
+set urn:tw:rule.明細処理#納品#1 urn:tw:deliveredQuantity 5 in @調達
+ok urn:tw:rule.明細処理#納品#1 in @調達
+set urn:tw:rule.明細処理#納品#1 urn:tw:deliveredQuantity 30 in @調達
+ok urn:tw:rule.明細処理#納品#1 in @調達
+as urn:person:伊藤
+set urn:tw:rule.明細処理#納品#1 urn:tw:deliveredQuantity 10 in @調達
+ok urn:tw:rule.明細処理#納品#1 in @調達
+as urn:person:田中
+set urn:tw:rule.明細処理#検収#1 urn:tw:inspectedQuantity 5 in @調達
+set urn:tw:rule.明細処理#検収#1 urn:tw:billingMonth 2026-10 in @調達
+ok urn:tw:rule.明細処理#検収#1 in @調達
+set urn:tw:rule.明細処理#検収#1 urn:tw:inspectedQuantity 30 in @調達
+set urn:tw:rule.明細処理#検収#1 urn:tw:billingMonth 2026-10 in @調達
+ok urn:tw:rule.明細処理#検収#1 in @調達
+set urn:tw:rule.明細処理#検収#1 urn:tw:inspectedQuantity 10 in @調達
+set urn:tw:rule.明細処理#検収#1 urn:tw:billingMonth 2026-10 in @調達
+ok urn:tw:rule.明細処理#検収#1 in @調達
+ok @調達
+as urn:person:山田
+set urn:tw:rule.調達#承認 urn:tw:decision urn:tw:Approve in @調達2
+ok urn:tw:rule.調達#承認 in @調達2
+as urn:person:太木
+set urn:tw:rule.明細処理#発注#1 urn:tw:orderDate 2026-10-22 in @調達2
+ok urn:tw:rule.明細処理#発注#1 in @調達2
+as urn:person:伊藤
+set urn:tw:rule.明細処理#納品#1 urn:tw:deliveredQuantity 1000 in @調達2
+ok urn:tw:rule.明細処理#納品#1 in @調達2
+as urn:person:田中
+set urn:tw:rule.明細処理#検収#1 urn:tw:inspectedQuantity 1000 in @調達2
+set urn:tw:rule.明細処理#検収#1 urn:tw:billingMonth 2026-10 in @調達2
+ok urn:tw:rule.明細処理#検収#1 in @調達2
+ok @調達2
+as urn:person:山田
+set urn:tw:rule.調達#承認 urn:tw:decision urn:tw:Approve in @調達3
+ok urn:tw:rule.調達#承認 in @調達3
+as urn:person:田中
+list
+end

@@ -1,0 +1,346 @@
+{
+ "_comment": "未承認アラート。田中が起案し、鈴木が承認する。承認が始まった日から3日たつと、鈴木に督促通知が起動する",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.approval_alert_graph_data",
+   "@type": "ONTO2",
+   "onto0": "未承認アラート",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.approval_alert_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.approval_alert_graph_data.1"
+   },
+   "onto7": [
+    {
+     "_comment": "承認待ち(起案者: S, 承認者: K) :- 起案(担当者: S) --Then--> 承認(担当者: K, begin: B0), 今日(baseDate: D), 日数差(startDate: B0, endDate: D, days: Days), GreaterEqual(operand1: Days, operand2: 3) --Then--> 督促通知(担当者: K), --Else--> 真.  比較が偽のあいだは、Else の先の 真 で何もせずに進み、督促通知は起動しない（Else の無い制約ノードが偽なら本体は成り立たない。spec_exec「完結」）。日付が変わると時間の入口が今日を評価し直し、3日めに比較が真になって督促通知が起動する",
+     "@id": "urn:node:承認待ち.head",
+     "@type": "urn:aal:AwaitingApproval",
+     "urn:aal:drafter": {
+      "@id": "#S"
+     },
+     "urn:aal:approver": {
+      "@id": "#K"
+     },
+     "variables": [
+      {
+       "@id": "#S",
+       "variableName": "S"
+      },
+      {
+       "@id": "#K",
+       "variableName": "K"
+      },
+      {
+       "@id": "#B0",
+       "variableName": "B0"
+      },
+      {
+       "@id": "#D",
+       "variableName": "D"
+      },
+      {
+       "@id": "#Days",
+       "variableName": "Days"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:起案",
+       "@type": "urn:aal:Draft",
+       "urn:aal:agent": {
+        "@id": "#S"
+       }
+      },
+      {
+       "@id": "urn:node:承認",
+       "@type": "urn:aal:Approval",
+       "urn:aal:agent": {
+        "@id": "#K"
+       },
+       "begin": {
+        "@id": "#B0"
+       }
+      },
+      {
+       "@id": "urn:node:今日",
+       "@type": "Today",
+       "baseDate": {
+        "@id": "#D"
+       }
+      },
+      {
+       "@id": "urn:node:日数差",
+       "@type": "DaysBetween",
+       "startDate": {
+        "@id": "#B0"
+       },
+       "endDate": {
+        "@id": "#D"
+       },
+       "days": {
+        "@id": "#Days"
+       }
+      },
+      {
+       "@id": "urn:node:三日",
+       "@type": "GreaterEqual",
+       "operand1": {
+        "@id": "#Days"
+       },
+       "operand2": 3
+      },
+      {
+       "@id": "urn:node:督促通知",
+       "@type": "urn:aal:Reminder",
+       "urn:aal:agent": {
+        "@id": "#K"
+       }
+      },
+      {
+       "@id": "urn:node:まだ",
+       "@type": "真"
+      },
+      {
+       "@id": "urn:node:承認待ち.head#link1",
+       "@type": "urn:aal:Then",
+       "arg1": {
+        "@id": "urn:node:起案"
+       },
+       "arg2": {
+        "@id": "urn:node:承認"
+       }
+      },
+      {
+       "@id": "urn:node:承認待ち.head#link2",
+       "@type": "urn:aal:Then",
+       "arg1": {
+        "@id": "urn:node:三日"
+       },
+       "arg2": {
+        "@id": "urn:node:督促通知"
+       }
+      },
+      {
+       "@id": "urn:node:承認待ち.head#link3",
+       "@type": "urn:aal:Else",
+       "arg1": {
+        "@id": "urn:node:三日"
+       },
+       "arg2": {
+        "@id": "urn:node:まだ"
+       }
+      }
+     ]
+    },
+    {
+     "@id": "urn:node:起案.head",
+     "@type": "urn:aal:Draft"
+    },
+    {
+     "@id": "urn:node:承認.head",
+     "@type": "urn:aal:Approval"
+    },
+    {
+     "@id": "urn:node:督促通知.head",
+     "@type": "urn:aal:Reminder"
+    },
+    {
+     "@id": "urn:node:承認アラートゴール.head",
+     "@type": "urn:aal:ApprovalAlertGoal",
+     "urn:aal:agent": {
+      "@id": "#起案者"
+     },
+     "variables": [
+      {
+       "@id": "#起案者",
+       "variableName": "起案者"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:承認アラートゴール.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#起案者"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "@id": "urn:node:承認待ち呼出",
+       "@type": "urn:aal:AwaitingApproval",
+       "urn:aal:drafter": {
+        "@id": "#起案者"
+       },
+       "urn:aal:approver": {
+        "@id": "urn:person:鈴木"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:wamtest:設定.approval_alert_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "未承認アラート",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.approval_alert_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:承認アラートゴール.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:aal:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:aal:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "@id": "urn:channel:稟議",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.approval_alert_graph_data"
+   },
+   "onto0": "稟議",
+   "agent": {
+    "@id": "urn:person:田中"
+   },
+   "initiator": {
+    "@id": "urn:person:田中"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:田中"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:田中",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:person:田中",
+     "channel": {
+      "@id": "urn:channel:稟議",
+      "onto0": "稟議"
+     },
+     "task": {
+      "@id": "urn:aal:ApprovalAlertGoal"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:person:田中"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:person:田中"
+      },
+      {
+       "@id": "urn:person:鈴木"
+      },
+      {
+       "@id": "urn:person:管理者"
+      }
+     ],
+     "agent": {
+      "@id": "urn:person:田中"
+     },
+     "completeByOkButton": {
+      "@id": "urn:person:田中"
+     }
+    }
+   ],
+   "workplace": {"@id": "urn:wamtest:workplace.approval_alert_graph_data"}
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:aal:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "initiator": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplace": {"@id": "urn:wamtest:workplace.approval_alert_graph_data"},
+   "memberGroup": {"@id": "urn:org:構成員のグループ"}
+  }
+ ],
+ "urn:aal:Person": [
+  {
+   "@id": "urn:person:管理者",
+   "@type": "urn:aal:Person"
+  },
+  {
+   "@id": "urn:person:田中",
+   "@type": "urn:aal:Person"
+  },
+  {
+   "@id": "urn:person:鈴木",
+   "@type": "urn:aal:Person"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {"@id": "urn:org:構成員のグループ"},
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:person:管理者"
+   },
+   "completeByOkButton": {
+    "@id": "urn:person:管理者"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:person:管理者",
+   "workplaceMark": "urn:wamtest:mark.approval_alert_graph_data.1",
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:person:田中"
+    },
+    {
+     "@id": "urn:person:鈴木"
+    },
+    {
+     "@id": "urn:person:管理者"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）"
+  }
+ ]
+}

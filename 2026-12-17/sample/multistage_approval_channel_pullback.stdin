@@ -1,0 +1,10 @@
+as urn:person:田中
+set urn:ma:rule.稟議#起案 urn:ma:金額 50000
+ok urn:ma:rule.稟議#起案
+unok urn:ma:rule.稟議#起案
+as urn:person:管理者
+start ONTOc1 ontoC urn:ma:設定.稟議 onto0 稟議2 as @ch
+ok @ch
+unok §goal#ONTOc1
+list
+end

@@ -1,0 +1,285 @@
+{
+ "_comment": "グループ承認（量化）の例題のオントロジー（tool/make_kobuy_approval.py が書き出す）。承認の仕方を金額で選ぶ——100万円未満なら課長が1人で承認、100万円以上なら承認グループ（鈴木・山本・田中）の過半数（系の量化 割合超 0.5）で承認する",
+ "ONTO2": [
+  {
+   "@id": "urn:wamtest:workplace.kobuy_approval_graph_data",
+   "@type": "ONTO2",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.kobuy_approval_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.kobuy_approval_graph_data.1"
+   },
+   "onto0": "グループ承認",
+   "onto7": [
+    {
+     "_comment": "承認の仕方(金額: A, 注文者: _) :- ≧(999999, A), member(課長, B, once), 承認(金額: A, agent: B). 100万円未満——課長が1人で承認する",
+     "@id": "urn:kapp:rule.ApprovalRoute.manager",
+     "@type": "urn:kapp:ApprovalRoute",
+     "urn:kapp:amount": {
+      "@id": "urn:kapp:rule.ApprovalRoute.manager#v.A"
+     },
+     "urn:kapp:orderer": {
+      "@id": "urn:kapp:rule.ApprovalRoute.manager#v.U"
+     },
+     "variables": [
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.manager#v.A",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.manager#v.B",
+       "variableName": "B"
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.manager#v.U",
+       "variableName": "U"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.manager#小額",
+       "@type": "GreaterEqual",
+       "operand1": 999999,
+       "operand2": {
+        "@id": "urn:kapp:rule.ApprovalRoute.manager#v.A"
+       },
+       "_comment": "金額が100万円未満（整数なので 999999 以下）"
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.manager#課長",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:役職.課長"
+       },
+       "element": {
+        "@id": "urn:kapp:rule.ApprovalRoute.manager#v.B"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.manager#承認",
+       "@type": "urn:kapp:Approval",
+       "urn:kapp:approvalAmount": {
+        "@id": "urn:kapp:rule.ApprovalRoute.manager#v.A"
+       },
+       "agent": {
+        "@id": "urn:kapp:rule.ApprovalRoute.manager#v.B"
+       }
+      }
+     ]
+    },
+    {
+     "_comment": "承認の仕方(金額: A, 注文者: _) :- ≧(A, 1000000), member(承認グループ, X, 量化: 割合超 0.5), 承認(金額: A, agent: X). 100万円以上——承認グループの過半数で承認する。member は限定アトム（制限ノード）で、主要作用域（承認）が構成員ごとに立ち、成功した候補が全候補の半分を超えれば成り立つ（R1044。母数は全候補で、未決着も分母に残る）",
+     "@id": "urn:kapp:rule.ApprovalRoute.group",
+     "@type": "urn:kapp:ApprovalRoute",
+     "urn:kapp:amount": {
+      "@id": "urn:kapp:rule.ApprovalRoute.group#v.A"
+     },
+     "urn:kapp:orderer": {
+      "@id": "urn:kapp:rule.ApprovalRoute.group#v.U"
+     },
+     "variables": [
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.group#v.A",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.group#v.X",
+       "variableName": "X"
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.group#v.U",
+       "variableName": "U"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.group#高額",
+       "@type": "GreaterEqual",
+       "operand1": {
+        "@id": "urn:kapp:rule.ApprovalRoute.group#v.A"
+       },
+       "operand2": 1000000
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.group#構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:グループ.承認グループ"
+       },
+       "element": {
+        "@id": "urn:kapp:rule.ApprovalRoute.group#v.X"
+       },
+       "quantRatioGt": 0.5
+      },
+      {
+       "@id": "urn:kapp:rule.ApprovalRoute.group#承認",
+       "@type": "urn:kapp:Approval",
+       "urn:kapp:approvalAmount": {
+        "@id": "urn:kapp:rule.ApprovalRoute.group#v.A"
+       },
+       "agent": {
+        "@id": "urn:kapp:rule.ApprovalRoute.group#v.X"
+       }
+      }
+     ]
+    },
+    {
+     "@id": "urn:kapp:rule.Order",
+     "@type": "urn:kapp:Order",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kapp:rule.Approval",
+     "@type": "urn:kapp:Approval",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "@id": "urn:kapp:rule.PurchaseOrder",
+     "@type": "urn:kapp:PurchaseOrder",
+     "okButton": {
+      "@id": "_suspendingOk"
+     }
+    },
+    {
+     "_comment": "購買(agent: U) :- member(全構成員, U, once), 注文(金額: A, agent: U) ─Then→ 承認の仕方(金額: A, 注文者: U) ─Then→ 発注(発注金額: A, agent: S), member(発注担当, S, once). 承認の仕方は金額が決まってから代替節で選ばれる",
+     "@id": "urn:kapp:rule.Purchase",
+     "@type": "urn:kapp:Purchase",
+     "variables": [
+      {
+       "@id": "urn:kapp:rule.Purchase#v.U",
+       "variableName": "U"
+      },
+      {
+       "@id": "urn:kapp:rule.Purchase#v.A",
+       "variableName": "A"
+      },
+      {
+       "@id": "urn:kapp:rule.Purchase#v.S",
+       "variableName": "S"
+      }
+     ],
+     "agent": {
+      "@id": "urn:kapp:rule.Purchase#v.U"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:kapp:rule.Purchase#社員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "urn:kapp:rule.Purchase#v.U"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kapp:rule.Purchase#注文",
+       "@type": "urn:kapp:Order",
+       "urn:kapp:amount": {
+        "@id": "urn:kapp:rule.Purchase#v.A"
+       },
+       "agent": {
+        "@id": "urn:kapp:rule.Purchase#v.U"
+       }
+      },
+      {
+       "@id": "urn:kapp:rule.Purchase#承認の仕方",
+       "@type": "urn:kapp:ApprovalRoute",
+       "urn:kapp:amount": {
+        "@id": "urn:kapp:rule.Purchase#v.A"
+       },
+       "urn:kapp:orderer": {
+        "@id": "urn:kapp:rule.Purchase#v.U"
+       }
+      },
+      {
+       "@id": "urn:kapp:rule.Purchase#発注担当",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:役職.発注担当"
+       },
+       "element": {
+        "@id": "urn:kapp:rule.Purchase#v.S"
+       },
+       "once": true
+      },
+      {
+       "@id": "urn:kapp:rule.Purchase#発注",
+       "@type": "urn:kapp:PurchaseOrder",
+       "urn:kapp:orderAmount": {
+        "@id": "urn:kapp:rule.Purchase#v.A"
+       },
+       "agent": {
+        "@id": "urn:kapp:rule.Purchase#v.S"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kapp:rule.Purchase#注文"
+       },
+       "arg2": {
+        "@id": "urn:kapp:rule.Purchase#承認の仕方"
+       }
+      },
+      {
+       "@type": "Then",
+       "arg1": {
+        "@id": "urn:kapp:rule.Purchase#承認の仕方"
+       },
+       "arg2": {
+        "@id": "urn:kapp:rule.Purchase#発注"
+       }
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "@id": "urn:kapp:設定.購買",
+     "@type": "ONTOcF",
+     "onto0": "購買",
+     "ontoCs": [
+      {
+       "@id": "urn:kapp:設定.購買.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:kapp:rule.Purchase"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系のものを参照で持つ）",
+     "@id": "urn:kapp:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:kapp:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {
+         "@id": "urn:system:rule.役職"
+        },
+        {
+         "@id": "urn:system:rule.グループ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

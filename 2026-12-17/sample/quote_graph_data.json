@@ -1,0 +1,643 @@
+{
+ "_comment": "見積書デモ（追記207 の新形式）。⚠️ **見積書は空の状態から始まる**——明細が1本も無いので、まず明細を作って商品と数量を入れ、見積書に足す。`lineItem` は minCardinality 1 なので、空のままでは完成せずOKも押せない。ホーン節に明細は1個しか書かれていない——本数はデータが決める。",
+ "ONTO2": [
+  {
+   "_comment": "ワークプレース。ホーン節はその onto7 の値である（実際の系と同じ形。追記R474・K439）",
+   "@id": "urn:wamtest:workplace.quote_graph_data",
+   "@type": "ONTO2",
+   "onto0": "見積書",
+   "onto": {
+    "@id": "urn:system:workplace.Ontology"
+   },
+   "inChannel": {"@id": "urn:channel:ワークプレース"}, "workplaceMark": "urn:wamtest:mark.quote_graph_data.1",
+   "currentPublicMark": {
+    "@id": "urn:wamtest:mark.quote_graph_data.1"
+   },
+   "onto7": [
+    {
+     "_comment": "明細のホーン節。⚠️ 単価は商品の属性であって明細の欄ではない——頭部に入れ子のパターンで書き、商品から取る。 ⚠️ **担当者は明細の欄ではない**——頭部に書かなければ明細は担当者を持たない（個数はホーン節が決める）。持たせると、見積書と明細が同じ担当者を指して**担当者が共有ノードになる**（追記250・252）。根である見積書が指せば足りる。 ⚠️ **`node:` はノード自身を指す**——商品ノードを在庫の検索鍵として使うために取る。使わないところでは書かない。",
+     "@id": "urn:node:LineItem.head",
+     "@type": "urn:quote:QuoteLine",
+     "variables": [
+      {
+       "@id": "#Q",
+       "variableName": "Q",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#U",
+       "variableName": "U",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#A",
+       "variableName": "A",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#P",
+       "variableName": "P"
+      },
+      {
+       "@id": "#R",
+       "variableName": "R",
+       "@type": "nonNegativeInteger"
+      }
+     ],
+     "urn:quote:lineQuantity": {
+      "@id": "#Q"
+     },
+     "urn:quote:lineAmount": {
+      "@id": "#A"
+     },
+     "internalGraph": [
+      {
+       "_comment": "金額 = 単価 × 数量。要素ごとの計算はここにある。",
+       "@id": "urn:node:lineAmount",
+       "@type": "urn:quote:Times",
+       "operand1": [
+        {
+         "@id": "#U"
+        },
+        {
+         "@id": "#Q"
+        }
+       ],
+       "operand2": {
+        "@id": "#A"
+       }
+      },
+      {
+       "_comment": "在庫を引く。**商品ノードそのもの**（`node:` で取った #P）が引くための鍵であり、商品名や単価では引けない——同じ名前の別ノードがありうるし、名前を持たない商品もありうる。　**existing**——在庫は既にあるレコードの検索（R528。R1055 でマスターのチャネルに入れたとき足した）",
+       "@id": "urn:node:lineStock",
+       "@type": "urn:quote:Stock",
+       "urn:quote:stockProduct": {
+        "@id": "#P"
+       },
+       "urn:quote:stockRemaining": {
+        "@id": "#R"
+       },
+       "retrieved": {"@id": "_true"}
+      },
+      {
+       "_comment": "数量は残数を超えられない。",
+       "@id": "urn:node:lineStockCheck",
+       "@type": "urn:quote:AtLeast",
+       "operand1": {
+        "@id": "#R"
+       },
+       "operand2": {
+        "@id": "#Q"
+       }
+      }
+     ],
+     "urn:quote:lineProduct": {
+      "@type": "urn:quote:CatalogItem",
+      "urn:quote:itemPrice": {
+       "@id": "#U"
+      },
+      "node": {
+       "@id": "#P"
+      }
+     }
+    },
+    {
+     "_comment": "見積書のホーン節。**頭部がトップレベルのタスクノードである**——明細のパターンと総額をどちらも頭部が持つ。パターンを書くことが「各要素へ分配せよ」の宣言であり（追記205）、頭部に現れたアトムノードは本体のアトムノードでもある（追記215・216）ので、明細1本ずつがそれ自身のタスクノードとして解かれる。",
+     "@id": "urn:node:Quote.head",
+     "@type": "urn:quote:QuoteRecord",
+     "variables": [
+      {
+       "@id": "#T",
+       "variableName": "T",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#Amount",
+       "variableName": "Amount",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#Qty",
+       "variableName": "Qty",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#Label",
+       "variableName": "Label",
+       "@type": "string"
+      },
+      {
+       "@id": "#Unit",
+       "variableName": "Unit",
+       "@type": "nonNegativeInteger"
+      },
+      {
+       "@id": "#Agent",
+       "variableName": "Agent"
+      }
+     ],
+     "urn:quote:lineItem": {
+      "@type": "urn:quote:QuoteLine",
+      "urn:quote:lineAmount": {
+       "@id": "#Amount"
+      },
+      "urn:quote:lineQuantity": {
+       "@id": "#Qty"
+      },
+      "urn:quote:lineProduct": {
+       "@type": "urn:quote:CatalogItem",
+       "urn:quote:itemLabel": {
+        "@id": "#Label"
+       },
+       "urn:quote:itemPrice": {
+        "@id": "#Unit"
+       }
+      }
+     },
+     "urn:quote:agent": {
+      "@id": "#Agent"
+     },
+     "urn:quote:total": {
+      "@id": "#T"
+     },
+     "internalGraph": [
+      {
+       "@id": "urn:node:Quote.head#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#Agent"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      },
+      {
+       "_comment": "多値引数の値は和である。= は総額の側を束縛する（追記204）。",
+       "@id": "urn:node:total",
+       "@type": "urn:quote:Equals",
+       "operand1": {
+        "@id": "#T"
+       },
+       "operand2": {
+        "@id": "#Amount"
+       }
+      }
+     ],
+     "okButton": {"@id": "_suspendingOk"}
+    },
+    {
+     "_comment": "CatalogItem の登録",
+     "@id": "urn:node:CatalogItem.登録",
+     "@type": "urn:quote:CatalogItem",
+     "taskUser": [
+      {"@id": "urn:org:構成員のグループ"}
+     ],
+     "urn:quote:itemLabel": {
+      "@id": "#V0"
+     },
+     "urn:quote:itemPrice": {
+      "@id": "#V1"
+     },
+     "urn:quote:agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#V1",
+       "variableName": "V1"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:CatalogItem.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    },
+    {
+     "_comment": "Stock の登録",
+     "@id": "urn:node:Stock.登録",
+     "@type": "urn:quote:Stock",
+     "taskUser": [
+      {"@id": "urn:org:構成員のグループ"}
+     ],
+     "urn:quote:stockProduct": {
+      "@id": "#V0"
+     },
+     "urn:quote:stockRemaining": {
+      "@id": "#V1"
+     },
+     "urn:quote:agent": {
+      "@id": "#M"
+     },
+     "variables": [
+      {
+       "@id": "#V0",
+       "variableName": "V0"
+      },
+      {
+       "@id": "#V1",
+       "variableName": "V1"
+      },
+      {
+       "@id": "#M",
+       "variableName": "M"
+      }
+     ],
+     "internalGraph": [
+      {
+       "@id": "urn:node:Stock.登録#全構成員",
+       "@type": "Member",
+       "set": {
+        "@id": "urn:org:構成員のグループ"
+       },
+       "element": {
+        "@id": "#M"
+       },
+       "once": true,
+       "_comment": "担当者はこの組織の構成員の誰か（追記d105：定型業務の設定のゴールは本体の member が担当者を決める）"
+      }
+     ]
+    }
+   ],
+   "ontoChS": [
+    {
+     "_comment": "チャネル設定。ゴール節はその ontoG の値である（追記R488）",
+     "@id": "urn:wamtest:設定.quote_graph_data",
+     "@type": "ONTOcF",
+     "onto0": "見積書",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.quote_graph_data.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:Quote.head"}
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "この組織の組織マスターのチャネル設定（R1028。ゴール節は系の組織マスターの設定のものを参照で持つ）。業務フローは起動した人の組織のワークプレースの版で動くので、起案する人はここの構成員である（spec_ops「版の固定」。R1055）",
+     "@id": "urn:wamtest:設定.組織マスター",
+     "@type": "ONTOcF",
+     "onto0": "組織マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.組織マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+       ]
+      }
+     ]
+    },
+    {
+     "_comment": "マスターのチャネル設定。マスターのレコードは、この登録の節（頭部だけのゴール節）で作る（R488。R1055 で足した）",
+     "@id": "urn:wamtest:設定.マスター",
+     "@type": "ONTOcF",
+     "onto0": "マスター",
+     "ontoCs": [
+      {
+       "@id": "urn:wamtest:設定.マスター.cs1",
+       "@type": "ONTOcS",
+       "ontoG": [
+        {"@id": "urn:node:CatalogItem.登録"},
+        {"@id": "urn:node:Stock.登録"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ONTOc1": [
+  {
+   "_comment": "見積のチャネル（buyerが作った。R867・R860：業務フローは設定の名前付きのチャネルに置く）",
+   "@id": "urn:channel:見積",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.quote_graph_data"
+   },
+   "onto0": "見積",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:buyer",
+     "channel": {
+      "@id": "urn:channel:見積",
+      "onto0": "見積"
+     },
+     "task": {
+      "@id": "urn:quote:QuoteRecord"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:buyer"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:buyer"
+     }
+    }
+   ],
+   "workplace": {"@id": "urn:wamtest:workplace.quote_graph_data"}
+  },
+  {
+   "_comment": "組織マスターのチャネル（管理者が構成員のレコードを書き、構成員が読む）",
+   "@id": "urn:channel:組織マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.組織マスター"
+   },
+   "onto0": "組織マスター",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplace": {"@id": "urn:wamtest:workplace.quote_graph_data"},
+   "memberGroup": {"@id": "urn:org:構成員のグループ"}
+  },
+  {
+   "_comment": "マスターのチャネル（管理者がマスターのレコードを書き、構成員が読む。組織マスターと同じ考え）",
+   "@id": "urn:channel:マスター",
+   "@type": "ONTOc1",
+   "ontoC": {
+    "@id": "urn:wamtest:設定.マスター"
+   },
+   "onto0": "マスター",
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "initiator": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "TaskAccess": [
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:buyer",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:quote:CatalogItem"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:buyer"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:buyer"
+     }
+    },
+    {
+     "@type": "TaskAccess",
+     "begin": "2026-10-01T00:00:00.000Z",
+     "end": "2026-10-01T00:00:00.000Z",
+     "creator": "urn:entity:buyer",
+     "channel": {
+      "@id": "urn:channel:マスター",
+      "onto0": "マスター"
+     },
+     "task": {
+      "@id": "urn:quote:Stock"
+     },
+     "taskAgent": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "taskUser": [
+      {
+       "@id": "urn:entity:buyer"
+      }
+     ],
+     "agent": {
+      "@id": "urn:entity:buyer"
+     },
+     "completeByOkButton": {
+      "@id": "urn:entity:buyer"
+     }
+    }
+   ],
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplace": {"@id": "urn:wamtest:workplace.quote_graph_data"}
+  }
+ ],
+ "urn:quote:CatalogItem": [
+  {
+   "@id": "urn:entity:pencil-2b",
+   "urn:quote:itemLabel": "2Bのえんぴつ",
+   "urn:quote:itemPrice": 80,
+   "inChannel": {
+    "@id": "urn:channel:見積"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "system",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:pencil-4b",
+   "urn:quote:itemLabel": "4Bのえんぴつ",
+   "urn:quote:itemPrice": 90,
+   "inChannel": {
+    "@id": "urn:channel:見積"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "system",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:eraser",
+   "urn:quote:itemLabel": "消しゴム",
+   "urn:quote:itemPrice": 120,
+   "inChannel": {
+    "@id": "urn:channel:見積"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "system",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:notebook",
+   "urn:quote:itemLabel": "ノート",
+   "urn:quote:itemPrice": 150,
+   "inChannel": {
+    "@id": "urn:channel:見積"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "system",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:paper",
+   "urn:quote:itemLabel": "印刷用紙",
+   "urn:quote:itemPrice": 500,
+   "inChannel": {
+    "@id": "urn:channel:見積"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "system",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  }
+ ],
+ "urn:quote:Person": [
+  {
+   "@id": "urn:entity:buyer",
+   "urn:quote:personName": "購買担当"
+  }
+ ],
+ "urn:quote:Stock": [
+  {
+   "@id": "urn:entity:stock-pencil-2b",
+   "urn:quote:stockProduct": "urn:entity:pencil-2b",
+   "urn:quote:stockRemaining": 1000,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "urn:quote:agent": "urn:entity:buyer",
+   "completeByOkButton": "urn:entity:buyer",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:stock-pencil-4b",
+   "urn:quote:stockProduct": "urn:entity:pencil-4b",
+   "urn:quote:stockRemaining": 1000,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "urn:quote:agent": "urn:entity:buyer",
+   "completeByOkButton": "urn:entity:buyer",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:stock-eraser",
+   "urn:quote:stockProduct": "urn:entity:eraser",
+   "urn:quote:stockRemaining": 500,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "urn:quote:agent": "urn:entity:buyer",
+   "completeByOkButton": "urn:entity:buyer",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:stock-notebook",
+   "urn:quote:stockProduct": "urn:entity:notebook",
+   "urn:quote:stockRemaining": 200,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "urn:quote:agent": "urn:entity:buyer",
+   "completeByOkButton": "urn:entity:buyer",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  },
+  {
+   "@id": "urn:entity:stock-paper",
+   "urn:quote:stockProduct": "urn:entity:paper",
+   "urn:quote:stockRemaining": 30,
+   "inChannel": {
+    "@id": "urn:channel:マスター"
+   },
+   "urn:quote:agent": "urn:entity:buyer",
+   "completeByOkButton": "urn:entity:buyer",
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1"
+  }
+ ],
+ "Group": [
+  {
+   "@id": "urn:org:構成員のグループ",
+   "@type": "Group",
+   "taskUser": {"@id": "urn:org:構成員のグループ"},
+   "inChannel": {
+    "@id": "urn:channel:組織マスター"
+   },
+   "agent": {
+    "@id": "urn:entity:buyer"
+   },
+   "completeByOkButton": {
+    "@id": "urn:entity:buyer"
+   },
+   "begin": "2026-10-01T00:00:00.000Z",
+   "creator": "urn:entity:buyer",
+   "workplaceMark": "urn:wamtest:mark.quote_graph_data.1",
+   "name": "構成員",
+   "hasMember": [
+    {
+     "@id": "urn:entity:buyer"
+    }
+   ],
+   "_comment": "構成員のグループ（根のチャネルの memberGroup が指す：d249・d270）"
+  }
+ ]
+}

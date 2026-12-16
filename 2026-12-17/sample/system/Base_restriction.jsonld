@@ -1,0 +1,43 @@
+{
+ "_source": {
+  "path": "/mnt/c/home/doc/PLR/dist/schemata/Base.xlsx",
+  "sha256": "97db49573bfaa55989bb2278a8e95ebf7afcc7281a19a03a94782348147228a4"
+ },
+ "@context": "http://PUBLIC/ontologies/menuContext.jsonld",
+ "restriction": {
+  "@id": "Base!",
+  "defines": [
+   {
+    "#Hidden": "H"
+   },
+   {
+    "#RootGraph": "H"
+   },
+   {
+    "#url": "h"
+   },
+   {
+    "#begin": "h"
+   },
+   {
+    "#end": "h"
+   },
+   {
+    "#creator": "h"
+   },
+   {
+    "#editor": "h"
+   },
+   {
+    "#im": "h"
+   },
+   {
+    "#durationValue": "NH"
+   }
+  ],
+  "label": {
+   "": "Base!",
+   "ja": "基本!"
+  }
+ }
+}
